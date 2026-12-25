@@ -14,7 +14,7 @@ Le design Metro de Windows 8 / 8.1 en CSS pur, sans JavaScript ni dépendance. L
 |---|---|
 | `metro8.css`, `metro8.min.css` | La bibliothèque, lisible ou minifiée |
 | `fonts/` | Selawik (police de secours) et la police de 196 icônes |
-| `index.html` | La démo : tous les composants, les animations et les icônes |
+| `index.html` | La démo, en français et en anglais : tous les composants, les animations et les icônes |
 | [`design-system/`](design-system/README.fr.md) | Les couleurs et tailles en variables, 26 composants avec leurs règles d'emploi |
 | `licenses/` | Les licences des éléments repris |
 

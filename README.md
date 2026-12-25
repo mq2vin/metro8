@@ -4,9 +4,9 @@
 
 The Metro design of Windows 8 / 8.1 in pure CSS, with no JavaScript and no dependencies. Sizes, font weights and animations come from Microsoft's own code and documentation.
 
-![Start screen built with metro8: colored tiles on a dark purple background](docs/accueil.png)
+![Start screen built with metro8: colored tiles on a dark purple background](docs/start.png)
 
-![Buttons and form fields in the dark and light themes](docs/composants.png)
+![Buttons and form fields in the dark and light themes](docs/components.png)
 
 ## What's in this repository
 
@@ -14,11 +14,11 @@ The Metro design of Windows 8 / 8.1 in pure CSS, with no JavaScript and no depen
 |---|---|
 | `metro8.css`, `metro8.min.css` | The library, readable or minified |
 | `fonts/` | Selawik (fallback font) and the 196-icon font |
-| `index.html` | The demo: every component, animation and icon |
+| `index.html` | The demo, in English and French: every component, animation and icon |
 | [`design-system/`](design-system/README.md) | Colors and sizes as variables, 26 components with usage rules |
 | `licenses/` | Licenses of the third-party parts |
 
-The design system guides are in English and French. The demo, the component previews and the CSS comments are in French.
+The component previews and the CSS comments are in French.
 
 ## Installation
 
