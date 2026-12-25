@@ -52,7 +52,7 @@
 }
 
 /* Theme sombre, par defaut [WinJS ui-dark.css] */
-.m8, .m8-dark {
+.m8, .m8-dark, [data-theme="dark"] {
   --m8-bg: rgb(29, 29, 29);
   --m8-fg: rgb(255, 255, 255);
   --m8-fg-inverse: rgb(0, 0, 0);
@@ -121,7 +121,7 @@
 }
 
 /* Theme clair [WinJS ui-light.css] */
-.m8-light {
+.m8-light, [data-theme="light"] {
   --m8-bg: rgb(255, 255, 255);
   --m8-fg: rgb(0, 0, 0);
   --m8-fg-inverse: rgb(255, 255, 255);
@@ -191,7 +191,7 @@
 /* ==========================================================================
    3. BASE
    ========================================================================== */
-.m8, .m8-dark, .m8-light {
+.m8, .m8-dark, .m8-light, [data-theme] {
   color: var(--m8-fg);
   background-color: var(--m8-bg);
 }

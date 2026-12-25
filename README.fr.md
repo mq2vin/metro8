@@ -4,7 +4,7 @@
 
 Le design Metro de Windows 8 / 8.1 en CSS pur, sans dépendance ni JavaScript obligatoire. Les mesures, les graisses et les animations viennent du code et de la documentation de Microsoft.
 
-**[Voir la démo](https://mq2vin.github.io/metro8/?lang=fr)**
+**[Voir la démo](https://mq2vin.github.io/metro8/?lang=fr)** · **[Lire la documentation](https://mq2vin.github.io/metro8/docs/fr.html)**
 
 ![Écran d'accueil fait avec metro8 : des tuiles colorées sur fond violet foncé](docs/accueil.png)
 
@@ -19,6 +19,7 @@ Le design Metro de Windows 8 / 8.1 en CSS pur, sans dépendance ni JavaScript ob
 | `fonts/` | Selawik (police de secours) et la police de 196 icônes |
 | `index.html` | La démo, en français et en anglais : tous les composants, les animations et les icônes |
 | [`design-system/`](design-system/README.fr.md) | Les couleurs et tailles en variables, 27 composants avec leurs règles d'emploi |
+| `docs/` | Le site de documentation, en français et en anglais, et les captures |
 | `licenses/` | Les licences des éléments repris |
 
 ## Installation
@@ -78,7 +79,7 @@ Le script s'occupe de la page si `m8` est sur `<body>`, des zones de la biblioth
 
 Les composants et les classes sont les mêmes. Chargez l'un ou l'autre, pas les deux.
 
-- **`metro8.css`** suffit pour la plupart des projets : un seul fichier. Le thème clair s'active avec la classe `m8-light`.
+- **`metro8.css`** suffit pour la plupart des projets : un seul fichier. Le thème clair s'active avec la classe `m8-light`, ou `data-theme="light"` sur le même élément que `m8`.
 - **`design-system/`** sépare les variables (`tokens.css`, `tokens.json`) des composants (`components/bundle.css`). Le thème se choisit avec `data-theme="dark"` ou `data-theme="light"`. Il convient pour brancher les valeurs sur d'autres outils, ou pour lire les règles d'emploi.
 
 ## Mesures et origine
@@ -179,6 +180,12 @@ Modifiez `metro8.css`, puis régénérez la version minifiée :
 
 ```sh
 npx esbuild metro8.css --minify --outfile=metro8.min.css --allow-overwrite
+```
+
+Le site de documentation est construit à partir du README et des guides de `design-system/`. Après avoir modifié l'un d'eux, reconstruisez-le (Node 18 ou plus récent) :
+
+```sh
+node docs/build.mjs
 ```
 
 ## Licences

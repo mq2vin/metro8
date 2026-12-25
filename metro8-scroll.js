@@ -12,7 +12,7 @@
   const SIZE = 17, BUTTON = 33, THUMB = 48, MOUSE = 3000, TOUCH = 500, STEP = 48;
   const root = document.documentElement, page = document.scrollingElement || root;
   const bars = new WeakMap(), shown = new Set();
-  let input = ''; // dernier moyen utilise : 'mouse' ou 'touch' ; vide tant que personne n'a agi
+  let input = '', where = null; // dernier moyen utilise ('mouse' ou 'touch'), et sur quel element
 
   const pageOn = () => (document.body.matches('.m8') || root.matches('.m8-scroll')) && !root.matches('.m8-no-scrollbar');
   const room = (el, v) => v ? el.scrollHeight - el.clientHeight : el.scrollWidth - el.clientWidth;
@@ -136,13 +136,14 @@
     // Au chargement et quand la page bouge sous elle, le navigateur simule un mouvement de souris : il ne compte pas
     const moved = last && (last.screenX !== e.screenX || last.screenY !== e.screenY);
     last = e;
-    if (moved) { input = 'mouse'; frame ||= requestAnimationFrame(look); }
+    if (moved) { input = 'mouse'; where = e.target; frame ||= requestAnimationFrame(look); }
   }, { passive: true });
-  addEventListener('pointerdown', e => { input = e.pointerType === 'touch' ? 'touch' : 'mouse'; }, { passive: true, capture: true });
-  for (const type of ['wheel', 'keydown']) addEventListener(type, () => { input = 'mouse'; }, { passive: true, capture: true });
+  addEventListener('pointerdown', e => { input = e.pointerType === 'touch' ? 'touch' : 'mouse'; where = e.target; }, { passive: true, capture: true });
+  for (const type of ['wheel', 'keydown']) addEventListener(type, e => { input = 'mouse'; where = e.target; }, { passive: true, capture: true });
   document.addEventListener('scroll', e => {
     const el = e.target === document ? page : e.target;
-    if (input && isZone(el)) show(el, input === 'touch');
+    // Un defilement lance par un script, ailleurs que la ou l'on agit, ne montre rien
+    if (input && isZone(el) && (el === page || el.contains(where))) show(el, input === 'touch');
     shown.forEach(place);
   }, { passive: true, capture: true });
   addEventListener('resize', () => shown.forEach(place));

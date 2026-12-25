@@ -4,7 +4,7 @@
 
 The Metro design of Windows 8 / 8.1 in pure CSS, with no dependencies and no JavaScript required. Sizes, font weights and animations come from Microsoft's own code and documentation.
 
-**[Open the demo](https://mq2vin.github.io/metro8/?lang=en)**
+**[Open the demo](https://mq2vin.github.io/metro8/?lang=en)** · **[Read the documentation](https://mq2vin.github.io/metro8/docs/?lang=en)**
 
 ![Start screen built with metro8: colored tiles on a dark purple background](docs/start.png)
 
@@ -19,6 +19,7 @@ The Metro design of Windows 8 / 8.1 in pure CSS, with no dependencies and no Jav
 | `fonts/` | Selawik (fallback font) and the 196-icon font |
 | `index.html` | The demo, in English and French: every component, animation and icon |
 | [`design-system/`](design-system/README.md) | Colors and sizes as variables, 27 components with usage rules |
+| `docs/` | The documentation site, in English and French, and the screenshots |
 | `licenses/` | Licenses of the third-party parts |
 
 The component previews and the CSS comments are in French.
@@ -80,7 +81,7 @@ It covers the page when `m8` is on `<body>`, the library's own scrolling regions
 
 Both have the same components and class names. Load one or the other, not both.
 
-- **`metro8.css`** is enough for most projects: a single file. Turn on the light theme with the `m8-light` class.
+- **`metro8.css`** is enough for most projects: a single file. Turn on the light theme with the `m8-light` class, or `data-theme="light"` on the same element as `m8`.
 - **`design-system/`** keeps the variables (`tokens.css`, `tokens.json`) apart from the components (`components/bundle.css`). Choose the theme with `data-theme="dark"` or `data-theme="light"`. Use it to feed the values into other tools, or to read the usage rules.
 
 ## Measurements and where they come from
@@ -181,6 +182,12 @@ Edit `metro8.css`, then rebuild the minified version:
 
 ```sh
 npx esbuild metro8.css --minify --outfile=metro8.min.css --allow-overwrite
+```
+
+The documentation site is built from the README and the guides in `design-system/`. After changing one of them, rebuild it (Node 18 or later):
+
+```sh
+node docs/build.mjs
 ```
 
 ## Licenses

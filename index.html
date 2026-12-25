@@ -25,14 +25,18 @@
 .d-lang { position: absolute; z-index: 1; top: 60px; right: 40px; display: flex; }
 .d-lang button { width: 40px; height: 40px; padding: 0; border: 0; background: none; color: rgb(255, 255, 255); font: inherit; font-weight: 600; opacity: 0.6; }
 .d-lang button:hover { opacity: 0.8; }
+.d-doc { margin-right: 20px; color: rgb(255, 255, 255); line-height: 40px; text-decoration: none; }
+.d-doc:hover { text-decoration: underline; text-underline-offset: 5px; }
+.d-doc:focus-visible { outline: 1px dotted rgb(255, 255, 255); }
 .d-lang button[aria-pressed="true"] { opacity: 1; text-decoration: underline; text-underline-offset: 5px; }
 .d-lang button:focus-visible { outline: 1px dotted rgb(255, 255, 255); }
-@media (max-width: 700px) { .d-lang { right: 10px; } #stage { --m8-columns: 4 !important; } }
+@media (max-width: 700px) { .d-lang { top: 25px; right: 10px; flex-wrap: wrap; justify-content: flex-end; width: 130px; } .d-doc { margin-right: 8px; } #stage { --m8-columns: 4 !important; } }
 </style>
 </head>
 <body class="m8" id="top">
 
 <div class="d-lang" role="group" aria-label="Language">
+  <a class="d-doc" href="docs/index.html?lang=en">Documentation</a>
   <button type="button" data-lang="fr" lang="fr" aria-label="Français" aria-pressed="false">FR</button>
   <button type="button" data-lang="en" lang="en" aria-label="English" aria-pressed="true">EN</button>
 </div>
@@ -260,7 +264,7 @@ while (walker.nextNode()) { const n = walker.currentNode, en = n.data.trim(); if
 for (const a of ['aria-label', 'placeholder', 'title', 'value', 'data-on', 'data-off'])
   for (const el of b.querySelectorAll(`[${a}]`)) { const en = el.getAttribute(a); if (FR[en]) texts.push([v => el.setAttribute(a, v), en]); }
 const langs = document.querySelectorAll('[data-lang]');
-const setLang = l => { document.documentElement.lang = l; texts.forEach(([set, en]) => set(l === 'fr' ? FR[en] : en)); langs.forEach(x => x.setAttribute('aria-pressed', x.dataset.lang === l)); };
+const setLang = l => { document.documentElement.lang = l; document.querySelector('.d-doc').href = l === 'fr' ? 'docs/fr.html' : 'docs/index.html?lang=en'; texts.forEach(([set, en]) => set(l === 'fr' ? FR[en] : en)); langs.forEach(x => x.setAttribute('aria-pressed', x.dataset.lang === l)); };
 langs.forEach(x => x.onclick = () => { setLang(x.dataset.lang); try { localStorage.setItem('metro8-lang', x.dataset.lang); } catch {} });
 let saved; try { saved = localStorage.getItem('metro8-lang'); } catch {}
 // Order: ?lang=fr in the address, then the last choice, then the browser's language
