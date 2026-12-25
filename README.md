@@ -4,6 +4,8 @@
 
 The Metro design of Windows 8 / 8.1 in pure CSS, with no JavaScript and no dependencies. Sizes, font weights and animations come from Microsoft's own code and documentation.
 
+**[Open the demo](https://mq2vin.github.io/metro8/?lang=en)**
+
 ![Start screen built with metro8: colored tiles on a dark purple background](docs/start.png)
 
 ![Buttons and form fields in the dark and light themes](docs/components.png)
@@ -34,7 +36,7 @@ Download the repository (**Code** button, then **Download ZIP**). Copy `metro8.m
 
 With React: `import "./metro8/metro8.css"`, then `className="m8-button"`.
 
-To see every component, open `index.html` in a browser.
+To see every component, open `index.html` in a browser, or the [online demo](https://mq2vin.github.io/metro8/?lang=en).
 
 ## Examples
 
