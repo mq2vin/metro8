@@ -1,5 +1,7 @@
 # Mesures
 
+**Français** · [English](Measurements.md)
+
 Dimensions exactes des éléments, bordure et marges intérieures comprises. Ne pas les arrondir à la grille.
 
 ## Tuiles

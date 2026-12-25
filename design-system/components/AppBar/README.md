@@ -1,5 +1,7 @@
 # AppBar
 
+**Français** · [English](README.en.md)
+
 Barre de commandes rondes en bas de l'écran, pour les actions sur le contenu.
 
 ## À fournir

@@ -1,5 +1,7 @@
 # SettingsPane
 
+**Français** · [English](README.en.md)
+
 Panneau de réglages qui glisse depuis le bord droit.
 
 ## À fournir

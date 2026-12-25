@@ -1,5 +1,7 @@
 # Pivot
 
+**Français** · [English](README.en.md)
+
 Onglets en très grand texte pour passer d'une vue à l'autre.
 
 ## À fournir

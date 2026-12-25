@@ -1,5 +1,7 @@
 # MessageDialog
 
+**Français** · [English](README.en.md)
+
 Interrompt la personne pour une décision ou une erreur bloquante.
 
 ## À fournir

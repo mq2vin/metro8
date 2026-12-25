@@ -1,5 +1,7 @@
 # SelectionList
 
+**Français** · [English](README.en.md)
+
 Grille d'éléments que l'on peut sélectionner.
 
 ## À fournir

@@ -1,5 +1,7 @@
 # BackButton
 
+**Français** · [English](README.en.md)
+
 Cercle de 41 px qui ramène à la page précédente.
 
 ## À fournir

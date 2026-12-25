@@ -1,5 +1,7 @@
 # Tooltip
 
+**Français** · [English](README.en.md)
+
 Précise le rôle d'un élément au survol ou au focus.
 
 ## À fournir

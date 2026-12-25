@@ -1,5 +1,7 @@
 # Rating
 
+**Français** · [English](README.en.md)
+
 Note sur cinq étoiles.
 
 ## À fournir

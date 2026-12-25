@@ -1,5 +1,7 @@
 # Slider
 
+**Français** · [English](README.en.md)
+
 Choisit une valeur approximative sur une plage.
 
 ## À fournir

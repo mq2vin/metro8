@@ -1,5 +1,7 @@
 # ToggleSwitch
 
+**Français** · [English](README.en.md)
+
 Active ou désactive un réglage, avec effet immédiat.
 
 ## À fournir

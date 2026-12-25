@@ -1,5 +1,7 @@
 # FlipView
 
+**Français** · [English](README.en.md)
+
 Fait défiler des images une à une, avec deux flèches.
 
 ## À fournir

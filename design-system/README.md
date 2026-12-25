@@ -1,5 +1,7 @@
 # Metro 8, le design system
 
+**Français** · [English](README.en.md)
+
 Des tuiles, une grille de 20 px, et du texte pour tout le reste.
 
 Metro 8 reprend le langage visuel de Windows 8 : aplats de couleur, angles droits, grand texte fin, mouvement rapide. Il sert à des applications et des sites plein écran, en thème sombre ou clair.

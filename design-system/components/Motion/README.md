@@ -1,5 +1,7 @@
 # Motion
 
+**Français** · [English](README.en.md)
+
 Classes d'animation, à rejouer ici.
 
 ## À fournir
@@ -16,4 +18,4 @@ Classes d'animation, à rejouer ici.
 
 - Une page qui s'ouvre : `m8-anim-enter-page` sur le titre, puis sur chaque groupe.
 - Retirer la classe puis la remettre pour rejouer l'animation.
-- La liste complète, avec durées et courbes, est dans la section Mouvement.
+- La liste complète, avec durées et courbes, est dans [Mouvement](../../Mouvement.md).

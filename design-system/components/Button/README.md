@@ -1,5 +1,7 @@
 # Button
 
+**Français** · [English](README.en.md)
+
 Déclenche une action dans la page.
 
 ## À fournir

@@ -1,5 +1,7 @@
 # LiveTile
 
+**Français** · [English](README.en.md)
+
 Contenu d'une tuile : textes, grand chiffre, image ou deux faces qui défilent.
 
 ## À fournir

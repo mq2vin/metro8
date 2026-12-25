@@ -1,5 +1,7 @@
 # StartScreen
 
+**Français** · [English](README.en.md)
+
 Écran d'accueil : un titre et des groupes de tuiles qui défilent horizontalement.
 
 ## À fournir

@@ -1,5 +1,7 @@
 # Progress
 
+**Français** · [English](README.en.md)
+
 Barre, points et anneau pour montrer une attente.
 
 ## À fournir

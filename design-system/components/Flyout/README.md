@@ -1,5 +1,7 @@
 # Flyout
 
+**Français** · [English](README.en.md)
+
 Petite surface temporaire : une confirmation, un réglage, une précision.
 
 ## À fournir

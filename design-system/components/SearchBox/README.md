@@ -1,5 +1,7 @@
 # SearchBox
 
+**Français** · [English](README.en.md)
+
 Champ de recherche avec bouton et suggestions.
 
 ## À fournir

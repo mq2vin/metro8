@@ -1,5 +1,7 @@
 # Menu
 
+**Français** · [English](README.en.md)
+
 Liste d'actions liée à un bouton.
 
 ## À fournir

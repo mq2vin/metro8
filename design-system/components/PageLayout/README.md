@@ -1,5 +1,7 @@
 # PageLayout
 
+**Français** · [English](README.en.md)
+
 Page type : bouton retour, grand titre et contenu calés sur la grille.
 
 ## À fournir

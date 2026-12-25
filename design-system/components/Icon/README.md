@@ -1,5 +1,7 @@
 # Icon
 
+**Français** · [English](README.en.md)
+
 Police de 196 icônes monochromes.
 
 ## À fournir

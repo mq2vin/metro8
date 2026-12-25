@@ -1,5 +1,7 @@
 # Tile
 
+**Français** · [English](README.en.md)
+
 Raccourci coloré de l'écran d'accueil, en quatre tailles.
 
 ## À fournir

@@ -1,5 +1,7 @@
 # NavBar
 
+**Français** · [English](README.en.md)
+
 Commandes de navigation de 210 × 50 px, en haut de l'écran.
 
 ## À fournir

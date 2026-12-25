@@ -1,5 +1,7 @@
 # Hub
 
+**Français** · [English](README.en.md)
+
 Page d'entrée découpée en sections côte à côte, chacune avec son titre.
 
 ## À fournir

@@ -1,5 +1,7 @@
 # TextField
 
+**Français** · [English](README.en.md)
+
 Champ de texte, zone de texte et liste déroulante.
 
 ## À fournir

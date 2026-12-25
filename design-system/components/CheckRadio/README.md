@@ -1,5 +1,7 @@
 # CheckRadio
 
+**Français** · [English](README.en.md)
+
 Case à cocher et bouton radio, avec leur texte.
 
 ## À fournir
