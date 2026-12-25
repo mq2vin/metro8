@@ -235,7 +235,7 @@ body.m8 { margin: 0; }
    ========================================================================== */
 .m8-page { position: relative; min-height: 100vh; padding: var(--m8-content-top) 0 50px var(--m8-margin-left); }
 /* 45 px + ligne de 64 px en 42 pt : la ligne de base tombe a 100 px */
-.m8-page-header { position: absolute; top: 45px; left: var(--m8-margin-left); right: 20px; margin: 0;
+.m8-page-header { position: absolute; top: 45px; left: var(--m8-margin-left); right: 20px; margin: 0 0 -8px; padding-bottom: 8px; /* reserve pour les jambages (g, p) */
   font-size: 42pt; font-weight: 200; line-height: 64px; letter-spacing: 0; font-feature-settings: "ss20" 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .m8-page > .m8-back { position: absolute; top: 52px; left: 22px; } /* [WinJS] bouton de 45 px en 50/20, anneau de 41 px a l'interieur */
 .m8-groups { display: flex; width: max-content; gap: var(--m8-group-gap); align-items: flex-start; }
@@ -615,7 +615,7 @@ button.m8-hub-header:active, a.m8-hub-header:active { opacity: 0.4; }
 /* Contenu : 20 px a gauche, 15 px a droite, lignes de base a 40, 60, 80, 100 px */
 .m8-tile-content { position: absolute; inset: 24px 15px 0 20px; font-size: 11pt; font-weight: var(--m8-tile-text-weight, 300); line-height: 20px; }
 .m8-tile-content > * { margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.m8-tile-content > .m8-tile-head { margin: -11px 0 -1px; font-size: 20pt; font-weight: 200; line-height: 32px; } /* 20 pt Light, interligne 32 px */
+.m8-tile-content > .m8-tile-head { margin: -11px 0 -5px; padding-bottom: 4px; font-size: 20pt; font-weight: 200; line-height: 32px; } /* 20 pt Light, interligne 32 px ; 4 px de reserve pour les jambages (g, p) de Segoe UI */
 .m8-tile-content > * + .m8-tile-head { margin-top: 9px; }  /* listes 310 x 310 : un groupe tous les 80 px */
 .m8-tile-content > .m8-wrap { white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: var(--m8-lines, 4); }
 .m8-tile-content > .m8-tile-head.m8-wrap { -webkit-line-clamp: var(--m8-lines, 3); }
