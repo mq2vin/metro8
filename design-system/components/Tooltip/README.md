@@ -1,18 +1,18 @@
 # Tooltip
 
-**Français** · [English](README.en.md)
+**English** · [Lire en français](README.fr.md)
 
-Précise le rôle d'un élément au survol ou au focus.
+Explains an element's purpose on hover or focus.
 
-## À fournir
+## What to provide
 
-- Un `m8-tooltip`, relié à l'élément par `aria-describedby`.
+- An `m8-tooltip`, linked to the element with `aria-describedby`.
 
 ```html
-<div class="m8-tooltip" role="tooltip" id="aide">Ajouter aux favoris</div>
+<div class="m8-tooltip" role="tooltip" id="tip">Add to favorites</div>
 ```
 
-## Règles
+## Rules
 
-- Quelques mots, sans point final. Rien d'indispensable dedans.
-- À 12 px au-dessus de l'élément au clavier, 20 px à la souris.
+- A few words, with no final period. Nothing essential in it.
+- 12 px above the element with a keyboard, 20 px with a mouse.

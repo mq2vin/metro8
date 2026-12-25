@@ -1,25 +1,25 @@
 # PageLayout
 
-**Français** · [English](README.en.md)
+**English** · [Lire en français](README.fr.md)
 
-Page type : bouton retour, grand titre et contenu calés sur la grille.
+Standard page: back button, large title and content set on the grid.
 
-## À fournir
+## What to provide
 
-- `m8-page` sur le conteneur, `m8-page-header` sur le `<h1>`.
-- Un `m8-back` au besoin, puis le contenu.
+- `m8-page` on the container, `m8-page-header` on the `<h1>`.
+- An `m8-back` if needed, then the content.
 
 ```html
 <div class="m8-page">
-  <button class="m8-back" aria-label="Retour"></button>
+  <button class="m8-back" aria-label="Back"></button>
   <h1 class="m8-page-header">Photos</h1>
   <div class="m8-groups">…</div>
 </div>
 ```
 
-## Règles
+## Rules
 
-- Ligne de base du titre à 100 px du haut, contenu à `m8-content-top`, tout aligné sur `m8-margin-left`.
-- Le contenu déborde à droite et défile horizontalement ; la marge gauche large l'annonce.
-- `m8-group-gap` entre groupes, `m8-list-gap` entre colonnes de texte, `m8-tile-gap` entre images.
-- Pas de cadre ni de trait pour organiser la page : seulement l'alignement, la taille du texte et le vide.
+- Title baseline 100 px from the top, content at `m8-content-top`, everything aligned on `m8-margin-left`.
+- Content runs off the right edge and scrolls horizontally; the wide left margin hints at it.
+- `m8-group-gap` between groups, `m8-list-gap` between text columns, `m8-tile-gap` between images.
+- No frames or rules to organize the page: only alignment, text size and empty space.

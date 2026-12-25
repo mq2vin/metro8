@@ -1,6 +1,6 @@
 # Measurements
 
-[Français](Mesures.md) · **English**
+**English** · [Lire en français](Mesures.md)
 
 Exact size of each element, border and padding included. Do not round them to the grid.
 

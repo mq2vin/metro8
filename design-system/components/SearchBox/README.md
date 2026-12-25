@@ -1,23 +1,23 @@
 # SearchBox
 
-**Français** · [English](README.en.md)
+**English** · [Lire en français](README.fr.md)
 
-Champ de recherche avec bouton et suggestions.
+Search field with a button and suggestions.
 
-## À fournir
+## What to provide
 
-- Un `<input type="search">` et un `<button>` avec leurs `aria-label`.
-- Au besoin une liste `m8-search-results` ; `<mark>` souligne en couleur la partie saisie.
+- An `<input type="search">` and a `<button>`, each with an `aria-label`.
+- If needed, an `m8-search-results` list; `<mark>` colors the part already typed.
 
 ```html
 <div class="m8-search">
-  <input type="search" placeholder="Rechercher" aria-label="Rechercher">
-  <button aria-label="Lancer la recherche"></button>
+  <input type="search" placeholder="Search" aria-label="Search">
+  <button aria-label="Start search"></button>
 </div>
 ```
 
-## Règles
+## Rules
 
-- Cinq suggestions au plus.
-- La liste s'affiche quand le champ a le focus ; `aria-selected="true"` marque la suggestion active.
-- En haut à droite de la page, aligné sur le titre.
+- Five suggestions at most.
+- The list shows when the field has focus; `aria-selected="true"` marks the active suggestion.
+- Place it at the top right of the page, aligned with the title.

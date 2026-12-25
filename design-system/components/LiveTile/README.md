@@ -1,15 +1,15 @@
 # LiveTile
 
-**Français** · [English](README.en.md)
+**English** · [Lire en français](README.fr.md)
 
-Contenu d'une tuile : textes, grand chiffre, image ou deux faces qui défilent.
+Content of a tile: text, a large number, an image, or two sides that scroll.
 
-## À fournir
+## What to provide
 
-- Un bloc `m8-tile-content` avec une première ligne `m8-tile-head` (facultative) et jusqu'à 3 lignes (150 px) ou 9 lignes (310 px).
-- Pour un chiffre : `m8-tile-block` et sa légende `m8-tile-block-label`.
-- Pour une image : `m8-tile-image` (pleine), `m8-tile-thumb` (vignette) ou `m8-tile-banner` (bandeau).
-- Pour une tuile animée : `m8-tile-peek` contenant deux `m8-tile-face`.
+- An `m8-tile-content` block with an optional `m8-tile-head` first line and up to 3 lines (150 px) or 9 lines (310 px).
+- For a number: `m8-tile-block` and its caption, `m8-tile-block-label`.
+- For an image: `m8-tile-image` (full), `m8-tile-thumb` (thumbnail) or `m8-tile-banner` (banner).
+- For an animated tile: `m8-tile-peek` holding two `m8-tile-face` elements.
 
 ```html
 <button class="m8-tile m8-tile-wide m8-teal">
@@ -18,17 +18,17 @@ Contenu d'une tuile : textes, grand chiffre, image ou deux faces qui défilent.
     <span class="m8-tile-face">
       <span class="m8-tile-content">
         <span class="m8-tile-head">Camille Roux</span>
-        <span>Compte rendu de lundi</span>
+        <span>Monday's meeting notes</span>
       </span>
     </span>
   </span>
-  <span class="m8-tile-name">Courrier</span>
+  <span class="m8-tile-name">Mail</span>
 </button>
 ```
 
-## Règles
+## Rules
 
-- Le texte tient sur une ligne et se coupe par des points de suspension ; `m8-wrap` l'autorise à passer à la ligne.
-- Mettre dans la tuile l'information elle-même (le titre du message), pas une invitation à ouvrir.
-- Si le contenu bouge, garder le nom ou le logo fixe en bas à gauche.
-- L'animation s'arrête d'elle-même quand la personne réduit les animations : la première face doit suffire.
+- Text stays on one line and is cut with an ellipsis; `m8-wrap` lets it wrap.
+- Put the information itself on the tile (the message subject), not an invitation to open it.
+- If the content moves, keep the name or logo still at the bottom left.
+- The animation stops by itself when someone turns on reduced motion: the first side must be enough on its own.

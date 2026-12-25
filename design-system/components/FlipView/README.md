@@ -1,23 +1,23 @@
 # FlipView
 
-**Français** · [English](README.en.md)
+**English** · [Lire en français](README.fr.md)
 
-Fait défiler des images une à une, avec deux flèches.
+Shows images one at a time, with two arrows.
 
-## À fournir
+## What to provide
 
-- Un `m8-flipview` avec une hauteur, l'image courante et deux boutons `m8-flip-prev` et `m8-flip-next` avec `aria-label`.
-- Le changement d'image se fait en script.
+- An `m8-flipview` with a height, the current image, and two buttons, `m8-flip-prev` and `m8-flip-next`, with an `aria-label`.
+- Changing the image is done in script.
 
 ```html
 <div class="m8-flipview">
   <img src="…" alt="…">
-  <button class="m8-flip-prev" aria-label="Précédent"></button>
-  <button class="m8-flip-next" aria-label="Suivant"></button>
+  <button class="m8-flip-prev" aria-label="Previous"></button>
+  <button class="m8-flip-next" aria-label="Next"></button>
 </div>
 ```
 
-## Règles
+## Rules
 
-- Moins de 10 images ; jusqu'à 25 avec un indicateur de position.
-- Les flèches restent sur l'image, sans fond de page derrière.
+- Fewer than 10 images; up to 25 with a position indicator.
+- Keep the arrows on the image, with no page background behind them.

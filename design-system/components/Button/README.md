@@ -1,22 +1,22 @@
 # Button
 
-**Français** · [English](README.en.md)
+**English** · [Lire en français](README.fr.md)
 
-Déclenche une action dans la page.
+Triggers an action on the page.
 
-## À fournir
+## What to provide
 
-- Un verbe : « Enregistrer », « Tout effacer ».
-- `m8-button-accent` pour l'action principale.
+- A verb: "Save", "Clear all".
+- `m8-button-accent` for the main action.
 
 ```html
-<button class="m8-button m8-button-accent">Enregistrer</button>
-<button class="m8-button">Annuler</button>
+<button class="m8-button m8-button-accent">Save</button>
+<button class="m8-button">Cancel</button>
 ```
 
-## Règles
+## Rules
 
-- Un seul bouton d'accent par écran ou par message.
-- 90 × 32 px minimum ; le bouton s'élargit avec son texte, qui reste sur une ligne.
-- 20 px entre deux boutons, l'action principale à gauche.
-- Pas d'icône dans un bouton : pour une icône, utiliser une commande de `AppBar`.
+- One accent button per screen or message.
+- At least 90 × 32 px; the button widens with its text, which stays on one line.
+- 20 px between two buttons, with the main action on the left.
+- No icon in a button: for an icon, use an `AppBar` command.

@@ -1,6 +1,6 @@
 # Motion
 
-[Français](Mouvement.md) · **English**
+**English** · [Lire en français](Mouvement.md)
 
 Motion explains where an element comes from and where it goes. Shared curve: `m8-ease`. To stagger a series, give each element its rank: `style="--m8-i: 2"`.
 

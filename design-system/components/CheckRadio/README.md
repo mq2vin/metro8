@@ -1,20 +1,20 @@
 # CheckRadio
 
-**Français** · [English](README.en.md)
+**English** · [Lire en français](README.fr.md)
 
-Case à cocher et bouton radio, avec leur texte.
+Checkbox and radio button, with their text.
 
-## À fournir
+## What to provide
 
-- Un `<label class="m8-check">` qui contient l'`<input>` puis le texte.
+- A `<label class="m8-check">` holding the `<input>`, then the text.
 
 ```html
-<label class="m8-check"><input type="checkbox" checked>Recevoir les alertes</label>
-<label class="m8-check"><input type="radio" name="unite">Celsius</label>
+<label class="m8-check"><input type="checkbox" checked>Get alerts</label>
+<label class="m8-check"><input type="radio" name="unit">Celsius</label>
 ```
 
-## Règles
+## Rules
 
-- Cases : choix indépendants. Radios : un seul choix, de 2 à 7 options.
-- Effet immédiat, sans bouton Enregistrer : préférer `ToggleSwitch`.
-- Une option par ligne.
+- Checkboxes: independent choices. Radio buttons: a single choice, 2 to 7 options.
+- If the effect is immediate, with no Save button, prefer `ToggleSwitch`.
+- One option per line.

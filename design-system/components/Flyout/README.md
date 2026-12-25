@@ -1,24 +1,24 @@
 # Flyout
 
-**Français** · [English](README.en.md)
+**English** · [Lire en français](README.fr.md)
 
-Petite surface temporaire : une confirmation, un réglage, une précision.
+Small temporary surface: a confirmation, a setting, a detail.
 
-## À fournir
+## What to provide
 
-- Un `m8-flyout` avec `popover`, ouvert par `popovertarget`.
-- Un texte court et au plus une action.
+- An `m8-flyout` with `popover`, opened by `popovertarget`.
+- A short text and at most one action.
 
 ```html
-<button class="m8-button" popovertarget="suppr">Supprimer</button>
-<div class="m8-flyout" id="suppr" popover>
-  <p>Cette photo sera supprimée.</p>
-  <button class="m8-button">Supprimer</button>
+<button class="m8-button" popovertarget="del">Delete</button>
+<div class="m8-flyout" id="del" popover>
+  <p>This photo will be deleted.</p>
+  <button class="m8-button">Delete</button>
 </div>
 ```
 
-## Règles
+## Rules
 
-- Toucher à côté le ferme : pas de bouton Annuler.
-- Ni titre ni croix.
-- Mêmes règles de placement que `Menu`. 510 px de large au plus.
+- Tapping outside closes it: no Cancel button.
+- No title and no close button.
+- Same placement rules as `Menu`. At most 510 px wide.

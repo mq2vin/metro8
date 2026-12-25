@@ -1,108 +1,110 @@
-# Metro 8, le design system
+# Metro 8, the design system
 
-**Français** · [English](README.en.md)
+**English** · [Lire en français](README.fr.md)
 
-Des tuiles, une grille de 20 px, et du texte pour tout le reste.
+Tiles, a 20 px grid, and text for everything else.
 
-Metro 8 reprend le langage visuel de Windows 8 : aplats de couleur, angles droits, grand texte fin, mouvement rapide. Il sert à des applications et des sites plein écran, en thème sombre ou clair.
+Metro 8 follows the visual language of Windows 8: flat color, square corners, large thin text, quick motion. It is meant for full-screen apps and sites, in a dark or light theme.
 
-## Voix et contenu
+The previews (`preview.html`) and the notes in `tokens.json` are in French.
 
-- **Des mots courts, dits simplement.** Un nom pour une tuile (« Courrier », « Météo »), un verbe pour une action (« Enregistrer », « Tout effacer »).
-- **Majuscule au premier mot seulement** : « Tout effacer », jamais « Tout Effacer ». Jamais de texte tout en capitales.
-- **Les titres du pivot sont en minuscules** : « récents », « tous », « favoris ».
-- **Montrer l'information, pas le chemin pour y aller.** Une tuile affiche « Compte rendu de lundi », pas « 1 nouveau message ».
-- **Un message dit ce qui se passe, puis quoi faire** : « Aucune connexion », « Vérifiez votre réseau, puis réessayez. »
-- Pas d'emoji, pas de point d'exclamation.
+## Voice and content
 
-## Fondations visuelles
+- **Short, plain words.** A noun for a tile ("Mail", "Weather"), a verb for an action ("Save", "Clear all").
+- **Capitalize the first word only**: "Clear all", never "Clear All". Never set text in all capitals.
+- **Pivot headers are lowercase**: "recent", "all", "favorites".
+- **Show the information, not the way to it.** A tile says "Monday's meeting notes", not "1 new message".
+- **A message says what is happening, then what to do**: "No connection", "Check your network, then try again."
+- No emoji, no exclamation marks.
 
-### Principe
-Le contenu remplace la décoration. On organise une page par l'alignement, la taille du texte et le vide : pas de cadre, pas de trait, pas d'ombre, pas d'arrondi, pas de dégradé en dehors des tuiles.
+## Visual foundations
 
-### Couleur
-- Deux thèmes, `dark` (par défaut) et `light`, posés par `data-theme` sur la page ou sur une partie de la page.
-- Le texte est toujours en `m8-fg` sur `m8-bg`. La hiérarchie vient de la taille et de la graisse, pas de gris intermédiaires.
-- **Un seul accent par application**, `m8-accent` : bouton principal, sélection, interrupteurs, progression. Le violet d'origine se remplace par une classe `m8-accent-…` sur la racine (20 couleurs). Au-dessus, le texte est en `m8-on-accent`.
-- **Les couleurs de tuile sont réservées à l'écran d'accueil.** Chacune va du foncé (`m8-teal-from`) au clair (`m8-teal-to`), de gauche à droite. Fond de l'écran : `m8-start-bg`.
-- Un élément enfoncé s'inverse : fond `m8-fg`, texte `m8-fg-inverse`.
-- **Contrastes à surveiller.** Plusieurs couleurs d'origine sont trop claires pour un petit texte blanc : le côté clair des tuiles sarcelle, bleue, orange et verte, et des accents comme `m8-accent-lime`, `m8-accent-amber` ou `m8-accent-yellow`. Leur note donne le rapport exact.
+### Principle
+Content replaces decoration. Alignment, text size and empty space organize a page: no frames, no rules, no shadows, no rounded corners, and no gradients outside tiles.
 
-### Typographie
-- Segoe UI, en cinq graisses : Light (200), Semilight (300), Regular (400), Semibold (600), Bold (700). Sur un appareil qui ne l'a pas, Selawik prend le relais avec les mêmes largeurs.
-- **Peu de tailles, très écartées** : `m8-type-xx-large` (titre de page), `m8-type-x-large` (titre de groupe), puis une seule taille de texte en trois graisses, `m8-type-large`, `m8-type-medium` et `m8-type-small`. `m8-type-xx-small` pour les légendes.
-- Le texte par défaut est `m8-type-small`, en Semilight. Plus c'est grand, plus c'est fin.
-- Toujours aligné à gauche. Jamais centré, sauf dans un bouton.
+### Color
+- Two themes, `dark` (the default) and `light`, set with `data-theme` on the page or on part of it.
+- Text is always `m8-fg` on `m8-bg`. Hierarchy comes from size and weight, not from in-between grays.
+- **One accent per app**, `m8-accent`: main button, selection, switches, progress. To replace the original purple, add an `m8-accent-…` class to the root (20 colors). Text on top of it uses `m8-on-accent`.
+- **Tile colors are for the start screen only.** Each one goes from dark (`m8-teal-from`) to light (`m8-teal-to`), left to right. Screen background: `m8-start-bg`.
+- A pressed element inverts: `m8-fg` background, `m8-fg-inverse` text.
+- **Watch the contrast.** Several original colors are too light for small white text: the light side of the teal, blue, orange and green tiles, and accents such as `m8-accent-lime`, `m8-accent-amber` or `m8-accent-yellow`. Their note in `tokens.json` gives the exact ratio.
 
-### Grille et espacement
-- Unité `m8-unit` (20 px), divisée en `m8-subunit` (5 px).
-- Titre et contenu partent de `m8-margin-left` (120 px). Ligne de base du titre à 100 px, contenu à `m8-content-top` (140 px).
-- `m8-tile-gap` (10 px) entre images ou tuiles, `m8-unit` entre lignes de liste, `m8-list-gap` (40 px) entre colonnes, `m8-group-gap` (80 px) entre groupes.
-- Une page riche défile **horizontalement**. Sur téléphone, elle défile verticalement et `m8-margin-left` passe à 20 px.
+### Typography
+- Segoe UI in five weights: Light (200), Semilight (300), Regular (400), Semibold (600), Bold (700). On a device without it, Selawik takes over with the same widths.
+- **Few sizes, far apart**: `m8-type-xx-large` (page title), `m8-type-x-large` (group title), then a single text size in three weights, `m8-type-large`, `m8-type-medium` and `m8-type-small`. `m8-type-xx-small` is for captions.
+- Default text is `m8-type-small`, in Semilight. The larger the text, the thinner it gets.
+- Always left-aligned. Never centered, except in a button.
 
-### Forme
-- `m8-radius` vaut 0. Les seuls ronds sont de vrais cercles (`m8-radius-round`) : bouton retour, commandes de barre, radios.
-- Bordures de 2 px sur les contrôles et les surfaces flottantes. Aucune ombre.
+### Grid and spacing
+- The unit is `m8-unit` (20 px), divided into `m8-subunit` (5 px).
+- Title and content start at `m8-margin-left` (120 px). The title baseline sits at 100 px, the content at `m8-content-top` (140 px).
+- `m8-tile-gap` (10 px) between images or tiles, `m8-unit` between list rows, `m8-list-gap` (40 px) between columns, `m8-group-gap` (80 px) between groups.
+- A page with a lot of content scrolls **horizontally**. On a phone it scrolls vertically and `m8-margin-left` becomes 20 px.
 
-### États
-- Survol : voile léger, ou contour de 3 px (`m8-item-hover`) sur une tuile ou un élément de liste.
-- Enfoncé : inversion des couleurs, ou retrait de 2,5 % (7 px au plus) sur une tuile.
-- Focus clavier : contour pointillé de 1 px en `m8-fg`, plein de 2 px sur une tuile.
-- Désactivé : `m8-fg-disabled`.
+### Shape
+- `m8-radius` is 0. The only round shapes are true circles (`m8-radius-round`): back button, app bar commands, radio buttons.
+- 2 px borders on controls and floating surfaces. No shadows.
 
-### Mouvement
-Tout entre vite et se pose doucement : courbe `m8-ease`, déplacement court, léger fondu. Ce qui sort disparaît plus vite que ce qui entre. Voir [Mouvement](Mouvement.md).
+### States
+- Hover: a light veil, or a 3 px outline (`m8-item-hover`) on a tile or list item.
+- Pressed: inverted colors, or a 2.5% shrink (7 px at most) on a tile.
+- Keyboard focus: a 1 px dotted outline in `m8-fg`, or a solid 2 px one on a tile.
+- Disabled: `m8-fg-disabled`.
 
-## Iconographie
+### Motion
+Everything comes in fast and settles gently: the `m8-ease` curve, a short move, a slight fade. What leaves disappears faster than what arrives. See [Motion](Motion.md).
 
-- Une police de 196 icônes pleines, monochromes : classe `m8-icon`, puis `m8-icon-mail`, `m8-icon-settings`… La liste est dans le composant Icon.
-- L'icône prend la couleur du texte. Dans une commande de barre, elle est cerclée ; sur une tuile, elle est grande (64 px) et blanche.
-- Toujours un mot avec l'icône, visible ou en `aria-label`.
-- Pas de logo dans ce système : écrire le nom de l'application en texte, en `m8-type-xx-large`.
+## Icons
 
-## Composants
+- A font of 196 solid, single-color icons: the `m8-icon` class, then `m8-icon-mail`, `m8-icon-settings`… The [Icon preview](components/Icon/preview.html) lists them all.
+- An icon takes the color of the text. In an app bar command it is circled; on a tile it is large (64 px) and white.
+- Always pair an icon with a word, visible or in an `aria-label`.
+- This system has no logo: write the app name as text, in `m8-type-xx-large`.
 
-Chaque dossier contient un guide (`README.md`) et un aperçu à ouvrir dans un navigateur (`preview.html`).
+## Components
 
-| Famille | Composant | Rôle |
+Each folder holds a guide (`README.md`) and a preview to open in a browser (`preview.html`).
+
+| Family | Component | Purpose |
 |---|---|---|
-| Fondations | [Icon](components/Icon/README.md) | Police de 196 icônes monochromes. |
-| Fondations | [Motion](components/Motion/README.md) | Classes d'animation, à rejouer ici. |
-| Tuiles | [LiveTile](components/LiveTile/README.md) | Contenu d'une tuile : textes, grand chiffre, image ou deux faces qui défilent. |
-| Tuiles | [StartScreen](components/StartScreen/README.md) | Écran d'accueil : un titre et des groupes de tuiles qui défilent horizontalement. |
-| Tuiles | [Tile](components/Tile/README.md) | Raccourci coloré de l'écran d'accueil, en quatre tailles. |
-| Actions | [AppBar](components/AppBar/README.md) | Barre de commandes rondes en bas de l'écran, pour les actions sur le contenu. |
-| Actions | [BackButton](components/BackButton/README.md) | Cercle de 41 px qui ramène à la page précédente. |
-| Actions | [Button](components/Button/README.md) | Déclenche une action dans la page. |
-| Actions | [Menu](components/Menu/README.md) | Liste d'actions liée à un bouton. |
-| Saisie | [CheckRadio](components/CheckRadio/README.md) | Case à cocher et bouton radio, avec leur texte. |
-| Saisie | [SearchBox](components/SearchBox/README.md) | Champ de recherche avec bouton et suggestions. |
-| Saisie | [Slider](components/Slider/README.md) | Choisit une valeur approximative sur une plage. |
-| Saisie | [TextField](components/TextField/README.md) | Champ de texte, zone de texte et liste déroulante. |
-| Saisie | [ToggleSwitch](components/ToggleSwitch/README.md) | Active ou désactive un réglage, avec effet immédiat. |
-| Navigation | [FlipView](components/FlipView/README.md) | Fait défiler des images une à une, avec deux flèches. |
-| Navigation | [Hub](components/Hub/README.md) | Page d'entrée découpée en sections côte à côte, chacune avec son titre. |
-| Navigation | [NavBar](components/NavBar/README.md) | Commandes de navigation de 210 × 50 px, en haut de l'écran. |
-| Navigation | [PageLayout](components/PageLayout/README.md) | Page type : bouton retour, grand titre et contenu calés sur la grille. |
-| Navigation | [Pivot](components/Pivot/README.md) | Onglets en très grand texte pour passer d'une vue à l'autre. |
-| Navigation | [SelectionList](components/SelectionList/README.md) | Grille d'éléments que l'on peut sélectionner. |
-| Surfaces | [Flyout](components/Flyout/README.md) | Petite surface temporaire : une confirmation, un réglage, une précision. |
-| Surfaces | [MessageDialog](components/MessageDialog/README.md) | Interrompt la personne pour une décision ou une erreur bloquante. |
-| Surfaces | [SettingsPane](components/SettingsPane/README.md) | Panneau de réglages qui glisse depuis le bord droit. |
-| Surfaces | [Tooltip](components/Tooltip/README.md) | Précise le rôle d'un élément au survol ou au focus. |
-| État | [Progress](components/Progress/README.md) | Barre, points et anneau pour montrer une attente. |
-| État | [Rating](components/Rating/README.md) | Note sur cinq étoiles. |
+| Foundations | [Icon](components/Icon/README.md) | Font of 196 single-color icons. |
+| Foundations | [Motion](components/Motion/README.md) | Animation classes, to replay in the preview. |
+| Tiles | [LiveTile](components/LiveTile/README.md) | Content of a tile: text, a large number, an image, or two sides that scroll. |
+| Tiles | [StartScreen](components/StartScreen/README.md) | Start screen: a title and groups of tiles that scroll horizontally. |
+| Tiles | [Tile](components/Tile/README.md) | Colored shortcut on the start screen, in four sizes. |
+| Actions | [AppBar](components/AppBar/README.md) | Bar of round commands at the bottom of the screen, for actions on the content. |
+| Actions | [BackButton](components/BackButton/README.md) | A 41 px circle that goes back to the previous page. |
+| Actions | [Button](components/Button/README.md) | Triggers an action on the page. |
+| Actions | [Menu](components/Menu/README.md) | List of actions tied to a button. |
+| Input | [CheckRadio](components/CheckRadio/README.md) | Checkbox and radio button, with their text. |
+| Input | [SearchBox](components/SearchBox/README.md) | Search field with a button and suggestions. |
+| Input | [Slider](components/Slider/README.md) | Picks an approximate value in a range. |
+| Input | [TextField](components/TextField/README.md) | Text field, text area and drop-down list. |
+| Input | [ToggleSwitch](components/ToggleSwitch/README.md) | Turns a setting on or off, with immediate effect. |
+| Navigation | [FlipView](components/FlipView/README.md) | Shows images one at a time, with two arrows. |
+| Navigation | [Hub](components/Hub/README.md) | Landing page split into side-by-side sections, each with its own title. |
+| Navigation | [NavBar](components/NavBar/README.md) | Navigation commands of 210 × 50 px, at the top of the screen. |
+| Navigation | [PageLayout](components/PageLayout/README.md) | Standard page: back button, large title and content set on the grid. |
+| Navigation | [Pivot](components/Pivot/README.md) | Tabs in very large text to move from one view to another. |
+| Navigation | [SelectionList](components/SelectionList/README.md) | Grid of items that can be selected. |
+| Surfaces | [Flyout](components/Flyout/README.md) | Small temporary surface: a confirmation, a setting, a detail. |
+| Surfaces | [MessageDialog](components/MessageDialog/README.md) | Interrupts the person for a decision or a blocking error. |
+| Surfaces | [SettingsPane](components/SettingsPane/README.md) | Settings pane that slides in from the right edge. |
+| Surfaces | [Tooltip](components/Tooltip/README.md) | Explains an element's purpose on hover or focus. |
+| Status | [Progress](components/Progress/README.md) | Bar, dots and ring to show a wait. |
+| Status | [Rating](components/Rating/README.md) | Rating out of five stars. |
 
-Mesures exactes : [Mesures.md](Mesures.md). Animations : [Mouvement.md](Mouvement.md).
+Exact sizes: [Measurements](Measurements.md). Animations: [Motion](Motion.md).
 
-## Mise en œuvre
+## Using it
 
-1. Charger `tokens.css` (les variables de `tokens.json`), puis `components/bundle.css`. Sans les variables, les composants n'ont ni couleur ni police.
-2. Mettre `class="m8"` sur la racine et `data-theme="dark"` ou `"light"` sur la page. Pour changer de thème dans une partie de la page : `class="m8" data-theme="light"`.
-3. Écrire le HTML des composants tel que leur guide le donne. Tout est en CSS : aucun composant React, aucun script à charger.
-4. Menus, flyouts, panneau et barre s'ouvrent avec l'attribut HTML `popover` et s'animent seuls.
-5. Restent à écrire en script : la position d'un menu près de son bouton, le changement d'onglet du pivot, la sélection dans une liste, le défilement des images.
+1. Load `tokens.css` (the variables from `tokens.json`), then `components/bundle.css`. Without the variables, components have no color and no font.
+2. Put `class="m8"` on the root and `data-theme="dark"` or `"light"` on the page. To change the theme in one part of the page: `class="m8" data-theme="light"`.
+3. Write the component HTML exactly as its guide shows. Everything is CSS: no React components, no script to load.
+4. Menus, flyouts, the settings pane and the app bar open with the HTML `popover` attribute and animate by themselves.
+5. Left for you to script: placing a menu next to its button, switching pivot tabs, selecting items in a list, moving between images.
 
-Le violet de Windows 8, les tuiles et Segoe UI évoquent fortement Microsoft : ne pas ajouter le logo Windows ni présenter une application comme un produit Microsoft.
+Windows 8 purple, tiles and Segoe UI strongly suggest Microsoft: do not add the Windows logo, and do not present an app as a Microsoft product.
 
-Licences : mesures et icônes adaptées de WinJS (Apache 2.0), points de chargement de WinUI (MIT), Selawik (SIL OFL 1.1). Les textes sont dans [`licenses/`](../licenses) et [`fonts/`](fonts/LICENSE-Selawik-OFL.txt).
+Licenses: measurements and icons adapted from WinJS (Apache 2.0), loading dots from WinUI (MIT), Selawik (SIL OFL 1.1). The full texts are in [`licenses/`](../licenses) and [`fonts/`](fonts/LICENSE-Selawik-OFL.txt).

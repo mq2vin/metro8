@@ -1,6 +1,6 @@
 # Mouvement
 
-**Français** · [English](Motion.md)
+[English](Motion.md) · **Français**
 
 Le mouvement explique d'où vient un élément et où il va. Courbe commune : `m8-ease`. Pour décaler une série, donner à chaque élément son rang : `style="--m8-i: 2"`.
 

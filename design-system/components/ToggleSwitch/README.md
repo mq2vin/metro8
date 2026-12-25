@@ -1,24 +1,24 @@
 # ToggleSwitch
 
-**Français** · [English](README.en.md)
+**English** · [Lire en français](README.fr.md)
 
-Active ou désactive un réglage, avec effet immédiat.
+Turns a setting on or off, with immediate effect.
 
-## À fournir
+## What to provide
 
-- Un titre `m8-toggle-header`.
-- L'`<input type="checkbox" role="switch">`, placé avant la valeur.
-- Les deux textes d'état dans `data-on` et `data-off`.
+- An `m8-toggle-header` title.
+- The `<input type="checkbox" role="switch">`, placed before the value.
+- The two state texts in `data-on` and `data-off`.
 
 ```html
 <label class="m8-toggle">
   <span class="m8-toggle-header">Wi-Fi</span>
   <input type="checkbox" role="switch" checked>
-  <span class="m8-toggle-value" data-on="Activé" data-off="Désactivé"></span>
+  <span class="m8-toggle-value" data-on="On" data-off="Off"></span>
 </label>
 ```
 
-## Règles
+## Rules
 
-- Toujours écrire l'état en toutes lettres : la couleur seule ne suffit pas.
-- Nommer le réglage, pas l'action : « Wi-Fi », pas « Activer le Wi-Fi ».
+- Always write the state in words: color alone is not enough.
+- Name the setting, not the action: "Wi-Fi", not "Turn on Wi-Fi".

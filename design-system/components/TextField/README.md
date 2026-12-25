@@ -1,23 +1,23 @@
 # TextField
 
-**Français** · [English](README.en.md)
+**English** · [Lire en français](README.fr.md)
 
-Champ de texte, zone de texte et liste déroulante.
+Text field, text area and drop-down list.
 
-## À fournir
+## What to provide
 
-- Un `<label class="m8-label">` au-dessus du champ.
-- `m8-input`, `m8-textarea` ou `m8-select` sur l'élément natif.
-- `m8-picker` autour de plusieurs listes pour une date ou une heure.
+- A `<label class="m8-label">` above the field.
+- `m8-input`, `m8-textarea` or `m8-select` on the native element.
+- `m8-picker` around several lists for a date or a time.
 
 ```html
-<label class="m8-label" for="nom">Nom</label>
-<input class="m8-input" id="nom" placeholder="Camille Roux">
+<label class="m8-label" for="name">Name</label>
+<input class="m8-input" id="name" placeholder="Camille Roux">
 ```
 
-## Règles
+## Rules
 
-- Champs clairs dans les deux thèmes, texte noir (`m8-field-fg`).
-- Le texte d'exemple ne remplace pas l'étiquette.
-- En erreur, le contour `m8-field-invalid` s'accompagne d'un message en `m8-type-xx-small` sous le champ.
-- Moins de 8 choix : préférer des boutons radio.
+- Light fields in both themes, black text (`m8-field-fg`).
+- Placeholder text does not replace the label.
+- On error, the `m8-field-invalid` outline comes with a message in `m8-type-xx-small` below the field.
+- Fewer than 8 choices: prefer radio buttons.

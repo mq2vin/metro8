@@ -1,24 +1,24 @@
 # Progress
 
-**Français** · [English](README.en.md)
+**English** · [Lire en français](README.fr.md)
 
-Barre, points et anneau pour montrer une attente.
+Bar, dots and ring to show a wait.
 
-## À fournir
+## What to provide
 
-- Durée connue : `<progress class="m8-progress">` avec `value` et `max`.
-- Durée inconnue : `m8-dots` (5 `<i>`) ou `m8-ring` (5 `<i>`, 6 pour `m8-large`).
-- `m8-medium` ou `m8-large` pour la taille ; `role="progressbar"` et un `aria-label`.
+- Known duration: `<progress class="m8-progress">` with `value` and `max`.
+- Unknown duration: `m8-dots` (5 `<i>`) or `m8-ring` (5 `<i>`, 6 for `m8-large`).
+- `m8-medium` or `m8-large` for the size; `role="progressbar"` and an `aria-label`.
 
 ```html
 <progress class="m8-progress m8-medium" value="65" max="100"></progress>
-<div class="m8-dots m8-medium" role="progressbar" aria-label="Chargement"><i></i><i></i><i></i><i></i><i></i></div>
-<div class="m8-ring m8-medium" role="progressbar" aria-label="Chargement"><i></i><i></i><i></i><i></i><i></i></div>
+<div class="m8-dots m8-medium" role="progressbar" aria-label="Loading"><i></i><i></i><i></i><i></i><i></i></div>
+<div class="m8-ring m8-medium" role="progressbar" aria-label="Loading"><i></i><i></i><i></i><i></i><i></i></div>
 ```
 
-## Règles
+## Rules
 
-- Rien sous 2 secondes d'attente.
-- Points quand on peut continuer à travailler, anneau quand il faut attendre.
-- Au-delà de 10 secondes, proposer d'annuler.
-- `m8-paused` estompe une barre en pause.
+- Show nothing for a wait under 2 seconds.
+- Dots when people can keep working, a ring when they have to wait.
+- Beyond 10 seconds, offer to cancel.
+- `m8-paused` dims a paused bar.

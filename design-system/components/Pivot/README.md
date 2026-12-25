@@ -1,24 +1,24 @@
 # Pivot
 
-**Français** · [English](README.en.md)
+**English** · [Lire en français](README.fr.md)
 
-Onglets en très grand texte pour passer d'une vue à l'autre.
+Tabs in very large text to move from one view to another.
 
-## À fournir
+## What to provide
 
-- Des boutons `m8-pivot-header` dans `m8-pivot-headers`, `aria-selected="true"` sur l'actif.
-- Le contenu dans `m8-pivot-item`.
-- Le changement d'onglet se fait en script.
+- `m8-pivot-header` buttons inside `m8-pivot-headers`, with `aria-selected="true"` on the active one.
+- The content in `m8-pivot-item`.
+- Switching tabs is done in script.
 
 ```html
 <div class="m8-pivot-headers" role="tablist">
-  <button class="m8-pivot-header" role="tab" aria-selected="true">récents</button>
-  <button class="m8-pivot-header" role="tab" aria-selected="false">tous</button>
+  <button class="m8-pivot-header" role="tab" aria-selected="true">recent</button>
+  <button class="m8-pivot-header" role="tab" aria-selected="false">all</button>
 </div>
 ```
 
-## Règles
+## Rules
 
-- Titres en minuscules, un ou deux mots, cinq onglets au plus.
-- Le contenu entrant prend `m8-anim-slide-left-in` (onglet suivant) ou `m8-anim-slide-right-in` (précédent).
-- Les titres peuvent être coupés à droite : c'est ce qui invite à glisser.
+- Lowercase headers, one or two words, five tabs at most.
+- Incoming content takes `m8-anim-slide-left-in` (next tab) or `m8-anim-slide-right-in` (previous tab).
+- Headers may be cut off on the right: that is what invites people to swipe.

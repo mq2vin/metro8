@@ -1,28 +1,28 @@
 # MessageDialog
 
-**Français** · [English](README.en.md)
+**English** · [Lire en français](README.fr.md)
 
-Interrompt la personne pour une décision ou une erreur bloquante.
+Interrupts the person for a decision or a blocking error.
 
-## À fournir
+## What to provide
 
-- Un `<dialog class="m8-dialog m8" data-theme="light">`, ouvert par `showModal()`.
-- Un titre, une phrase, un ou deux boutons.
+- A `<dialog class="m8-dialog m8" data-theme="light">`, opened with `showModal()`.
+- A title, one sentence, one or two buttons.
 
 ```html
 <dialog class="m8-dialog m8" data-theme="light">
-  <h2>Aucune connexion</h2>
-  <p>Vérifiez votre réseau, puis réessayez.</p>
+  <h2>No connection</h2>
+  <p>Check your network, then try again.</p>
   <form method="dialog" class="m8-dialog-buttons">
-    <button class="m8-button m8-button-accent">Réessayer</button>
-    <button class="m8-button">Fermer</button>
+    <button class="m8-button m8-button-accent">Try again</button>
+    <button class="m8-button">Close</button>
   </form>
 </dialog>
 ```
 
-## Règles
+## Rules
 
-- Bandeau blanc sur toute la largeur, contenu sur la moitié centrale.
-- Le titre dit ce qui se passe, la phrase dit quoi faire.
-- Pour une simple confirmation, préférer `Flyout`.
-- Mise en page reconstituée : Microsoft n'en publie pas les mesures.
+- A white band across the full width, with the content in the middle half.
+- The title says what is happening, the sentence says what to do.
+- For a simple confirmation, prefer `Flyout`.
+- Reconstructed layout: Microsoft does not publish its measurements.

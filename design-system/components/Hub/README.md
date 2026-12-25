@@ -1,24 +1,24 @@
 # Hub
 
-**Français** · [English](README.en.md)
+**English** · [Lire en français](README.fr.md)
 
-Page d'entrée découpée en sections côte à côte, chacune avec son titre.
+Landing page split into side-by-side sections, each with its own title.
 
-## À fournir
+## What to provide
 
-- Un `m8-hub` ; une `m8-hub-section` par thème.
-- Un `m8-hub-header` : lien ou bouton s'il mène à une page (un chevron s'ajoute), titre simple sinon.
+- An `m8-hub`; one `m8-hub-section` per topic.
+- An `m8-hub-header`: a link or button if it leads to a page (a chevron is added), a plain title otherwise.
 
 ```html
 <div class="m8-hub">
   <section class="m8-hub-section">
-    <a class="m8-hub-header" href="#">Actualités</a>
+    <a class="m8-hub-header" href="#">News</a>
     …
   </section>
 </div>
 ```
 
-## Règles
+## Rules
 
-- Montrer du vrai contenu, pas un menu de liens.
-- Trois à six sections, la plus importante à gauche.
+- Show real content, not a menu of links.
+- Three to six sections, the most important one on the left.

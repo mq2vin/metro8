@@ -1,6 +1,6 @@
 # Mesures
 
-**Français** · [English](Measurements.md)
+[English](Measurements.md) · **Français**
 
 Dimensions exactes des éléments, bordure et marges intérieures comprises. Ne pas les arrondir à la grille.
 

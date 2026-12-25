@@ -1,17 +1,17 @@
 # StartScreen
 
-**Français** · [English](README.en.md)
+**English** · [Lire en français](README.fr.md)
 
-Écran d'accueil : un titre et des groupes de tuiles qui défilent horizontalement.
+Start screen: a title and groups of tiles that scroll horizontally.
 
-## À fournir
+## What to provide
 
-- Un titre court dans `m8-start-title`.
-- Un `m8-groups` avec un `m8-tiles` par groupe.
+- A short title in `m8-start-title`.
+- An `m8-groups` with one `m8-tiles` per group.
 
 ```html
 <main class="m8-start">
-  <h1 class="m8-start-title">Accueil</h1>
+  <h1 class="m8-start-title">Start</h1>
   <div class="m8-groups">
     <div class="m8-tiles">…</div>
     <div class="m8-tiles">…</div>
@@ -19,8 +19,8 @@
 </main>
 ```
 
-## Règles
+## Rules
 
-- Fond `m8-start-bg` dans les deux thèmes, texte en `m8-on-accent`.
-- Trois rangées de tuiles moyennes pour un écran de 768 px de haut.
-- `m8-group-gap` entre deux groupes ; ne pas tracer de séparateur.
+- `m8-start-bg` background in both themes, text in `m8-on-accent`.
+- Three rows of medium tiles for a screen 768 px high.
+- `m8-group-gap` between two groups; do not draw a separator.

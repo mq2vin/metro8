@@ -1,21 +1,21 @@
 # NavBar
 
-**Français** · [English](README.en.md)
+**English** · [Lire en français](README.fr.md)
 
-Commandes de navigation de 210 × 50 px, en haut de l'écran.
+Navigation commands of 210 × 50 px, at the top of the screen.
 
-## À fournir
+## What to provide
 
-- Un `<nav>` avec `aria-label`.
-- Des liens ou boutons `m8-nav-command` avec icône ; `aria-current="page"` sur la page affichée.
+- A `<nav>` with an `aria-label`.
+- `m8-nav-command` links or buttons with an icon; `aria-current="page"` on the page being shown.
 
 ```html
 <nav class="m8-navbar" aria-label="Sections">
-  <a class="m8-nav-command" href="#" aria-current="page"><span class="m8-icon m8-icon-home"></span>Accueil</a>
+  <a class="m8-nav-command" href="#" aria-current="page"><span class="m8-icon m8-icon-home"></span>Home</a>
 </nav>
 ```
 
-## Règles
+## Rules
 
-- Des destinations seulement ; les actions vont dans `AppBar`.
-- Un mot par commande.
+- Destinations only; actions go in `AppBar`.
+- One word per command.

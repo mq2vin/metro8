@@ -1,13 +1,13 @@
 # SelectionList
 
-**Français** · [English](README.en.md)
+**English** · [Lire en français](README.fr.md)
 
-Grille d'éléments que l'on peut sélectionner.
+Grid of items that can be selected.
 
-## À fournir
+## What to provide
 
-- Un `m8-list` (`role="listbox"`) et des `m8-item` (`role="option"`).
-- `aria-selected`, basculé en script.
+- An `m8-list` (`role="listbox"`) and `m8-item` elements (`role="option"`).
+- `aria-selected`, toggled in script.
 
 ```html
 <div class="m8-list" role="listbox" aria-multiselectable="true">
@@ -15,8 +15,8 @@ Grille d'éléments que l'on peut sélectionner.
 </div>
 ```
 
-## Règles
+## Rules
 
-- Sélection : bordure de 4 px et coin coché, en `m8-accent`.
-- Une sélection ouvre `AppBar` avec les actions possibles.
-- `m8-tile-gap` entre les éléments. Au-delà de 280 px de côté, régler `--m8-press` à 1 - 7 / taille.
+- Selection: a 4 px border and a checked corner, in `m8-accent`.
+- Selecting an item opens `AppBar` with the available actions.
+- `m8-tile-gap` between items. For items larger than 280 px on a side, set `--m8-press` to 1 - 7 / size.

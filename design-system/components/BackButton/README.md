@@ -1,19 +1,19 @@
 # BackButton
 
-**Français** · [English](README.en.md)
+**English** · [Lire en français](README.fr.md)
 
-Cercle de 41 px qui ramène à la page précédente.
+A 41 px circle that goes back to the previous page.
 
-## À fournir
+## What to provide
 
-- Un `aria-label`.
-- `m8-back-small` (30 px) dans l'en-tête d'un panneau.
+- An `aria-label`.
+- `m8-back-small` (30 px) in the header of a pane.
 
 ```html
-<button class="m8-back" aria-label="Retour"></button>
+<button class="m8-back" aria-label="Back"></button>
 ```
 
-## Règles
+## Rules
 
-- Le placer à gauche du titre de page, dans la marge `m8-margin-left`. Dans `m8-page`, il s'y met seul.
-- Sans page précédente, le désactiver : il disparaît sans décaler le titre.
+- Place it to the left of the page title, in the `m8-margin-left` margin. Inside `m8-page` it goes there by itself.
+- With no previous page, disable it: it disappears without shifting the title.
