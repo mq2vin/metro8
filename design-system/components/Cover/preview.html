@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cover, Metro 8</title>
+<link rel="stylesheet" href="../../tokens.css">
+<link rel="stylesheet" href="../bundle.css">
+</head>
+<body>
+<style>
+html, body { margin: 0; }
+.cover { position: relative; width: 960px; height: 288px; overflow: hidden; background: var(--m8-start-bg); }
+.cover svg { position: absolute; inset: 0; }
+.cover rect { rx: var(--m8-radius); }
+.teal { fill: var(--m8-teal-to); } .orange { fill: var(--m8-orange-from); } .purple { fill: var(--m8-purple-to); } .green { fill: var(--m8-green-from); }
+.blue { fill: var(--m8-blue-from); } .teal2 { fill: var(--m8-teal-from); }
+.txt { position: absolute; left: 40px; bottom: 34px; width: 420px; color: var(--m8-on-accent); font-family: var(--font-segoe); }
+.name { font-size: 104px; line-height: 0.95; font-weight: 200; white-space: nowrap; margin-left: -6px; }
+.tag { margin-top: 14px; font-size: 14px; line-height: 20px; font-weight: 400; }
+</style>
+<div class="cover"><svg viewBox="0 0 960 288" width="960" height="288" aria-hidden="true"><rect class="teal" x="490" y="0" width="278" height="134"/><rect class="orange" x="778" y="0" width="134" height="134"/><rect class="purple" x="922" y="0" width="134" height="134"/><rect class="green" x="490" y="144" width="134" height="134"/><rect class="blue" x="634" y="144" width="278" height="134"/><rect class="teal2" x="922" y="144" width="134" height="134"/></svg>
+<div class="txt"><div class="name">Metro 8</div><div class="tag">Des tuiles, une grille de 20 px, et du texte pour tout le reste.</div></div></div>
+</body>
+</html>

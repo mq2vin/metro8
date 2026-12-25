@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SelectionList, Metro 8</title>
+<link rel="stylesheet" href="../../tokens.css">
+<link rel="stylesheet" href="../bundle.css">
+</head>
+<body>
+<style>html,body{margin:0;background:var(--m8-bg)}.row{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center}.col{display:grid;gap:15px;justify-items:start;align-content:start}</style>
+<div class="m8" style="padding:20px">
+<div class="m8-list" role="listbox" aria-label="Photos" aria-multiselectable="true"><button class="m8-item" role="option" aria-selected="true" aria-label="Photo 1"><span style="display:block;width:150px;height:150px;background:var(--m8-accent-steel)"></span></button><button class="m8-item" role="option" aria-selected="false" aria-label="Photo 2"><span style="display:block;width:150px;height:150px;background:var(--m8-accent-olive)"></span></button><button class="m8-item" role="option" aria-selected="false" aria-label="Photo 3"><span style="display:block;width:150px;height:150px;background:var(--m8-accent-brown)"></span></button></div>
+</div>
+<script>
+document.querySelector('.m8-list').onclick = e => { const i = e.target.closest('.m8-item'); if (i) i.setAttribute('aria-selected', i.getAttribute('aria-selected') !== 'true'); };
+</script>
+</body>
+</html>

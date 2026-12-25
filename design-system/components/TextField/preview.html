@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TextField, Metro 8</title>
+<link rel="stylesheet" href="../../tokens.css">
+<link rel="stylesheet" href="../bundle.css">
+</head>
+<body>
+<style>html,body{margin:0;background:var(--m8-bg)}.row{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center}.col{display:grid;gap:15px;justify-items:start;align-content:start}</style>
+<div class="m8" style="padding:20px">
+<div class="row" style="align-items:start"><div><label class="m8-label" for="a">Nom</label><input class="m8-input" id="a" placeholder="Camille Roux"><label class="m8-label" for="b" style="margin-top:15px">Commentaire</label><textarea class="m8-textarea" id="b" rows="3"></textarea></div><div><label class="m8-label" for="c">Pays</label><select class="m8-select" id="c" style="width:280px"><option>France</option><option>Belgique</option></select><span class="m8-label" style="margin-top:15px">Date</span><div class="m8-picker"><select class="m8-select" aria-label="Jour"><option>25</option></select><select class="m8-select" aria-label="Mois"><option>décembre</option></select><select class="m8-select" aria-label="Année"><option>2026</option></select></div><label class="m8-label" for="d" style="margin-top:15px">Désactivé</label><input class="m8-input" id="d" value="Non modifiable" disabled></div></div>
+</div>
+</body>
+</html>

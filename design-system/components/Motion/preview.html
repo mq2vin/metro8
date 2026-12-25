@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Motion, Metro 8</title>
+<link rel="stylesheet" href="../../tokens.css">
+<link rel="stylesheet" href="../bundle.css">
+</head>
+<body>
+<style>html,body{margin:0;background:var(--m8-bg)}.row{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center}.col{display:grid;gap:15px;justify-items:start;align-content:start}</style>
+<div class="m8" style="padding:20px">
+<div class="row" style="gap:10px" id="a"><button class="m8-button" data-a="enter-page">Entrée de page</button><button class="m8-button" data-a="enter-content">Entrée de contenu</button><button class="m8-button" data-a="exit">Sortie</button><button class="m8-button" data-a="popup">Popup</button><button class="m8-button" data-a="panel">Panneau</button><button class="m8-button" data-a="edge">Barre</button><button class="m8-button" data-a="add">Ajout</button><button class="m8-button" data-a="remove">Suppression</button><button class="m8-button" data-a="badge">Badge</button><button class="m8-button" data-a="turnstile">Tourniquet</button><button class="m8-button" data-a="turnstile-out">Tourniquet, sortie</button><button class="m8-button" data-a="slide-up">Glissement</button><button class="m8-button" data-a="continuum">Continuum</button></div><div class="row" style="gap:10px;margin-top:20px;min-height:150px" id="s"><div class="m8-tile m8-teal" style="--m8-i:0"><span class="m8-icon m8-icon-mail" aria-hidden="true"></span></div><div class="m8-tile m8-orange" style="--m8-i:1"><span class="m8-icon m8-icon-people" aria-hidden="true"></span></div><div class="m8-tile m8-green" style="--m8-i:2"><span class="m8-icon m8-icon-shop" aria-hidden="true"></span></div></div>
+</div>
+<script>
+const t = [...document.querySelectorAll('#s > *')]; let k;
+document.getElementById('a').onclick = e => { const a = e.target.dataset.a; if (!a) return; clearTimeout(k);
+  t.forEach(x => { x.className = x.className.replace(/ ?m8-anim-[\w-]+/g, ''); void x.offsetWidth; x.classList.add('m8-anim-' + a); });
+  k = setTimeout(() => t.forEach(x => x.classList.remove('m8-anim-' + a)), 2000); };
+</script>
+</body>
+</html>

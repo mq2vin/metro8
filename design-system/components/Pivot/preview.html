@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pivot, Metro 8</title>
+<link rel="stylesheet" href="../../tokens.css">
+<link rel="stylesheet" href="../bundle.css">
+</head>
+<body>
+<style>html,body{margin:0;background:var(--m8-bg)}.row{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center}.col{display:grid;gap:15px;justify-items:start;align-content:start}</style>
+<div class="m8" style="padding:20px">
+<div class="m8-pivot-headers" role="tablist"><button class="m8-pivot-header" role="tab" aria-selected="true">récents</button><button class="m8-pivot-header" role="tab" aria-selected="false">tous</button><button class="m8-pivot-header" role="tab" aria-selected="false">favoris</button></div>
+</div>
+<script>
+document.querySelectorAll('.m8-pivot-header').forEach((h, i, all) => h.onclick = () => all.forEach(x => x.setAttribute('aria-selected', x === h)));
+</script>
+</body>
+</html>

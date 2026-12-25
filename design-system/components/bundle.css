@@ -1,0 +1,792 @@
+/* Metro 8 : composants. Les couleurs, tailles et polices viennent de tokens.css (generees depuis tokens.json) :
+   charger tokens.css avant ce fichier. Racine : class="m8". Theme : data-theme="dark" ou "light" sur n'importe quel element.
+   Mesures et icones adaptees de WinJS 3.0.1, (c) Microsoft Open Technologies, Inc., Apache 2.0.
+   Images cles des points de chargement : (c) Microsoft Corporation, MIT. */
+
+/* Segoe UI si elle est installee : chaque graisse est liee a sa vraie police. Sinon Selawik prend le relais. */
+@font-face { font-family: "Metro8 Segoe"; font-weight: 200; font-display: swap; ascent-override: 107.91%; descent-override: 25.1%; line-gap-override: 0%; src: local("Segoe UI Light"), local("SegoeUI-Light"), url("../fonts/selawkl.woff2") format("woff2"), url("../../fonts/selawkl.woff2") format("woff2"); }
+@font-face { font-family: "Metro8 Segoe"; font-weight: 300; font-display: swap; ascent-override: 107.91%; descent-override: 25.1%; line-gap-override: 0%; src: local("Segoe UI Semilight"), local("SegoeUI-Semilight"), url("../fonts/selawksl.woff2") format("woff2"), url("../../fonts/selawksl.woff2") format("woff2"); }
+@font-face { font-family: "Metro8 Segoe"; font-weight: 400; font-display: swap; ascent-override: 107.91%; descent-override: 25.1%; line-gap-override: 0%; src: local("Segoe UI"), local("SegoeUI"), url("../fonts/selawk.woff2") format("woff2"), url("../../fonts/selawk.woff2") format("woff2"); }
+@font-face { font-family: "Metro8 Segoe"; font-weight: 600; font-display: swap; ascent-override: 107.91%; descent-override: 25.1%; line-gap-override: 0%; src: local("Segoe UI Semibold"), local("SegoeUI-Semibold"), url("../fonts/selawksb.woff2") format("woff2"), url("../../fonts/selawksb.woff2") format("woff2"); }
+@font-face { font-family: "Metro8 Segoe"; font-weight: 700; font-display: swap; ascent-override: 107.91%; descent-override: 25.1%; line-gap-override: 0%; src: local("Segoe UI Bold"), local("SegoeUI-Bold"), url("../fonts/selawkb.woff2") format("woff2"), url("../../fonts/selawkb.woff2") format("woff2"); }
+:root { --m8-font: "Metro8 Segoe", var(--font-segoe); --m8-symbols: var(--font-symbols); }
+[data-theme="light"] { --m8-pivot-dim: 0.2; }
+
+/* ==========================================================================
+   3. BASE
+   ========================================================================== */
+.m8 {
+  color: var(--m8-fg);
+  background-color: var(--m8-bg);
+}
+.m8 {
+  font-family: var(--m8-font);
+  font-size: 11pt;            /* [WinJS] corps de l'application = 11 pt Semilight */
+  font-weight: 300;
+  line-height: 1.3636;
+  letter-spacing: 0.02em;     /* [WinJS] body, button, input, select */
+  -webkit-tap-highlight-color: transparent;
+}
+body.m8 { margin: 0; }
+.m8 ::selection { background-color: var(--m8-selection-bg); color: rgb(255, 255, 255); }
+.m8 b, .m8 strong { font-weight: 700; }
+[class^="m8-"], [class*=" m8-"], [class^="m8-"]::before, [class*=" m8-"]::before, [class^="m8-"]::after, [class*=" m8-"]::after { box-sizing: border-box; }
+
+/* ==========================================================================
+   4. TYPOGRAPHIE  [WinJS font-definitions.less]
+   ========================================================================== */
+/* Tailles et graisses : styles de tokens.css */
+.m8-type-xx-large, .m8-type-x-large, .m8-type-large, .m8-type-medium, .m8-type-small, .m8-type-xx-small { margin: 0; font-family: var(--m8-font); }
+.m8-type-xx-large { font-feature-settings: "ss20" 1; }
+.m8-ellipsis { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.m8-type-xx-large.m8-ellipsis { line-height: 1.4286; }
+.m8-type-x-large.m8-ellipsis { line-height: 1.5; }
+
+.m8-link { color: var(--m8-link); text-decoration: none; }
+.m8-link:hover { color: var(--m8-link-hover); }
+.m8-link:active { color: var(--m8-link-pressed); }
+.m8-link:focus-visible { outline: 1px dotted var(--m8-fg); }
+
+/* Icones : police Symbols de Microsoft, noms de WinJS.UI.AppBarIcon */
+.m8-icon { display: inline-block; font-family: var(--m8-symbols); font-weight: 400; font-style: normal; letter-spacing: 0; line-height: 1; }
+
+/* ==========================================================================
+   5. GRILLE ET PAGE  [Doc "Laying out an app page"]
+   ========================================================================== */
+.m8-page { position: relative; min-height: 100vh; padding: var(--m8-content-top) 0 var(--m8-margin-bottom) var(--m8-margin-left); }
+/* 45 px + ligne de 64 px en 42 pt : la ligne de base tombe a 100 px */
+.m8-page-header { position: absolute; top: 45px; left: var(--m8-margin-left); right: 20px; margin: 0;
+  font-size: 42pt; font-weight: 200; line-height: 64px; letter-spacing: 0; font-feature-settings: "ss20" 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.m8-page > .m8-back { position: absolute; top: 52px; left: 22px; } /* [WinJS] bouton de 45 px en 50/20, anneau de 41 px a l'interieur */
+.m8-groups { display: flex; width: max-content; gap: var(--m8-group-gap); align-items: flex-start; }
+.m8-text-list { display: grid; row-gap: var(--m8-unit); column-gap: var(--m8-list-gap); margin: 0; padding: 0; list-style: none; }
+.m8-text-list > * { display: flex; gap: 10px; }
+
+/* ==========================================================================
+   6. BOUTONS  [WinJS]
+   ========================================================================== */
+.m8-button {
+  display: inline-block; margin: 0; min-width: 90px; min-height: var(--m8-control-height); padding: 4px 8px;
+  border: 2px solid var(--m8-btn-border); border-radius: var(--m8-radius); background-color: var(--m8-btn-bg); background-clip: padding-box; color: var(--m8-fg);
+  font: 600 11pt/1.3636 var(--m8-font); letter-spacing: 0.02em; text-align: center; text-decoration: none; cursor: default; appearance: none;
+}
+.m8-button:hover { background-color: var(--m8-btn-hover-bg); border-color: var(--m8-btn-hover-border); }
+.m8-button:active { background-color: var(--m8-fg); border-color: var(--m8-fg); color: var(--m8-fg-inverse); }
+.m8-button:focus-visible { outline: 1px dotted var(--m8-fg); }
+.m8-button:disabled { background-color: var(--m8-btn-disabled-bg); border-color: var(--m8-btn-disabled-border); color: var(--m8-fg-disabled); }
+
+.m8-button-accent { background-color: var(--m8-accent); background-clip: border-box; border-color: transparent; color: var(--m8-on-accent); }
+.m8-button-accent:hover { background-color: var(--m8-accent-hover); border-color: var(--m8-submit-hover-border); }
+.m8-button-accent:active { background-color: var(--m8-fg); border-color: transparent; color: var(--m8-fg-inverse); }
+
+/* Bouton retour : cercle de 41 px */
+.m8-back {
+  display: inline-block; width: 41px; height: 41px; min-width: 0; padding: 0; border: 2px solid var(--m8-fg); border-radius: var(--m8-radius-round);
+  background: transparent; color: var(--m8-fg); font: 400 14pt/37px var(--m8-symbols); letter-spacing: 0; text-align: center; text-decoration: none; cursor: default; appearance: none;
+}
+.m8-back::before { content: "\E0D5"; }
+.m8-back:hover { background-color: var(--m8-hover); }
+.m8-back:active { background-color: var(--m8-fg); color: var(--m8-fg-inverse); }
+.m8-back:focus-visible { outline: 1px dotted var(--m8-fg); }
+.m8-back:disabled { visibility: hidden; }
+.m8-back-small { width: 30px; height: 30px; font-size: 8pt; line-height: 26px; }
+
+/* ==========================================================================
+   7. CHAMPS  [WinJS] (les largeurs incluent bordure et marge interne)
+   ========================================================================== */
+.m8-label { display: block; padding-bottom: 7px; font-size: 11pt; font-weight: 300; line-height: 1.3636; }
+
+.m8-input, .m8-textarea, .m8-select {
+  margin: 4px 0; border: 2px solid var(--m8-field-border); border-radius: var(--m8-radius); outline: 0;
+  background-color: var(--m8-field-bg); background-clip: border-box; color: var(--m8-field-fg);
+  font: 400 11pt/1.3636 var(--m8-font); letter-spacing: 0.02em; appearance: none;
+}
+.m8-input { width: var(--m8-field-width); min-width: 84px; height: var(--m8-control-height); padding: 0 8px; }
+.m8-textarea { display: block; width: var(--m8-field-width); min-width: 93px; min-height: 51px; padding: 4px 17px 4px 8px; overflow-y: auto; resize: none; }
+.m8-input:hover, .m8-textarea:hover, .m8-select:hover { background-color: var(--m8-field-bg-hover); border-color: var(--m8-field-hover-border); }
+.m8-input:focus, .m8-textarea:focus { background-color: var(--m8-field-bg-focus); }
+.m8-select:focus { background-color: var(--m8-field-bg-focus); border-color: var(--m8-field-focus-border); }
+.m8-input::placeholder, .m8-textarea::placeholder { color: var(--m8-field-placeholder); opacity: 1; }
+.m8-input:disabled, .m8-textarea:disabled, .m8-select:disabled { background-color: var(--m8-field-disabled-bg); border-color: var(--m8-field-disabled-border); color: var(--m8-field-disabled-fg); opacity: 1; }
+.m8-input:disabled::placeholder { color: inherit; opacity: 0.55; }
+.m8-input:user-invalid { outline: 2px solid var(--m8-field-invalid); }
+
+.m8-select { min-width: 80px; min-height: var(--m8-control-height); padding: 4px 32px 4px 8px; cursor: default;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23000' stroke-width='2'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 8px center; }
+.m8-select:disabled { background-image: none; }
+.m8-select option { background: var(--m8-field-bg-focus); color: var(--m8-field-fg); }
+.m8-select option:checked { background: var(--m8-accent); color: var(--m8-field-bg-focus); }
+
+/* Selecteurs de date et d'heure : 20 px entre les listes */
+.m8-picker { display: inline-flex; gap: 20px; }
+
+.m8-file { width: 340px; height: 32px; font: 400 11pt/1.3636 var(--m8-font); letter-spacing: 0.02em; color: var(--m8-fg-disabled); }
+.m8-file::file-selector-button { height: 32px; margin: 0 10px 0 0; padding: 0 18px; border: 2px solid var(--m8-btn-border); border-radius: var(--m8-radius); background: var(--m8-btn-bg); background-clip: padding-box; color: var(--m8-fg); font: 600 11pt/1.3636 var(--m8-font); letter-spacing: 0.02em; }
+.m8-file::file-selector-button:hover { background-color: var(--m8-btn-hover-bg); border-color: var(--m8-btn-hover-border); }
+
+/* Case 21 px, bouton radio 23 px. Dessin interieur : [Recons.] */
+.m8-check { display: inline-flex; align-items: center; min-height: 32px; font-size: 11pt; font-weight: 300; cursor: default; }
+.m8-check input {
+  appearance: none; box-sizing: border-box; flex: none; display: grid; place-items: center; width: 21px; height: 21px; margin: 0 5px 0 0;
+  border: 2px solid var(--m8-field-border); border-radius: var(--m8-radius); background-color: var(--m8-field-bg); color: var(--m8-field-fg); font: 400 11pt/1 var(--m8-symbols); letter-spacing: 0;
+}
+.m8-check input[type="radio"] { width: 23px; height: 23px; margin: 0 4px 0 -1px; border-radius: var(--m8-radius-round); }
+.m8-check input[type="checkbox"]:checked::before { content: "\E081"; }
+.m8-check input[type="checkbox"]:indeterminate::before { content: ""; width: 9px; height: 9px; background: currentColor; }
+.m8-check input[type="radio"]:checked::before { content: ""; width: 11px; height: 11px; border-radius: var(--m8-radius-round); background: currentColor; }
+.m8-check input:hover { background-color: var(--m8-field-bg-hover); border-color: var(--m8-field-hover-border); }
+.m8-check input:active { background-color: var(--m8-check-pressed-bg); border-color: transparent; color: var(--m8-check-pressed-fg); }
+.m8-check input:focus-visible { outline: 1px dotted var(--m8-fg); outline-offset: 2px; }
+.m8-check input:disabled { background-color: var(--m8-check-disabled-bg); border-color: var(--m8-check-disabled-border); color: rgba(0, 0, 0, 0.4); }
+.m8-check:has(input:disabled) { color: var(--m8-fg-disabled); }
+
+/* Interrupteur : piste 50 x 19, curseur 12 x 19 */
+.m8-toggle { display: inline-flex; flex-wrap: wrap; align-items: flex-start; width: 22em; max-width: 470px; font-size: 12pt; font-weight: 300; line-height: 1.3636; cursor: default; user-select: none; }
+.m8-toggle-header { flex: 0 0 100%; margin: 10px 0 7px; }
+.m8-toggle-value { order: 1; min-width: 65px; height: 19px; margin-right: 20px; font-size: 11pt; font-weight: 600; line-height: 19px; }
+.m8-toggle-value::before { content: attr(data-off); }
+.m8-toggle input:checked ~ .m8-toggle-value::before { content: attr(data-on); }
+.m8-toggle input { appearance: none; box-sizing: border-box; order: 2; position: relative; width: 50px; height: 19px; margin: 0; border: 2px solid var(--m8-toggle-border); border-radius: var(--m8-radius); background: transparent; outline: 0; }
+.m8-toggle input::before { content: ""; position: absolute; top: 1px; left: 10px; width: 35px; height: 13px; background-color: var(--m8-toggle-off); transition: left 0.1s; }
+.m8-toggle input::after { content: ""; position: absolute; top: -2px; left: -2px; width: 12px; height: 19px; background-color: var(--m8-fg); transition: left 0.1s; }
+.m8-toggle input:hover::before { background-color: var(--m8-toggle-off-hover); }
+.m8-toggle input:active::before { background-color: var(--m8-toggle-off-pressed); }
+.m8-toggle input:checked::before { left: 1px; background-color: var(--m8-accent-toggle); }
+.m8-toggle input:checked::after { left: 36px; }
+.m8-toggle input:checked:hover::before { background-color: var(--m8-accent-toggle-hover); }
+.m8-toggle input:checked:active::before { background-color: var(--m8-accent-toggle-pressed); }
+.m8-toggle input:focus-visible { outline: 1px dotted var(--m8-fg); }
+.m8-toggle input:disabled { border-color: var(--m8-toggle-disabled-border); }
+.m8-toggle input:disabled::before { background-color: var(--m8-toggle-disabled-off); }
+.m8-toggle input:disabled::after { background-color: var(--m8-thumb-disabled); }
+.m8-toggle:has(input:disabled) { color: var(--m8-fg-disabled); }
+
+/* Curseur : piste de 11 px, poignee carree de 11 px */
+.m8-slider { appearance: none; display: block; width: 280px; height: 60px; margin: 0; padding: 17px 0 32px; background: transparent; outline: 0; }
+.m8-slider::-webkit-slider-runnable-track { height: 11px; background-color: var(--m8-track); overflow: hidden; }
+.m8-slider::-webkit-slider-thumb { appearance: none; width: 11px; height: 11px; border-radius: var(--m8-radius); background-color: var(--m8-fg); box-shadow: -2000px 0 0 2000px var(--m8-accent-fill); }
+.m8-slider::-moz-range-track { height: 11px; border: 0; background-color: var(--m8-track); }
+.m8-slider::-moz-range-progress { height: 11px; background-color: var(--m8-accent-fill); }
+.m8-slider::-moz-range-thumb { width: 11px; height: 11px; border: 0; border-radius: var(--m8-radius); background-color: var(--m8-fg); }
+.m8-slider:hover::-webkit-slider-runnable-track { background-color: var(--m8-track-hover); }
+.m8-slider:hover::-moz-range-track { background-color: var(--m8-track-hover); }
+.m8-slider:hover::-webkit-slider-thumb { box-shadow: -2000px 0 0 2000px var(--m8-accent-fill-hover); }
+.m8-slider:hover::-moz-range-progress { background-color: var(--m8-accent-fill-hover); }
+.m8-slider:focus-visible { outline: 1px dotted var(--m8-fg); }
+.m8-slider:disabled::-webkit-slider-thumb { background-color: var(--m8-thumb-disabled); box-shadow: -2000px 0 0 2000px var(--m8-star-empty); }
+.m8-slider:disabled::-moz-range-thumb { background-color: var(--m8-thumb-disabled); }
+
+/* Recherche : 270 x 32, bouton de 28 px */
+.m8-search { position: relative; display: flex; width: 270px; min-width: 269px; height: var(--m8-control-height); border: 2px solid var(--m8-field-border); background-color: var(--m8-field-bg); color: var(--m8-field-placeholder); }
+.m8-search:hover { background-color: var(--m8-field-bg-hover); }
+.m8-search:focus-within { border-color: var(--m8-panel-border); background-color: rgb(255, 255, 255); }
+.m8-search input { flex: 1; min-width: 0; height: 100%; margin: 0; padding: 0 8px; border: 0; outline: 0; background: transparent; color: rgb(0, 0, 0); font: 400 11pt/20px var(--m8-font); letter-spacing: 0.02em; appearance: none; }
+.m8-search input::-webkit-search-cancel-button { display: none; }
+.m8-search input::placeholder { color: var(--m8-field-placeholder); opacity: 1; }
+.m8-search button { flex: none; width: 28px; height: 100%; padding: 0; border: 0; background: transparent; color: var(--m8-field-placeholder); font: 400 15pt/28px var(--m8-symbols); letter-spacing: 0; }
+.m8-search button::before { content: "\E094"; }
+.m8-search:focus-within button { background-color: var(--m8-accent); color: var(--m8-on-accent); }
+.m8-search button:hover { background-color: var(--m8-accent-hover); }
+.m8-search button:active { background-color: rgb(0, 0, 0); color: rgb(255, 255, 255); }
+.m8-search-results { position: absolute; z-index: 100; top: 28px; left: -2px; right: -2px; max-height: 287px; margin: 0; padding: 5px 0 10px; border: 2px solid var(--m8-panel-border); background: rgb(255, 255, 255); color: rgb(0, 0, 0); font: 400 11pt/20px var(--m8-font); list-style: none; overflow: auto; }
+.m8-search:not(:focus-within) .m8-search-results { display: none; }
+.m8-search-results li { padding: 9px 18px 11px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.m8-search-results li:hover { background-color: var(--m8-list-hover); }
+.m8-search-results mark { background: none; color: var(--m8-accent); }
+.m8-search-results [aria-selected="true"] { background-color: var(--m8-accent); color: var(--m8-on-accent); }
+.m8-search-results [aria-selected="true"] mark { color: rgb(163, 139, 218); }
+
+/* ==========================================================================
+   8. PROGRESSION ET NOTE  [WinJS] pour les tailles et couleurs
+   ========================================================================== */
+.m8-progress { appearance: none; display: inline-block; width: 180px; height: 6px; border: 0; background-color: var(--m8-progress-bg); color: var(--m8-accent-fill); vertical-align: middle; }
+.m8-progress::-webkit-progress-bar { background-color: transparent; }
+.m8-progress::-webkit-progress-value { background-color: var(--m8-accent-fill); }
+.m8-progress::-moz-progress-bar { background-color: var(--m8-accent-fill); }
+.m8-progress.m8-medium { width: 280px; }
+.m8-progress.m8-large { width: 100%; }
+.m8-progress.m8-paused { opacity: 0.5; animation: m8-progress-pause 3s cubic-bezier(0.03, 0.76, 0.31, 1); }
+@keyframes m8-progress-pause { from { opacity: 1; } to { opacity: 0.5; } }
+
+/* Chargement indetermine : images cles du modele ProgressBar de Windows 8.x [Doc jj709923].
+   Diametre et espacement des points : [WinUI] ProgressBar.cpp. Derive lente de l'ensemble
+   (--m8-dot-from / --m8-dot-to) : valeurs relevees par MahApps.Metro, absentes de la doc. */
+.m8-dots { --m8-dot: 4px; --m8-dot-gap: 4px; --m8-dot-from: -34px; --m8-dot-to: calc(43.52% - 25.731px); position: relative; display: block; width: 180px; height: 6px; overflow: hidden; }
+.m8-dots.m8-medium { --m8-dot: 5px; --m8-dot-gap: 7px; --m8-dot-from: -50.5px; --m8-dot-to: calc(43.52% + 27.84px); width: 280px; }
+.m8-dots.m8-large { --m8-dot: 6px; --m8-dot-gap: 9px; --m8-dot-from: -63px; --m8-dot-to: calc(43.52% + 58.862px); width: 100%; }
+.m8-dots i { position: absolute; inset: 0; translate: 40% 0; animation: m8-dots-drift 3.917s linear infinite, m8-dots-move 3.917s linear infinite both, m8-dots-show 3.917s step-end infinite both; }
+.m8-dots i::before { content: ""; position: absolute; top: calc(50% - var(--m8-dot) / 2); left: calc((var(--m8-dot) + var(--m8-dot-gap)) * var(--m8-n)); width: var(--m8-dot); height: var(--m8-dot); border-radius: var(--m8-radius-round); background-color: var(--m8-accent-dots); animation: 3.917s linear infinite; }
+.m8-dots i:nth-child(1) { --m8-n: 4; animation-delay: 0s, 0s, 0s; } .m8-dots i:nth-child(1)::before { animation-name: m8-dots-b1; }
+.m8-dots i:nth-child(2) { --m8-n: 3; animation-delay: 0s, 0.167s, 0.167s; } .m8-dots i:nth-child(2)::before { animation-name: m8-dots-b2; }
+.m8-dots i:nth-child(3) { --m8-n: 2; animation-delay: 0s, 0.333s, 0.333s; } .m8-dots i:nth-child(3)::before { animation-name: m8-dots-b3; }
+.m8-dots i:nth-child(4) { --m8-n: 1; animation-delay: 0s, 0.5s, 0.5s; } .m8-dots i:nth-child(4)::before { animation-name: m8-dots-b4; }
+.m8-dots i:nth-child(5) { --m8-n: 0; animation-delay: 0s, 0.667s, 0.667s; } .m8-dots i:nth-child(5)::before { animation-name: m8-dots-b5; }
+@keyframes m8-dots-drift { from { translate: var(--m8-dot-from) 0; } to { translate: var(--m8-dot-to) 0; } }
+@keyframes m8-dots-move {
+  0% { transform: translateX(0); animation-timing-function: cubic-bezier(0.4, 0, 0.6, 1); }
+  25.5297% { transform: translateX(33.3333%); }
+  51.0595% { transform: translateX(33.3333%); animation-timing-function: cubic-bezier(0.4, 0, 0.6, 1); }
+  76.5892%, 100% { transform: translateX(66.6667%); }
+}
+@keyframes m8-dots-show { 0% { opacity: 1; } 76.5892%, 100% { opacity: 0; } }
+@keyframes m8-dots-b1 { 0% { transform: translateX(-50px); } 12.7649%, 51.0595% { transform: translateX(0); } 76.5892%, 100% { transform: translateX(100px); } }
+@keyframes m8-dots-b2 { 0% { transform: translateX(-50px); } 17.0283%, 55.323% { transform: translateX(0); } 80.8527%, 100% { transform: translateX(100px); } }
+@keyframes m8-dots-b3 { 0% { transform: translateX(-50px); } 21.2663%, 59.5609% { transform: translateX(0); } 85.0906%, 100% { transform: translateX(100px); } }
+@keyframes m8-dots-b4 { 0% { transform: translateX(-50px); } 25.5297%, 63.8244% { transform: translateX(0); } 89.3541%, 100% { transform: translateX(100px); } }
+@keyframes m8-dots-b5 { 0% { transform: translateX(-50px); } 29.7932%, 68.0878% { transform: translateX(0); } 93.6176%, 100% { transform: translateX(100px); } }
+
+/* Anneau : images cles du modele ProgressRing de Microsoft [WinUI, ProgressRingStoryboardAnimationPage.xaml].
+   Diametre d'un point : 10 % de la largeur, + 1 px jusqu'a 40 px [WinUI ProgressRing.cpp].
+   La grande taille prend un sixieme point : ajoutez un sixieme <i>. */
+.m8-ring { --m8-dot: 3px; position: relative; display: inline-block; width: 20px; height: 20px; color: var(--m8-accent-dots); }
+.m8-ring.m8-medium { --m8-dot: 5px; width: 40px; height: 40px; }
+.m8-ring.m8-large { --m8-dot: 6px; width: 60px; height: 60px; }
+.m8-ring i { position: absolute; inset: 0; transform: rotate(calc(90deg - 28deg * var(--m8-n, 0))); animation: 4.305s linear infinite both, m8-ring-show 4.305s step-end infinite both; }
+.m8-ring i::before { content: ""; position: absolute; left: 0; top: calc(50% - var(--m8-dot)); width: var(--m8-dot); height: var(--m8-dot); border-radius: var(--m8-radius-round); background-color: currentColor; }
+.m8-ring:not(.m8-large) i:nth-child(6) { display: none; }
+.m8-ring i:nth-child(1) { --m8-n: 0; animation-name: m8-ring-1, m8-ring-show; animation-delay: 0.0s; }
+.m8-ring i:nth-child(2) { --m8-n: 1; animation-name: m8-ring-2, m8-ring-show; animation-delay: 0.167s; }
+.m8-ring i:nth-child(3) { --m8-n: 2; animation-name: m8-ring-3, m8-ring-show; animation-delay: 0.334s; }
+.m8-ring i:nth-child(4) { --m8-n: 3; animation-name: m8-ring-4, m8-ring-show; animation-delay: 0.501s; }
+.m8-ring i:nth-child(5) { --m8-n: 4; animation-name: m8-ring-5, m8-ring-show; animation-delay: 0.668s; }
+.m8-ring i:nth-child(6) { --m8-n: 5; animation-name: m8-ring-6, m8-ring-show; animation-delay: 0.835s; }
+@keyframes m8-ring-show { 0% { opacity: 1; } 74.7967%, 100% { opacity: 0; } }
+@keyframes m8-ring-1 { 0% { transform: rotate(-110deg); animation-timing-function: cubic-bezier(0.02, 0.33, 0.38, 0.77); } 10.0581% { transform: rotate(10deg); } 27.8746% { transform: rotate(93deg); animation-timing-function: cubic-bezier(0.57, 0.17, 0.95, 0.75); } 37.561% { transform: rotate(205deg); animation-timing-function: cubic-bezier(0, 0.19, 0.07, 0.72); } 46.8525% { transform: rotate(357deg); } 64.6458% { transform: rotate(439deg); animation-timing-function: cubic-bezier(0, 0, 0.95, 0.37); } 74.7271%, 100% { transform: rotate(585deg); } }
+@keyframes m8-ring-2 { 0% { transform: rotate(-116deg); animation-timing-function: cubic-bezier(0.02, 0.33, 0.38, 0.77); } 10.0581% { transform: rotate(4deg); } 27.8746% { transform: rotate(87deg); animation-timing-function: cubic-bezier(0.57, 0.17, 0.95, 0.75); } 37.561% { transform: rotate(199deg); animation-timing-function: cubic-bezier(0, 0.19, 0.07, 0.72); } 46.8525% { transform: rotate(351deg); } 64.6458% { transform: rotate(433deg); animation-timing-function: cubic-bezier(0, 0, 0.95, 0.37); } 74.7271%, 100% { transform: rotate(579deg); } }
+@keyframes m8-ring-3 { 0% { transform: rotate(-122deg); animation-timing-function: cubic-bezier(0.02, 0.33, 0.38, 0.77); } 10.0581% { transform: rotate(-2deg); } 27.8746% { transform: rotate(81deg); animation-timing-function: cubic-bezier(0.57, 0.17, 0.95, 0.75); } 37.561% { transform: rotate(193deg); animation-timing-function: cubic-bezier(0, 0.19, 0.07, 0.72); } 46.8525% { transform: rotate(345deg); } 64.6458% { transform: rotate(427deg); animation-timing-function: cubic-bezier(0, 0, 0.95, 0.37); } 74.7271%, 100% { transform: rotate(573deg); } }
+@keyframes m8-ring-4 { 0% { transform: rotate(-128deg); animation-timing-function: cubic-bezier(0.02, 0.33, 0.38, 0.77); } 10.0581% { transform: rotate(-8deg); } 27.8746% { transform: rotate(75deg); animation-timing-function: cubic-bezier(0.57, 0.17, 0.95, 0.75); } 37.561% { transform: rotate(187deg); animation-timing-function: cubic-bezier(0, 0.19, 0.07, 0.72); } 46.8525% { transform: rotate(339deg); } 64.6458% { transform: rotate(421deg); animation-timing-function: cubic-bezier(0, 0, 0.95, 0.37); } 74.7271%, 100% { transform: rotate(567deg); } }
+@keyframes m8-ring-5 { 0% { transform: rotate(-134deg); animation-timing-function: cubic-bezier(0.02, 0.33, 0.38, 0.77); } 10.0581% { transform: rotate(-14deg); } 27.8746% { transform: rotate(69deg); animation-timing-function: cubic-bezier(0.57, 0.17, 0.95, 0.75); } 37.561% { transform: rotate(181deg); animation-timing-function: cubic-bezier(0, 0.19, 0.07, 0.72); } 46.8525% { transform: rotate(331deg); } 64.6458% { transform: rotate(415deg); animation-timing-function: cubic-bezier(0, 0, 0.95, 0.37); } 74.7271%, 100% { transform: rotate(561deg); } }
+@keyframes m8-ring-6 { 0% { transform: rotate(-140deg); animation-timing-function: cubic-bezier(0.02, 0.33, 0.38, 0.77); } 10.0581% { transform: rotate(-20deg); } 27.8746% { transform: rotate(63deg); animation-timing-function: cubic-bezier(0.57, 0.17, 0.95, 0.75); } 37.561% { transform: rotate(175deg); animation-timing-function: cubic-bezier(0, 0.19, 0.07, 0.72); } 46.8525% { transform: rotate(325deg); } 64.6458% { transform: rotate(409deg); animation-timing-function: cubic-bezier(0, 0, 0.95, 0.37); } 74.7271%, 100% { transform: rotate(555deg); } }
+
+/* Note : etoiles de 28 px, 12 px entre elles */
+.m8-rating { display: inline-flex; font-family: var(--m8-symbols); font-weight: 400; letter-spacing: 0; line-height: 1; cursor: default; }
+.m8-star { flex: none; box-sizing: content-box; width: 28px; height: 28px; padding: 0 6px; font-size: 28px; overflow: hidden; color: var(--m8-star-empty); }
+.m8-star::before { content: "\E082"; }
+.m8-star.m8-user { color: var(--m8-accent-fill); }
+.m8-star.m8-tentative { color: var(--m8-accent-tentative); }
+.m8-star.m8-average { color: var(--m8-fg); }
+.m8-rating.m8-small .m8-star { width: 14px; height: 14px; padding: 0 3px; font-size: 14px; }
+
+/* ==========================================================================
+   9. BARRE D'APPLICATION, BARRE DE NAVIGATION  [WinJS]
+   ========================================================================== */
+.m8-appbar { display: flex; justify-content: space-between; align-items: flex-start; width: 100%; min-height: var(--m8-appbar-height); background-color: var(--m8-appbar-bg); color: var(--m8-fg); }
+.m8-appbar.m8-bottom { position: fixed; z-index: 1002; left: 0; bottom: 0; }
+.m8-appbar.m8-top { position: fixed; z-index: 1002; left: 0; top: 0; }
+.m8-appbar > div { display: flex; flex-wrap: wrap; }
+/* Commande : 100 x 80 avec texte, 60 x 60 en version reduite ; anneau de 40 px */
+.m8-command { margin: 0; padding: 8px 0; min-width: 40px; border: 2px solid transparent; background: transparent; color: var(--m8-fg); font: 400 9pt/16px var(--m8-font); letter-spacing: 0.02em; text-align: center; cursor: default; appearance: none; }
+.m8-command .m8-icon { display: block; width: var(--m8-ring-size); height: var(--m8-ring-size); margin: 0 28px; border: 2px solid var(--m8-fg); border-radius: var(--m8-radius-round); font-size: 14pt; line-height: 36px; text-align: center; }
+.m8-command-label { display: block; max-width: 88px; margin: 5px auto -1px; padding: 0 4px; overflow: hidden; overflow-wrap: break-word; }
+.m8-command:hover .m8-icon { background-color: var(--m8-hover); }
+.m8-command:active .m8-icon { background-color: var(--m8-fg); color: var(--m8-fg-inverse); }
+.m8-command[aria-checked="true"] .m8-icon, .m8-command[aria-pressed="true"] .m8-icon { background-color: var(--m8-fg); color: var(--m8-fg-inverse); }
+.m8-command[aria-checked="true"]:hover .m8-icon, .m8-command[aria-pressed="true"]:hover .m8-icon { background-color: var(--m8-command-checked-hover); border-color: var(--m8-command-checked-hover); }
+.m8-command:focus-visible { outline: 0; border-color: var(--m8-fg); }
+.m8-command:disabled { color: var(--m8-fg-disabled); }
+.m8-command:disabled .m8-icon { background: transparent; border-color: var(--m8-fg-disabled); color: var(--m8-fg-disabled); }
+.m8-command-separator { flex: none; width: 1px; height: 40px; margin: 10px 29px 30px 30px; border: 0; background-color: var(--m8-separator); }
+.m8-appbar.m8-reduced { min-height: 60px; padding: 0 10px; }
+.m8-reduced .m8-command-label { display: none; }
+.m8-reduced .m8-command .m8-icon { margin: 0 8px; }
+.m8-reduced .m8-command-separator { margin: 10px 9px 10px 10px; }
+
+/* Barre de navigation : commandes de 210 x 50, 10 px d'ecart */
+.m8-navbar { display: flex; flex-wrap: wrap; width: 100%; min-height: 60px; padding: 15px 0; background-color: var(--m8-appbar-bg); }
+.m8-nav-command { display: flex; align-items: center; width: 210px; height: 50px; margin: 5px; padding: 5px 10px; border: 0; background-color: var(--m8-nav-bg); color: var(--m8-fg); font: 300 11pt/1.3636 var(--m8-font); letter-spacing: 0.02em; text-align: left; text-decoration: none; cursor: default; appearance: none; }
+.m8-nav-command .m8-icon { flex: none; width: 40px; height: 40px; margin-right: 10px; font-size: 20pt; line-height: 40px; text-align: center; }
+.m8-nav-command:hover { background-color: var(--m8-nav-hover); }
+.m8-nav-command:active, .m8-nav-command[aria-current="page"] { background-color: var(--m8-fg); color: var(--m8-fg-inverse); }
+.m8-nav-command:focus-visible { outline: 2px solid var(--m8-fg); }
+.m8-page-dots { display: flex; justify-content: center; }
+.m8-page-dots > * { width: 40px; height: 4px; margin: 5px 2.5px 11px; padding: 0; border: 0; background-color: var(--m8-page-dot); }
+.m8-page-dots > [aria-current="true"] { background-color: var(--m8-page-dot-current); }
+
+/* ==========================================================================
+   10. FLYOUTS, MENUS, PANNEAU, INFOBULLE  [WinJS]
+   ========================================================================== */
+.m8-flyout { width: max-content; min-width: 70px; max-width: 510px; min-height: 54px; margin: 5px; padding: 25px 20px 20px; border: 2px solid var(--m8-overlay-border); background-color: var(--m8-overlay-bg); color: var(--m8-fg); font: 400 11pt/1.3636 var(--m8-font); letter-spacing: 0.02em; overflow: auto; overflow-wrap: break-word; }
+
+/* Entree de menu : 40 px de haut (10 + 18 + 12) */
+.m8-menu { width: max-content; min-width: 70px; min-height: 54px; margin: 5px; padding: 5px 0; border: 2px solid var(--m8-overlay-border); background-color: var(--m8-overlay-bg); color: var(--m8-fg); overflow: auto; }
+.m8-menu button { display: block; width: 100%; margin: 0; padding: 10px 20px 12px; border: 0; background: transparent; color: var(--m8-fg); font: 600 11pt/18px var(--m8-font); letter-spacing: 0.02em; text-align: left; white-space: nowrap; cursor: default; appearance: none; }
+.m8-menu button:focus-visible, .m8-menu button:hover { outline: 0; background-color: var(--m8-menu-hover); color: rgb(0, 0, 0); }
+.m8-menu button:active { background-color: var(--m8-fg); color: var(--m8-fg-inverse); }
+.m8-menu button:disabled { background: transparent; color: var(--m8-menu-disabled); }
+.m8-menu hr { height: 1px; margin: 9px 20px 10px; border: 0; background-color: var(--m8-separator); }
+.m8-menu button[aria-checked]::before { content: "\E0E7"; display: inline-block; padding-right: 10px; font-family: var(--m8-symbols); font-weight: 400; line-height: 1; letter-spacing: 0; visibility: hidden; }
+.m8-menu button[aria-checked="true"]::before { visibility: visible; }
+
+/* Panneau des parametres : 346 px (646 px en version large), blanc dans les deux themes */
+.m8-settings { position: fixed; z-index: 1004; inset: 0 0 0 auto; width: var(--m8-settings-width); max-width: 100%; height: 100%; max-height: none; margin: 0; padding: 0; border: 0; border-left: 1px solid rgba(0, 0, 0, 0.24); }
+.m8-settings.m8-wide { width: 646px; }
+.m8-settings-header { position: relative; height: 80px; padding: 32px 40px 0; background-color: var(--m8-accent); color: var(--m8-on-accent); }
+.m8-settings-header h2 { margin: 0; padding-left: 40px; font-size: 20pt; font-weight: 200; line-height: 33px; }
+.m8-settings-header .m8-back { position: absolute; margin-top: 3px; --m8-fg: rgb(255, 255, 255); --m8-fg-inverse: rgb(0, 0, 0); --m8-hover: rgba(255, 255, 255, 0.13); }
+.m8-settings-content { height: calc(100% - 80px); padding: 33px 40px 0; overflow: auto; }
+.m8-settings-section { padding-bottom: 39px; }
+.m8-settings-section > p { margin: 0; padding-bottom: 25px; }
+
+.m8-tooltip { width: max-content; max-width: 380px; padding: 6px 10px 7px; border: 2px solid var(--m8-tooltip-border); background-color: rgb(255, 255, 255); color: rgba(0, 0, 0, 0.6); font: 400 9pt/1.6667 var(--m8-font); letter-spacing: calc(11pt * 0.02); overflow-wrap: break-word; }
+
+/* Remise a zero des styles du navigateur pour l'attribut popover */
+.m8-flyout[popover], .m8-menu[popover], .m8-tooltip[popover] { inset: auto; }
+/* Ouverture : showPopup, 367 ms, 50 px depuis le bouton. Fermeture : hidePopup, fondu de 83 ms.
+   Par defaut le flyout s'ouvre au-dessus du bouton ; ajoutez m8-below, m8-left ou m8-right sinon. */
+.m8-flyout[popover], .m8-menu[popover] { opacity: 0; transition: opacity var(--m8-time-fade-out) linear, display 83ms allow-discrete, overlay 83ms allow-discrete; }
+.m8-flyout:popover-open, .m8-menu:popover-open { opacity: 1; animation: m8-show-popup var(--m8-time-popup) var(--m8-ease) both, m8-fade-in 83ms linear 83ms backwards; }
+.m8-below { --m8-from-y: -50px; } .m8-left { --m8-from-x: 50px; --m8-from-y: 0px; } .m8-right { --m8-from-x: -50px; --m8-from-y: 0px; }
+/* Panneau : showPanel, 550 ms, de toute sa largeur ; son contenu entre comme une page (100 px, 1000 ms) */
+.m8-settings[popover] { translate: 100% 0; transition: translate 550ms var(--m8-ease), display 550ms allow-discrete, overlay 550ms allow-discrete; }
+.m8-settings:popover-open { translate: none; animation: m8-show-panel var(--m8-time-panel) var(--m8-ease) both; }
+.m8-settings:popover-open > .m8-settings-content { animation: m8-enter-page 1000ms var(--m8-ease) both, m8-fade-in 170ms var(--m8-ease) both; }
+/* Barre d'application : showEdgeUI / hideEdgeUI, 367 ms, de toute sa hauteur */
+.m8-appbar[popover] { position: fixed; z-index: 1002; inset: auto 0 0; margin: 0; padding: 0; border: 0; max-width: none; translate: 0 100%; transition: translate 367ms var(--m8-ease), display 367ms allow-discrete, overlay 367ms allow-discrete; }
+.m8-appbar.m8-top[popover] { inset: 0 0 auto; translate: 0 -100%; }
+.m8-appbar[popover]:not(:popover-open) { display: none; }
+.m8-appbar[popover]:popover-open { translate: none; animation: m8-show-bar 367ms var(--m8-ease) both; }
+.m8-appbar.m8-top[popover]:popover-open { --m8-edge: -100%; }
+
+/* Boite de message : bandeau sur toute la largeur [Recons.], typographie et boutons [WinJS] */
+.m8-dialog { width: 100%; max-width: 100%; margin: auto 0; padding: 20px 0; border: 0; background-color: rgb(255, 255, 255); color: rgb(0, 0, 0); }
+.m8-dialog::backdrop { background-color: rgba(0, 0, 0, 0.5); }
+.m8-dialog > * { box-sizing: border-box; width: 50%; min-width: min(480px, 100%); margin: 0 auto; padding: 0 20px; }
+.m8-dialog h2 { margin-bottom: 10px; font-size: 20pt; font-weight: 200; line-height: 1.2; }
+.m8-dialog p { margin-bottom: 20px; }
+.m8-dialog-buttons { display: flex; justify-content: flex-end; gap: 20px; }
+
+/* ==========================================================================
+   11. PIVOT, HUB, FLIPVIEW  [WinJS]
+   ========================================================================== */
+.m8-pivot-title { margin: 12px 0 -8px 18px; font-size: 14pt; font-weight: 600; white-space: nowrap; }
+.m8-pivot-headers { display: flex; align-items: flex-start; height: 72px; overflow: clip visible; white-space: nowrap; }
+.m8-pivot-header { flex: none; margin: 0; padding: 0 9px; border: 0; background: transparent; color: var(--m8-fg); font: 400 45pt/1.3636 var(--m8-font); letter-spacing: 0; opacity: var(--m8-pivot-dim); transition: opacity linear 167ms; cursor: default; appearance: none; }
+.m8-pivot-header[aria-selected="true"] { opacity: 1; }
+.m8-pivot-header:focus-visible { outline: 1px dotted var(--m8-fg); outline-offset: -1px; }
+.m8-pivot-item { padding: 28px 19px 0; }
+
+/* Hub : 80 px de marge de surface + 40 px de section = 120 px */
+.m8-hub { display: flex; width: 100%; height: 100%; padding: 0 80px; overflow: auto hidden; }
+.m8-hub-section { flex: none; padding: 0 40px; }
+.m8-hub-header { display: inline-flex; margin: 4px 0; padding: 0 3px 0 0; border: 0; background: transparent; color: var(--m8-fg); font: 200 20pt/1.3636 var(--m8-font); letter-spacing: 0.02em; text-decoration: none; cursor: default; appearance: none; }
+.m8-hub > .m8-hub-section > .m8-hub-header { margin-top: 129px; }
+button.m8-hub-header::after, a.m8-hub-header::after { content: "\E26B"; margin-left: 7px; font-family: var(--m8-symbols); font-weight: 400; }
+button.m8-hub-header:hover, a.m8-hub-header:hover { opacity: 0.8; }
+button.m8-hub-header:active, a.m8-hub-header:active { opacity: 0.4; }
+
+.m8-flipview { position: relative; height: 400px; overflow: hidden; }
+.m8-flip-prev, .m8-flip-next { position: absolute; z-index: 1; top: 50%; width: 69px; height: 39px; margin-top: -19px; padding: 0; border: 0; background-color: rgba(213, 213, 213, 0.35); color: rgba(0, 0, 0, 0.6); font: 400 16pt/39px var(--m8-symbols); letter-spacing: 0; cursor: default; appearance: none; }
+.m8-flip-prev { left: 0; } .m8-flip-next { right: 0; }
+.m8-flip-prev::before { content: "\E0E2"; } .m8-flip-next::before { content: "\E0E3"; }
+.m8-flip-prev:hover, .m8-flip-next:hover { background-color: rgba(215, 215, 215, 0.94); color: rgb(0, 0, 0); }
+.m8-flip-prev:active, .m8-flip-next:active { background-color: rgba(41, 41, 41, 0.74); color: rgb(255, 255, 255); }
+
+/* ==========================================================================
+   12. LISTE A SELECTION  [WinJS]
+   Survol : contour de 3 px. Selection : bordure de 4 px et coin de 40 px.
+   ========================================================================== */
+.m8-list { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.m8-item { position: relative; display: block; margin: 0; padding: 0; border: 0; background-color: var(--m8-bg); color: var(--m8-fg); font: inherit; letter-spacing: inherit; text-align: left; cursor: default; transition: transform 220ms var(--m8-ease); }
+.m8-item:hover { outline: 3px solid var(--m8-item-hover); }
+.m8-item:active { transform: scale(var(--m8-press, 0.975)); } /* au-dela de 280 px : --m8-press = 1 - 7 / taille */
+.m8-item:focus-visible { outline: 2px solid var(--m8-fg); }
+.m8-item[aria-selected="true"]::before { content: ""; position: absolute; z-index: 3; inset: 0; border: 4px solid var(--m8-accent); background: linear-gradient(45deg, transparent 50%, var(--m8-accent) 50%) top -4px right -4px / 40px 40px no-repeat; pointer-events: none; }
+.m8-item[aria-selected="true"]::after { content: "\E081"; position: absolute; z-index: 4; top: 0; right: 0; padding: 2px; color: var(--m8-on-accent); font: 400 11pt/1.3636 var(--m8-symbols); letter-spacing: 0; pointer-events: none; }
+.m8-item[aria-selected="true"]:hover::before { border-color: var(--m8-accent-hover); }
+
+/* ==========================================================================
+   13. TUILES
+   Tailles [Doc] : 70, 150, 310 x 150 et 310 x 310, espacees de 10 px.
+   Textes, marges et lignes de base : [Mesure] sur le "tile template catalog".
+   ========================================================================== */
+.m8-tiles { display: grid; grid-template-columns: repeat(var(--m8-columns, 8), var(--m8-tile-small)); grid-auto-rows: var(--m8-tile-small); grid-auto-flow: dense; gap: var(--m8-tile-gap); width: max-content; }
+.m8-tile {
+  --m8-tile-dark: var(--m8-blue-from); --m8-tile-light: var(--m8-blue-to);
+  position: relative; display: block; grid-column: span 2; grid-row: span 2; width: var(--m8-tile-medium); height: var(--m8-tile-medium); margin: 0; padding: 0; border: 0; overflow: hidden;
+  background: linear-gradient(90deg, var(--m8-tile-dark), var(--m8-tile-light)); color: var(--m8-on-accent);
+  font: 400 11pt/20px var(--m8-font); letter-spacing: 0; text-align: left; text-decoration: none; cursor: default; user-select: none; appearance: none;
+  transition: transform var(--m8-time-press) var(--m8-ease); /* [WinJS] pointerDown / pointerUp : 97,5 %, plafonne a 7 px de retrait */
+}
+/* Lisere interieur clair de 1 px : [Mesure], environ 10 % de blanc */
+.m8-tile::after { content: ""; position: absolute; z-index: 2; inset: 0; border: 1px solid var(--m8-tile-edge); pointer-events: none; }
+.m8-tile-small { grid-column: span 1; grid-row: span 1; width: var(--m8-tile-small); height: var(--m8-tile-small); }
+.m8-tile-wide  { grid-column: span 4; width: var(--m8-tile-big); }
+.m8-tile-large { grid-column: span 4; grid-row: span 4; width: var(--m8-tile-big); height: var(--m8-tile-big); }
+.m8-tile:hover { outline: 3px solid var(--m8-item-hover); }
+.m8-tile:active { transform: scale(0.975); }
+.m8-tile-wide:active, .m8-tile-large:active { transform: scale(0.97742); } /* 1 - 7 / 310 */
+.m8-tile:focus-visible { outline: 2px solid var(--m8-fg); }
+
+/* Icone : zone de 80 x 80 [Doc], centree a 60 px du haut [Mesure] */
+.m8-tile > .m8-icon { /* glyphe de 64 px : [Recons.] */ position: absolute; top: 20px; left: 50%; width: 80px; height: 80px; margin-left: -40px; font-size: 64px; line-height: 80px; text-align: center; }
+.m8-tile-small > .m8-icon { inset: 0; width: 70px; height: 70px; margin: 0; font-size: 36px; line-height: 70px; }
+.m8-tile-large > .m8-icon { top: 95px; width: 120px; height: 120px; margin-left: -60px; font-size: 100px; line-height: 120px; }
+
+/* Nom : 11 pt Regular, a 20 px du bord, ligne de base a 10 px du bas [Mesure] */
+.m8-tile-name { position: absolute; z-index: 1; left: 20px; right: 20px; bottom: 6px; font-size: 11pt; font-weight: 400; line-height: 20px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* Petit logo de 30 px, en bas a gauche [Doc + Mesure] */
+.m8-tile > .m8-tile-logo { position: absolute; z-index: 1; top: auto; left: 20px; bottom: 10px; width: 30px; height: 30px; margin: 0; font-size: 24px; line-height: 30px; text-align: center; }
+/* Badge : en bas a droite [Doc], 12 pt Bold [Mesure] */
+.m8-tile-badge { position: absolute; z-index: 1; right: 20px; bottom: 6px; font-size: 12pt; font-weight: 700; line-height: 20px; }
+.m8-tile > .m8-tile-badge.m8-icon { inset: auto 20px 5px auto; width: auto; height: auto; margin: 0; font-size: 11pt; font-weight: 400; line-height: 20px; }
+.m8-tile-small .m8-tile-badge { right: 8px; bottom: 2px; }
+.m8-tile:has(> .m8-tile-badge) > .m8-tile-name { right: 50px; }
+
+/* Contenu : 20 px a gauche, 15 px a droite, lignes de base a 40, 60, 80, 100 px */
+.m8-tile-content { position: absolute; inset: 24px 15px 0 20px; font-size: 11pt; font-weight: var(--m8-tile-text-weight, 300); line-height: 20px; }
+.m8-tile-content > * { margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.m8-tile-content > .m8-tile-head { margin: -11px 0 -1px; font-size: 20pt; font-weight: 200; line-height: 32px; } /* 20 pt Light, interligne 32 px */
+.m8-tile-content > * + .m8-tile-head { margin-top: 9px; }  /* listes 310 x 310 : un groupe tous les 80 px */
+.m8-tile-content > .m8-wrap { white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: var(--m8-lines, 4); }
+.m8-tile-content > .m8-tile-head.m8-wrap { -webkit-line-clamp: var(--m8-lines, 3); }
+.m8-tile-content > .m8-tile-space { height: 20px; }
+/* Chiffre geant : 62 pt Light, ligne de base a 80 px ; legende 11 pt Semibold a 100 px */
+.m8-tile-block { position: absolute; top: 20px; left: 17px; font-size: 62pt; font-weight: 200; line-height: 52px; letter-spacing: 0; }
+.m8-tile-block-label { position: absolute; top: 84px; left: 20px; font-size: 11pt; font-weight: 600; line-height: 20px; }
+.m8-tile-wide .m8-tile-block { left: auto; right: 13px; } .m8-tile-wide .m8-tile-block-label { left: auto; right: 14px; }
+.m8-tile-large .m8-tile-block { top: 168px; left: auto; right: 17px; } .m8-tile-large .m8-tile-block-label { top: 234px; left: auto; right: 18px; font-weight: 400; }
+
+/* Image pleine, vignette de 80 px (tuile large) ou 60 px (310 x 310), bandeau 310 x 100 */
+.m8-tile-image { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.m8-tile-thumb { position: absolute; top: 20px; left: 20px; width: 80px; height: 80px; object-fit: cover; }
+.m8-tile-thumb ~ .m8-tile-content { left: 110px; }
+.m8-tile-banner { position: absolute; top: 0; left: 0; width: 100%; height: 100px; object-fit: cover; }
+.m8-tile-banner ~ .m8-tile-content { top: 104px; left: 65px; }
+.m8-tile-large .m8-tile-banner { height: 200px; }
+.m8-tile-large .m8-tile-banner ~ .m8-tile-content { top: 214px; left: 20px; }
+
+/* Tuile animee : defilement de 2000 ms [WinJS peekAnimation], 5 s par face [Recons.] */
+.m8-tile-peek { position: absolute; inset: 0; animation: m8-peek 14s infinite; }
+.m8-tile-face { position: absolute; inset: 0; }
+.m8-tile-face + .m8-tile-face { top: 100%; bottom: -100%; }
+.m8-tile-face > .m8-icon { position: absolute; top: 20px; left: 50%; width: 80px; height: 80px; margin-left: -40px; font-size: 64px; line-height: 80px; text-align: center; }
+@keyframes m8-peek {
+  0%, 35.7% { transform: translateY(0); animation-timing-function: cubic-bezier(0.1, 0.9, 0.2, 1); }
+  50%, 85.7% { transform: translateY(-100%); animation-timing-function: cubic-bezier(0.1, 0.9, 0.2, 1); }
+  100% { transform: translateY(0); }
+}
+
+/* Ecran d'accueil : fond, titre et ecart titre / tuiles [Mesure] */
+.m8-start { --m8-bg: var(--m8-start-bg); --m8-fg: var(--m8-on-accent); --m8-item-hover: rgba(255, 255, 255, 0.3); background-color: var(--m8-bg); color: var(--m8-fg); position: relative; min-height: 100vh; padding: 204px 80px 50px var(--m8-margin-left); overflow: auto hidden; }
+.m8-start-title { position: absolute; top: 40px; left: 117px; margin: 0; font-size: 52pt; font-weight: 200; line-height: 64px; letter-spacing: 0; }
+
+/* Couleurs des tuiles de Windows 8, du fonce au clair (confirmees par [Mesure]) */
+.m8-teal        { --m8-tile-dark: var(--m8-teal-from); --m8-tile-light: var(--m8-teal-to); }
+.m8-blue        { --m8-tile-dark: var(--m8-blue-from); --m8-tile-light: var(--m8-blue-to); }
+.m8-purple      { --m8-tile-dark: var(--m8-purple-from); --m8-tile-light: var(--m8-purple-to); }
+.m8-dark-purple { --m8-tile-dark: var(--m8-dark-purple-from); --m8-tile-light: var(--m8-dark-purple-to); }
+.m8-red         { --m8-tile-dark: var(--m8-red-from); --m8-tile-light: var(--m8-red-to); }
+.m8-orange      { --m8-tile-dark: var(--m8-orange-from); --m8-tile-light: var(--m8-orange-to); }
+.m8-green       { --m8-tile-dark: var(--m8-green-from); --m8-tile-light: var(--m8-green-to); }
+.m8-sky-blue    { --m8-tile-dark: var(--m8-sky-blue-from); --m8-tile-light: var(--m8-sky-blue-to); }
+
+/* ==========================================================================
+   14. ACCENTS  [Doc "Themes for Windows Phone"] : les 20 couleurs officielles
+   ========================================================================== */
+.m8-accent-lime { --m8-a: var(--m8-accent-lime); }
+.m8-accent-green { --m8-a: var(--m8-accent-green); }
+.m8-accent-emerald { --m8-a: var(--m8-accent-emerald); }
+.m8-accent-teal { --m8-a: var(--m8-accent-teal); }
+.m8-accent-cyan { --m8-a: var(--m8-accent-cyan); }
+.m8-accent-cobalt { --m8-a: var(--m8-accent-cobalt); }
+.m8-accent-indigo { --m8-a: var(--m8-accent-indigo); }
+.m8-accent-violet { --m8-a: var(--m8-accent-violet); }
+.m8-accent-pink { --m8-a: var(--m8-accent-pink); }
+.m8-accent-magenta { --m8-a: var(--m8-accent-magenta); }
+.m8-accent-crimson { --m8-a: var(--m8-accent-crimson); }
+.m8-accent-red { --m8-a: var(--m8-accent-red); }
+.m8-accent-orange { --m8-a: var(--m8-accent-orange); }
+.m8-accent-amber { --m8-a: var(--m8-accent-amber); }
+.m8-accent-yellow { --m8-a: var(--m8-accent-yellow); }
+.m8-accent-brown { --m8-a: var(--m8-accent-brown); }
+.m8-accent-olive { --m8-a: var(--m8-accent-olive); }
+.m8-accent-steel { --m8-a: var(--m8-accent-steel); }
+.m8-accent-mauve { --m8-a: var(--m8-accent-mauve); }
+.m8-accent-sienna { --m8-a: var(--m8-accent-sienna); }
+[class*="m8-accent-"] {
+  --m8-accent: var(--m8-a);
+  --m8-accent-hover: color-mix(in srgb, var(--m8-a) 87%, white);
+  --m8-accent-toggle: var(--m8-a); --m8-accent-toggle-hover: color-mix(in srgb, var(--m8-a) 87%, white); --m8-accent-toggle-pressed: color-mix(in srgb, var(--m8-a) 78%, white);
+  --m8-accent-fill: var(--m8-a); --m8-accent-fill-hover: color-mix(in srgb, var(--m8-a) 87%, white);
+  --m8-accent-dots: var(--m8-a); --m8-accent-tentative: color-mix(in srgb, var(--m8-a) 78%, white);
+  --m8-link: var(--m8-a); --m8-link-hover: color-mix(in srgb, var(--m8-a) 80%, transparent); --m8-link-pressed: color-mix(in srgb, var(--m8-a) 60%, transparent);
+}
+.m8-tile[class*="m8-accent-"] { background: var(--m8-a); }
+
+/* ==========================================================================
+   15. ANIMATIONS  [WinJS Animations.js] : durees, courbes et distances d'origine
+   ========================================================================== */
+@keyframes m8-fade-in      { from { opacity: 0; } to { opacity: 1; } }
+@keyframes m8-fade-out     { from { opacity: 1; } to { opacity: 0; } }
+@keyframes m8-enter-page   { from { transform: translateX(var(--m8-from, 100px)); } to { transform: none; } }
+@keyframes m8-enter-content{ from { transform: translateX(var(--m8-from, 40px)); } to { transform: none; } }
+@keyframes m8-show-popup   { from { transform: translate(var(--m8-from-x, 0px), var(--m8-from-y, 50px)); } to { transform: none; } }
+@keyframes m8-show-panel   { from { transform: translateX(var(--m8-from, 100%)); } to { transform: none; } }
+@keyframes m8-hide-panel   { from { transform: none; } to { transform: translateX(var(--m8-from, 100%)); } }
+@keyframes m8-show-bar     { from { transform: translateY(var(--m8-edge, 100%)); } to { transform: none; } }
+@keyframes m8-hide-bar     { from { transform: none; } to { transform: translateY(var(--m8-edge, 100%)); } }
+@keyframes m8-update-badge { from { transform: translateY(24px); } to { transform: none; } }
+@keyframes m8-scale-up     { from { transform: scale(0.85); } to { transform: scale(1); } }
+@keyframes m8-scale-down   { from { transform: scale(1); } to { transform: scale(0.85); } }
+@keyframes m8-turn-in      { from { transform: perspective(600px) rotateY(var(--m8-angle)); } to { transform: perspective(600px) rotateY(0deg); } }
+@keyframes m8-turn-out     { from { transform: perspective(var(--m8-depth, 600px)) rotateY(0deg); } to { transform: perspective(var(--m8-depth, 600px)) rotateY(var(--m8-angle)); } }
+@keyframes m8-slide-in     { from { transform: translate(var(--m8-x, 0px), var(--m8-y, 0px)); } to { transform: translate(0px, 0px); } }
+@keyframes m8-slide-out    { from { transform: translate(0px, 0px); } to { transform: translate(var(--m8-x, 0px), var(--m8-y, 0px)); } }
+
+/* Fondus */
+.m8-anim-fade-in       { animation: m8-fade-in 250ms linear both; }
+.m8-anim-fade-out      { animation: m8-fade-out 167ms linear both; }
+.m8-anim-cross-in      { animation: m8-fade-in 167ms linear both; }
+/* Pages et contenus. --m8-i = rang de l'element : decalage de 83 ms, plafonne a 333 ms */
+.m8-anim-enter-page    { animation: m8-enter-page var(--m8-time-page) var(--m8-ease) both, m8-fade-in 170ms var(--m8-ease) both; animation-delay: min(var(--m8-i, 0) * 83ms, 333ms); }
+.m8-anim-enter-content { animation: m8-enter-content 550ms var(--m8-ease) both, m8-fade-in 170ms var(--m8-ease) both; }
+.m8-anim-exit          { animation: m8-fade-out 117ms linear both; }
+/* Fenetres, panneaux, barres */
+.m8-anim-popup         { animation: m8-show-popup 367ms var(--m8-ease) both, m8-fade-in 83ms linear 83ms both; }
+.m8-anim-popup-out     { animation: m8-fade-out 83ms linear both; }
+.m8-anim-panel         { animation: m8-show-panel 550ms var(--m8-ease) both; }
+.m8-anim-panel-out     { animation: m8-hide-panel 550ms var(--m8-ease) both; }
+.m8-anim-edge          { animation: m8-show-bar 367ms var(--m8-ease) both; }
+.m8-anim-edge-out      { animation: m8-hide-bar 367ms var(--m8-ease) both; }
+.m8-anim-edge.m8-top, .m8-anim-edge-out.m8-top { --m8-edge: -100%; }
+/* Listes et badges */
+.m8-anim-add           { animation: m8-scale-up 120ms var(--m8-ease) both, m8-fade-in 120ms linear both; animation-delay: var(--m8-delay, 0ms); } /* 240ms si d'autres elements doivent se pousser */
+.m8-anim-remove        { animation: m8-scale-down 120ms cubic-bezier(0.11, 0.5, 0.24, 0.96) both, m8-fade-out 120ms linear both; }
+.m8-anim-badge         { animation: m8-update-badge 1333ms var(--m8-ease) both, m8-fade-in 367ms var(--m8-ease) both; }
+.m8-dragging           { transform: scale(1.05); opacity: 0.65; transition: transform 240ms var(--m8-ease), opacity 240ms var(--m8-ease); }
+/* Transitions de page de Windows Phone. --m8-i : decalage de 50 ms, plafonne a 1 s */
+.m8-anim-turnstile, .m8-anim-turnstile-back { --m8-angle: 80deg; transform-origin: var(--m8-origin, -40px 50vh); animation: m8-turn-in 300ms cubic-bezier(0.01, 0.975, 0.4775, 0.9775) both, m8-fade-in 300ms cubic-bezier(0, 2, 0, 2) both; animation-delay: min(var(--m8-i, 0) * 50ms, 1000ms); }
+.m8-anim-turnstile-back { --m8-angle: -50deg; }
+.m8-anim-turnstile-out, .m8-anim-turnstile-back-out { --m8-angle: -50deg; transform-origin: var(--m8-origin, -40px 50vh); animation: m8-turn-out 128ms cubic-bezier(0.4925, 0.01, 0.7675, -0.01) both, m8-fade-out 128ms cubic-bezier(1, -0.42, 0.995, -0.425) both; animation-delay: min(var(--m8-i, 0) * 50ms, 1000ms); }
+.m8-anim-turnstile-back-out { --m8-angle: 80deg; --m8-depth: 800px; }
+.m8-anim-slide-up      { --m8-y: 200px; animation: m8-slide-in 350ms cubic-bezier(0.17, 0.79, 0.215, 1.0025) both, m8-fade-in 350ms cubic-bezier(0, 2, 0, 2) both; animation-delay: 0ms, min(var(--m8-i, 0) * 34ms, 1000ms); }
+.m8-anim-slide-down    { --m8-y: 200px; animation: m8-slide-out 250ms cubic-bezier(0.3825, 0.0025, 0.8775, -0.1075) both, m8-fade-out 250ms cubic-bezier(1, -0.42, 0.995, -0.425) both; }
+/* Continuum : la page change d'echelle, l'element choisi (-item) fait le lien entre les deux pages */
+@keyframes m8-zoom-in  { from { transform: scale(var(--m8-scale)); } to { transform: scale(1); } }
+@keyframes m8-zoom-out { from { transform: scale(1); } to { transform: scale(var(--m8-scale)); } }
+@keyframes m8-item-in  { from { transform: rotateX(80deg) scale(1.5); } to { transform: rotateX(0deg) scale(1); } }
+@keyframes m8-item-out { from { transform: rotateX(0deg) scale(1) translate(0px, 0px); } to { transform: rotateX(80deg) scale(1.5) translate(0px, 150px); } }
+@keyframes m8-item-back { from { transform: rotateX(80deg) translate(0px, -100px); } to { transform: rotateX(0deg) translate(0px, 0px); } }
+.m8-anim-continuum { --m8-scale: 0.5; animation: m8-zoom-in 350ms cubic-bezier(0.33, 0.18, 0.11, 1) both, m8-fade-in 350ms cubic-bezier(0, 2, 0, 2) both; }
+.m8-anim-continuum-root { --m8-y: 225px; animation: m8-slide-in 350ms cubic-bezier(0.24, 1.15, 0.11, 1.1575) both, m8-fade-in 350ms cubic-bezier(0, 2, 0, 2) both; }
+.m8-anim-continuum-item { transform-origin: 0 50%; animation: m8-item-in 350ms cubic-bezier(0, 0.62, 0.8225, 0.9625) both, m8-fade-in 350ms cubic-bezier(0, 2, 0, 2) both; }
+.m8-anim-continuum-out { --m8-scale: 1.1; animation: m8-zoom-out 120ms cubic-bezier(0.3825, 0.0025, 0.8775, -0.1075) both, m8-fade-out 120ms cubic-bezier(1, -0.42, 0.995, -0.425) both; }
+.m8-anim-continuum-item-out { transform-origin: 0 100%; animation: m8-item-out 152ms cubic-bezier(0.3825, 0.0025, 0.8775, -0.1075) both, m8-fade-out 152ms cubic-bezier(1, -0.42, 0.995, -0.425) both; }
+.m8-anim-continuum-back { --m8-scale: 1.25; animation: m8-zoom-in 200ms cubic-bezier(0.33, 0.18, 0.11, 1) both, m8-fade-in 200ms cubic-bezier(0, 2, 0, 2) both; }
+.m8-anim-continuum-back-item { transform-origin: 0 50%; animation: m8-item-back 250ms cubic-bezier(0.2975, 0.7325, 0.4725, 0.99) both, m8-fade-in 250ms cubic-bezier(0, 2, 0, 2) both; }
+.m8-anim-continuum-back-out { --m8-scale: 0.5; animation: m8-zoom-out 167ms cubic-bezier(0.3825, 0.0025, 0.8775, -0.1075) both, m8-fade-out 167ms cubic-bezier(1, -0.42, 0.995, -0.425) both; }
+/* Changement d'onglet du pivot : la page glisse de toute la largeur ; --m8-x: 200px, 400px ou 600px pour les groupes decales */
+.m8-anim-slide-left-in, .m8-anim-slide-right-in { --m8-x: 100vw; animation: m8-slide-in 350ms cubic-bezier(0.17, 0.79, 0.215, 1.0025) both, m8-fade-in 350ms steps(1, start) both; }
+.m8-anim-slide-right-in { --m8-x: -100vw; }
+.m8-anim-slide-left-out, .m8-anim-slide-right-out { --m8-x: -100vw; animation: m8-slide-out 350ms cubic-bezier(0.3825, 0.0025, 0.8775, -0.1075) both, m8-fade-out 350ms steps(1, end) both; }
+.m8-anim-slide-right-out { --m8-x: 100vw; }
+
+@media (prefers-reduced-motion: reduce) {
+  [class*="m8-anim-"], .m8-tile-peek, .m8-flyout, .m8-menu, .m8-settings, .m8-settings-content, .m8-appbar { animation: none !important; }
+  .m8-dots i, .m8-dots i::before, .m8-ring i, .m8-progress { animation: none !important; } /* points immobiles, toujours visibles */
+  .m8-tile, .m8-item, .m8-flyout, .m8-menu, .m8-settings, .m8-appbar, .m8-pivot-header, .m8-toggle input::before, .m8-toggle input::after { transition: none !important; }
+}
+@media (forced-colors: active) {
+  .m8-tile, .m8-button, .m8-toggle input, .m8-slider { forced-color-adjust: auto; border: 1px solid; }
+  .m8-toggle input::after { background-color: ButtonText; } .m8-toggle input:checked::before { background-color: Highlight; }
+}
+
+/* ==========================================================================
+   16. ICONES  [WinJS.UI.AppBarIcon] : 196 noms et codes officiels
+   ========================================================================== */
+.m8-icon-previous::before { content: "\E100"; }
+.m8-icon-next::before { content: "\E101"; }
+.m8-icon-play::before { content: "\E102"; }
+.m8-icon-pause::before { content: "\E103"; }
+.m8-icon-edit::before { content: "\E104"; }
+.m8-icon-save::before { content: "\E105"; }
+.m8-icon-clear::before { content: "\E106"; }
+.m8-icon-delete::before { content: "\E107"; }
+.m8-icon-remove::before { content: "\E108"; }
+.m8-icon-add::before { content: "\E109"; }
+.m8-icon-cancel::before { content: "\E10A"; }
+.m8-icon-accept::before { content: "\E10B"; }
+.m8-icon-more::before { content: "\E10C"; }
+.m8-icon-redo::before { content: "\E10D"; }
+.m8-icon-undo::before { content: "\E10E"; }
+.m8-icon-home::before { content: "\E10F"; }
+.m8-icon-up::before { content: "\E110"; }
+.m8-icon-forward::before { content: "\E111"; }
+.m8-icon-right::before { content: "\E111"; }
+.m8-icon-back::before { content: "\E112"; }
+.m8-icon-left::before { content: "\E112"; }
+.m8-icon-favorite::before { content: "\E113"; }
+.m8-icon-camera::before { content: "\E114"; }
+.m8-icon-settings::before { content: "\E115"; }
+.m8-icon-video::before { content: "\E116"; }
+.m8-icon-sync::before { content: "\E117"; }
+.m8-icon-download::before { content: "\E118"; }
+.m8-icon-mail::before { content: "\E119"; }
+.m8-icon-find::before { content: "\E11A"; }
+.m8-icon-help::before { content: "\E11B"; }
+.m8-icon-upload::before { content: "\E11C"; }
+.m8-icon-emoji::before { content: "\E11D"; }
+.m8-icon-twopage::before { content: "\E11E"; }
+.m8-icon-leavechat::before { content: "\E11F"; }
+.m8-icon-mailforward::before { content: "\E120"; }
+.m8-icon-clock::before { content: "\E121"; }
+.m8-icon-send::before { content: "\E122"; }
+.m8-icon-crop::before { content: "\E123"; }
+.m8-icon-rotatecamera::before { content: "\E124"; }
+.m8-icon-people::before { content: "\E125"; }
+.m8-icon-closepane::before { content: "\E126"; }
+.m8-icon-openpane::before { content: "\E127"; }
+.m8-icon-world::before { content: "\E128"; }
+.m8-icon-flag::before { content: "\E129"; }
+.m8-icon-previewlink::before { content: "\E12A"; }
+.m8-icon-globe::before { content: "\E12B"; }
+.m8-icon-trim::before { content: "\E12C"; }
+.m8-icon-attachcamera::before { content: "\E12D"; }
+.m8-icon-zoomin::before { content: "\E12E"; }
+.m8-icon-bookmarks::before { content: "\E12F"; }
+.m8-icon-document::before { content: "\E130"; }
+.m8-icon-protecteddocument::before { content: "\E131"; }
+.m8-icon-page::before { content: "\E132"; }
+.m8-icon-bullets::before { content: "\E133"; }
+.m8-icon-comment::before { content: "\E134"; }
+.m8-icon-mail2::before { content: "\E135"; }
+.m8-icon-contactinfo::before { content: "\E136"; }
+.m8-icon-hangup::before { content: "\E137"; }
+.m8-icon-viewall::before { content: "\E138"; }
+.m8-icon-mappin::before { content: "\E139"; }
+.m8-icon-phone::before { content: "\E13A"; }
+.m8-icon-videochat::before { content: "\E13B"; }
+.m8-icon-switch::before { content: "\E13C"; }
+.m8-icon-contact::before { content: "\E13D"; }
+.m8-icon-rename::before { content: "\E13E"; }
+.m8-icon-pin::before { content: "\E141"; }
+.m8-icon-musicinfo::before { content: "\E142"; }
+.m8-icon-go::before { content: "\E143"; }
+.m8-icon-keyboard::before { content: "\E144"; }
+.m8-icon-dockleft::before { content: "\E145"; }
+.m8-icon-dockright::before { content: "\E146"; }
+.m8-icon-dockbottom::before { content: "\E147"; }
+.m8-icon-remote::before { content: "\E148"; }
+.m8-icon-refresh::before { content: "\E149"; }
+.m8-icon-rotate::before { content: "\E14A"; }
+.m8-icon-shuffle::before { content: "\E14B"; }
+.m8-icon-list::before { content: "\E14C"; }
+.m8-icon-shop::before { content: "\E14D"; }
+.m8-icon-selectall::before { content: "\E14E"; }
+.m8-icon-orientation::before { content: "\E14F"; }
+.m8-icon-import::before { content: "\E150"; }
+.m8-icon-importall::before { content: "\E151"; }
+.m8-icon-browsephotos::before { content: "\E155"; }
+.m8-icon-webcam::before { content: "\E156"; }
+.m8-icon-pictures::before { content: "\E158"; }
+.m8-icon-savelocal::before { content: "\E159"; }
+.m8-icon-caption::before { content: "\E15A"; }
+.m8-icon-stop::before { content: "\E15B"; }
+.m8-icon-showresults::before { content: "\E15C"; }
+.m8-icon-volume::before { content: "\E15D"; }
+.m8-icon-repair::before { content: "\E15E"; }
+.m8-icon-message::before { content: "\E15F"; }
+.m8-icon-page2::before { content: "\E160"; }
+.m8-icon-calendarday::before { content: "\E161"; }
+.m8-icon-calendarweek::before { content: "\E162"; }
+.m8-icon-calendar::before { content: "\E163"; }
+.m8-icon-characters::before { content: "\E164"; }
+.m8-icon-mailreplyall::before { content: "\E165"; }
+.m8-icon-read::before { content: "\E166"; }
+.m8-icon-link::before { content: "\E167"; }
+.m8-icon-accounts::before { content: "\E168"; }
+.m8-icon-showbcc::before { content: "\E169"; }
+.m8-icon-hidebcc::before { content: "\E16A"; }
+.m8-icon-cut::before { content: "\E16B"; }
+.m8-icon-attach::before { content: "\E16C"; }
+.m8-icon-paste::before { content: "\E16D"; }
+.m8-icon-filter::before { content: "\E16E"; }
+.m8-icon-copy::before { content: "\E16F"; }
+.m8-icon-emoji2::before { content: "\E170"; }
+.m8-icon-important::before { content: "\E171"; }
+.m8-icon-mailreply::before { content: "\E172"; }
+.m8-icon-slideshow::before { content: "\E173"; }
+.m8-icon-sort::before { content: "\E174"; }
+.m8-icon-manage::before { content: "\E178"; }
+.m8-icon-allapps::before { content: "\E179"; }
+.m8-icon-disconnectdrive::before { content: "\E17A"; }
+.m8-icon-mapdrive::before { content: "\E17B"; }
+.m8-icon-newwindow::before { content: "\E17C"; }
+.m8-icon-openwith::before { content: "\E17D"; }
+.m8-icon-contactpresence::before { content: "\E181"; }
+.m8-icon-priority::before { content: "\E182"; }
+.m8-icon-uploadskydrive::before { content: "\E183"; }
+.m8-icon-gototoday::before { content: "\E184"; }
+.m8-icon-font::before { content: "\E185"; }
+.m8-icon-fontcolor::before { content: "\E186"; }
+.m8-icon-contact2::before { content: "\E187"; }
+.m8-icon-folder::before { content: "\E188"; }
+.m8-icon-audio::before { content: "\E189"; }
+.m8-icon-placeholder::before { content: "\E18A"; }
+.m8-icon-view::before { content: "\E18B"; }
+.m8-icon-setlockscreen::before { content: "\E18C"; }
+.m8-icon-settile::before { content: "\E18D"; }
+.m8-icon-cc::before { content: "\E190"; }
+.m8-icon-stopslideshow::before { content: "\E191"; }
+.m8-icon-permissions::before { content: "\E192"; }
+.m8-icon-highlight::before { content: "\E193"; }
+.m8-icon-disableupdates::before { content: "\E194"; }
+.m8-icon-unfavorite::before { content: "\E195"; }
+.m8-icon-unpin::before { content: "\E196"; }
+.m8-icon-openlocal::before { content: "\E197"; }
+.m8-icon-mute::before { content: "\E198"; }
+.m8-icon-italic::before { content: "\E199"; }
+.m8-icon-underline::before { content: "\E19A"; }
+.m8-icon-bold::before { content: "\E19B"; }
+.m8-icon-movetofolder::before { content: "\E19C"; }
+.m8-icon-likedislike::before { content: "\E19D"; }
+.m8-icon-dislike::before { content: "\E19E"; }
+.m8-icon-like::before { content: "\E19F"; }
+.m8-icon-alignright::before { content: "\E1A0"; }
+.m8-icon-aligncenter::before { content: "\E1A1"; }
+.m8-icon-alignleft::before { content: "\E1A2"; }
+.m8-icon-zoom::before { content: "\E1A3"; }
+.m8-icon-zoomout::before { content: "\E1A4"; }
+.m8-icon-openfile::before { content: "\E1A5"; }
+.m8-icon-otheruser::before { content: "\E1A6"; }
+.m8-icon-admin::before { content: "\E1A7"; }
+.m8-icon-street::before { content: "\E1C3"; }
+.m8-icon-map::before { content: "\E1C4"; }
+.m8-icon-clearselection::before { content: "\E1C5"; }
+.m8-icon-fontdecrease::before { content: "\E1C6"; }
+.m8-icon-fontincrease::before { content: "\E1C7"; }
+.m8-icon-fontsize::before { content: "\E1C8"; }
+.m8-icon-cellphone::before { content: "\E1C9"; }
+.m8-icon-reshare::before { content: "\E1CA"; }
+.m8-icon-tag::before { content: "\E1CB"; }
+.m8-icon-repeatone::before { content: "\E1CC"; }
+.m8-icon-repeatall::before { content: "\E1CD"; }
+.m8-icon-outlinestar::before { content: "\E1CE"; }
+.m8-icon-solidstar::before { content: "\E1CF"; }
+.m8-icon-calculator::before { content: "\E1D0"; }
+.m8-icon-directions::before { content: "\E1D1"; }
+.m8-icon-target::before { content: "\E1D2"; }
+.m8-icon-library::before { content: "\E1D3"; }
+.m8-icon-phonebook::before { content: "\E1D4"; }
+.m8-icon-memo::before { content: "\E1D5"; }
+.m8-icon-microphone::before { content: "\E1D6"; }
+.m8-icon-postupdate::before { content: "\E1D7"; }
+.m8-icon-backtowindow::before { content: "\E1D8"; }
+.m8-icon-fullscreen::before { content: "\E1D9"; }
+.m8-icon-newfolder::before { content: "\E1DA"; }
+.m8-icon-calendarreply::before { content: "\E1DB"; }
+.m8-icon-unsyncfolder::before { content: "\E1DD"; }
+.m8-icon-reporthacked::before { content: "\E1DE"; }
+.m8-icon-syncfolder::before { content: "\E1DF"; }
+.m8-icon-blockcontact::before { content: "\E1E0"; }
+.m8-icon-switchapps::before { content: "\E1E1"; }
+.m8-icon-addfriend::before { content: "\E1E2"; }
+.m8-icon-touchpointer::before { content: "\E1E3"; }
+.m8-icon-gotostart::before { content: "\E1E4"; }
+.m8-icon-zerobars::before { content: "\E1E5"; }
+.m8-icon-onebar::before { content: "\E1E6"; }
+.m8-icon-twobars::before { content: "\E1E7"; }
+.m8-icon-threebars::before { content: "\E1E8"; }
+.m8-icon-fourbars::before { content: "\E1E9"; }
+.m8-icon-scan::before { content: "\E294"; }
+.m8-icon-preview::before { content: "\E295"; }
