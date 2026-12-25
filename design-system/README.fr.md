@@ -39,6 +39,7 @@ Le contenu remplace la décoration. On organise une page par l'alignement, la ta
 - Titre et contenu partent de `m8-margin-left` (120 px). Ligne de base du titre à 100 px, contenu à `m8-content-top` (140 px).
 - `m8-tile-gap` (10 px) entre images ou tuiles, `m8-unit` entre lignes de liste, `m8-list-gap` (40 px) entre colonnes, `m8-group-gap` (80 px) entre groupes.
 - Une page riche défile **horizontalement**. Sur téléphone, elle défile verticalement et `m8-margin-left` passe à 20 px.
+- Une page défile dans un seul sens. La barre est invisible au repos : voir `ScrollBar`.
 
 ### Forme
 - `m8-radius` vaut 0. Les seuls ronds sont de vrais cercles (`m8-radius-round`) : bouton retour, commandes de barre, radios.
@@ -85,6 +86,7 @@ Chaque dossier contient un guide (`README.fr.md`) et un aperçu à ouvrir dans u
 | Navigation | [NavBar](components/NavBar/README.fr.md) | Commandes de navigation de 210 × 50 px, en haut de l'écran. |
 | Navigation | [PageLayout](components/PageLayout/README.fr.md) | Page type : bouton retour, grand titre et contenu calés sur la grille. |
 | Navigation | [Pivot](components/Pivot/README.fr.md) | Onglets en très grand texte pour passer d'une vue à l'autre. |
+| Navigation | [ScrollBar](components/ScrollBar/README.fr.md) | Barre de défilement de Windows 8, invisible au repos. |
 | Navigation | [SelectionList](components/SelectionList/README.fr.md) | Grille d'éléments que l'on peut sélectionner. |
 | Surfaces | [Flyout](components/Flyout/README.fr.md) | Petite surface temporaire : une confirmation, un réglage, une précision. |
 | Surfaces | [MessageDialog](components/MessageDialog/README.fr.md) | Interrompt la personne pour une décision ou une erreur bloquante. |
@@ -99,7 +101,7 @@ Mesures exactes : [Mesures.md](Mesures.md). Animations : [Mouvement.md](Mouvemen
 
 1. Charger `tokens.css` (les variables de `tokens.json`), puis `components/bundle.css`. Sans les variables, les composants n'ont ni couleur ni police.
 2. Mettre `class="m8"` sur la racine et `data-theme="dark"` ou `"light"` sur la page. Pour changer de thème dans une partie de la page : `class="m8" data-theme="light"`.
-3. Écrire le HTML des composants tel que leur guide le donne. Tout est en CSS : aucun composant React, aucun script à charger.
+3. Écrire le HTML des composants tel que leur guide le donne. Tout est en CSS : aucun composant React. Seul script, facultatif : [`metro8-scroll.js`](../metro8-scroll.js), pour la barre de défilement.
 4. Menus, flyouts, panneau et barre s'ouvrent avec l'attribut HTML `popover` et s'animent seuls.
 5. Restent à écrire en script : la position d'un menu près de son bouton, le changement d'onglet du pivot, la sélection dans une liste, le défilement des images.
 

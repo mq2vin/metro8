@@ -48,3 +48,4 @@ Dimensions exactes des éléments, bordure et marges intérieures comprises. Ne 
 | Entrée de menu | 40 px de haut |
 | Panneau | 346 px, 646 px en large ; en-tête de 80 px |
 | Infobulle | 380 px de large au plus, bordure 2 px |
+| Barre de défilement | 17 px, boutons de 33 px, poignée de 48 px au moins ; 4 px au doigt |

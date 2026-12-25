@@ -2,7 +2,7 @@
 
 [English](README.md) · **Français**
 
-Le design Metro de Windows 8 / 8.1 en CSS pur, sans JavaScript ni dépendance. Les mesures, les graisses et les animations viennent du code et de la documentation de Microsoft.
+Le design Metro de Windows 8 / 8.1 en CSS pur, sans dépendance ni JavaScript obligatoire. Les mesures, les graisses et les animations viennent du code et de la documentation de Microsoft.
 
 **[Voir la démo](https://mq2vin.github.io/metro8/?lang=fr)**
 
@@ -15,9 +15,10 @@ Le design Metro de Windows 8 / 8.1 en CSS pur, sans JavaScript ni dépendance. L
 | Fichier ou dossier | Rôle |
 |---|---|
 | `metro8.css`, `metro8.min.css` | La bibliothèque, lisible ou minifiée |
+| `metro8-scroll.js` | Script facultatif : la barre de défilement de Windows 8 |
 | `fonts/` | Selawik (police de secours) et la police de 196 icônes |
 | `index.html` | La démo, en français et en anglais : tous les composants, les animations et les icônes |
-| [`design-system/`](design-system/README.fr.md) | Les couleurs et tailles en variables, 26 composants avec leurs règles d'emploi |
+| [`design-system/`](design-system/README.fr.md) | Les couleurs et tailles en variables, 27 composants avec leurs règles d'emploi |
 | `licenses/` | Les licences des éléments repris |
 
 ## Installation
@@ -35,6 +36,16 @@ Téléchargez le dépôt (bouton **Code**, puis **Download ZIP**). Copiez `metro
 Avec React : `import "./metro8/metro8.css"`, puis `className="m8-button"`.
 
 Pour voir tous les composants, ouvrez `index.html` dans un navigateur, ou la [démo en ligne](https://mq2vin.github.io/metro8/?lang=fr).
+
+### Barre de défilement (facultatif)
+
+Dans Windows 8, la barre de défilement est invisible, apparaît par-dessus le contenu quand la souris bouge, puis s'efface au bout de 3 secondes. Pour l'avoir, copiez aussi `metro8-scroll.js` et ajoutez :
+
+```html
+<script src="metro8/metro8-scroll.js" defer></script>
+```
+
+Le script s'occupe de la page si `m8` est sur `<body>`, des zones de la bibliothèque qui défilent, et de tout élément qui porte la classe `m8-scroll`. Sans lui, la barre du navigateur prend les tailles et les couleurs de Windows 8, et ne se montre que si la souris est dans la zone. Ajoutez `m8-no-scrollbar` pour masquer complètement une barre.
 
 ## Exemples
 
@@ -100,6 +111,7 @@ Les composants et les classes sont les mêmes. Chargez l'un ou l'autre, pas les 
 | Panneau de paramètres | 346 px, large 646 px | WinJS, doc |
 | Animations | courbes, durées, décalages et distances d'origine | WinJS |
 | Points de chargement | cycle 3,917 s (barre), 4,305 s (anneau), images clés d'origine | Doc, WinUI |
+| Barre de défilement | 17 px, boutons de 33 px, poignée de 48 px au moins, masquée après 3 s | Doc |
 | 20 accents | tableau officiel Windows Phone 8 | Doc |
 
 - **WinJS** : la feuille de style de Microsoft, version 3.0.1, [winjs/winjs](https://github.com/winjs/winjs)
@@ -109,6 +121,8 @@ Les composants et les classes sont les mêmes. Chargez l'un ou l'autre, pas les 
   - [Laying out an app page](https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh872191(v=win.10))
   - [The tile template catalog](https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh761491(v=win.10))
   - [Tile and tile notification overview](https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh779724(v=win.10))
+  - [ScrollBar styles and templates](https://learn.microsoft.com/en-us/previous-versions/windows/apps/jj710190(v=win.10))
+  - [ScrollViewer styles and templates](https://learn.microsoft.com/en-us/previous-versions/windows/apps/jj709927(v=win.10))
   - [Themes for Windows Phone](https://learn.microsoft.com/en-us/previous-versions/windows/apps/ff402557(v=vs.105))
 - **Mesure** : relevé au pixel sur les images de ces pages
 
@@ -145,6 +159,7 @@ Pour décaler une série d'éléments, donnez à chacun son rang : `style="--m8-
 
 **Reconstitué, car Microsoft ne publie pas la valeur** (marqué `[Recons.]` dans le CSS)
 - le dessin intérieur des cases et des boutons radio ;
+- la position du repère tactile de 4 px, placé contre le bord ;
 - la mise en page de la boîte de message ;
 - la taille des icônes dans les tuiles et la durée d'affichage de chaque face d'une tuile animée.
 
@@ -156,7 +171,7 @@ Pour décaler une série d'éléments, donnez à chacun son rang : `style="--m8-
 
 **Police.** Segoe UI appartient à Microsoft et ne peut pas être redistribuée. Elle est utilisée si elle est installée (Windows). Ailleurs, Selawik prend le relais : une police libre de Microsoft, aux mêmes largeurs, avec un dessin un peu différent.
 
-**Navigateurs.** Chrome et Edge 121+, Safari 17.5+, Firefox 125+. Seul Chromium a été testé. Le fondu de fermeture des menus demande Chrome 117+, Safari 18+ ou Firefox 129+ ; sans lui, ils se ferment d'un coup. Dans Safari, le texte en Selawik peut se décaler d'environ 1 px.
+**Navigateurs.** Chrome et Edge 121+, Safari 17.5+, Firefox 125+. Seul Chromium a été testé. Le fondu de fermeture des menus demande Chrome 117+, Safari 18+ ou Firefox 129+ ; sans lui, ils se ferment d'un coup. Dans Safari, le texte en Selawik peut se décaler d'environ 1 px. Dans Firefox, sans `metro8-scroll.js`, seules les couleurs de la barre de défilement changent.
 
 ## Modifier la bibliothèque
 

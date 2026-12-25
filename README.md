@@ -2,7 +2,7 @@
 
 **English** · [Lire en français](README.fr.md)
 
-The Metro design of Windows 8 / 8.1 in pure CSS, with no JavaScript and no dependencies. Sizes, font weights and animations come from Microsoft's own code and documentation.
+The Metro design of Windows 8 / 8.1 in pure CSS, with no dependencies and no JavaScript required. Sizes, font weights and animations come from Microsoft's own code and documentation.
 
 **[Open the demo](https://mq2vin.github.io/metro8/?lang=en)**
 
@@ -15,9 +15,10 @@ The Metro design of Windows 8 / 8.1 in pure CSS, with no JavaScript and no depen
 | File or folder | Purpose |
 |---|---|
 | `metro8.css`, `metro8.min.css` | The library, readable or minified |
+| `metro8-scroll.js` | Optional script: the Windows 8 scroll bar |
 | `fonts/` | Selawik (fallback font) and the 196-icon font |
 | `index.html` | The demo, in English and French: every component, animation and icon |
-| [`design-system/`](design-system/README.md) | Colors and sizes as variables, 26 components with usage rules |
+| [`design-system/`](design-system/README.md) | Colors and sizes as variables, 27 components with usage rules |
 | `licenses/` | Licenses of the third-party parts |
 
 The component previews and the CSS comments are in French.
@@ -37,6 +38,16 @@ Download the repository (**Code** button, then **Download ZIP**). Copy `metro8.m
 With React: `import "./metro8/metro8.css"`, then `className="m8-button"`.
 
 To see every component, open `index.html` in a browser, or the [online demo](https://mq2vin.github.io/metro8/?lang=en).
+
+### Scroll bar (optional)
+
+In Windows 8 the scroll bar stays invisible, appears over the content when the mouse moves, then fades after 3 seconds. To get it, copy `metro8-scroll.js` as well and add:
+
+```html
+<script src="metro8/metro8-scroll.js" defer></script>
+```
+
+It covers the page when `m8` is on `<body>`, the library's own scrolling regions, and any element with the `m8-scroll` class. Without the script, the browser's bar takes the Windows 8 sizes and colors, and shows only while the mouse is in the region. Add `m8-no-scrollbar` to hide a bar completely.
 
 ## Examples
 
@@ -102,6 +113,7 @@ Both have the same components and class names. Load one or the other, not both.
 | Settings pane | 346 px, 646 px when wide | WinJS, docs |
 | Animations | original curves, durations, delays and distances | WinJS |
 | Loading dots | 3.917 s cycle (bar), 4.305 s (ring), original keyframes | Docs, WinUI |
+| Scroll bar | 17 px, 33 px buttons, thumb at least 48 px, hidden after 3 s | Docs |
 | 20 accent colors | official Windows Phone 8 table | Docs |
 
 - **WinJS**: Microsoft's style sheet, version 3.0.1, [winjs/winjs](https://github.com/winjs/winjs)
@@ -111,6 +123,8 @@ Both have the same components and class names. Load one or the other, not both.
   - [Laying out an app page](https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh872191(v=win.10))
   - [The tile template catalog](https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh761491(v=win.10))
   - [Tile and tile notification overview](https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh779724(v=win.10))
+  - [ScrollBar styles and templates](https://learn.microsoft.com/en-us/previous-versions/windows/apps/jj710190(v=win.10))
+  - [ScrollViewer styles and templates](https://learn.microsoft.com/en-us/previous-versions/windows/apps/jj709927(v=win.10))
   - [Themes for Windows Phone](https://learn.microsoft.com/en-us/previous-versions/windows/apps/ff402557(v=vs.105))
 - **Measured**: read pixel by pixel from the images on those pages
 
@@ -147,6 +161,7 @@ To stagger a series of items, give each one its rank: `style="--m8-i: 2"`.
 
 **Reconstructed, because Microsoft does not publish the value** (marked `[Recons.]` in the CSS)
 - the inner drawing of checkboxes and radio buttons;
+- the position of the 4 px touch indicator, placed against the edge;
 - the message dialog layout;
 - the icon size on tiles, and how long each side of a live tile stays visible.
 
@@ -158,7 +173,7 @@ To stagger a series of items, give each one its rank: `style="--m8-i: 2"`.
 
 **Font.** Segoe UI belongs to Microsoft and cannot be redistributed. It is used where it is installed (Windows). Elsewhere Selawik takes over: a free Microsoft font with the same widths and slightly different letter shapes.
 
-**Browsers.** Chrome and Edge 121+, Safari 17.5+, Firefox 125+. Only Chromium has been tested. The closing fade of menus needs Chrome 117+, Safari 18+ or Firefox 129+; without it, they close at once. In Safari, text in Selawik may shift by about 1 px.
+**Browsers.** Chrome and Edge 121+, Safari 17.5+, Firefox 125+. Only Chromium has been tested. The closing fade of menus needs Chrome 117+, Safari 18+ or Firefox 129+; without it, they close at once. In Safari, text in Selawik may shift by about 1 px. In Firefox, without `metro8-scroll.js`, only the colors of the scroll bar change.
 
 ## Changing the library
 

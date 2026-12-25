@@ -48,3 +48,4 @@ Exact size of each element, border and padding included. Do not round them to th
 | Menu item | 40 px high |
 | Settings pane | 346 px, 646 px when wide; 80 px header |
 | Tooltip | at most 380 px wide, 2 px border |
+| Scroll bar | 17 px, 33 px buttons, thumb at least 48 px; 4 px with a finger |

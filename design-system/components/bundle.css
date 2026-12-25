@@ -467,7 +467,7 @@ button.m8-hub-header:active, a.m8-hub-header:active { opacity: 0.4; }
 }
 
 /* Ecran d'accueil : fond, titre et ecart titre / tuiles [Mesure] */
-.m8-start { --m8-bg: var(--m8-start-bg); --m8-fg: var(--m8-on-accent); --m8-item-hover: rgba(255, 255, 255, 0.3); background-color: var(--m8-bg); color: var(--m8-fg); position: relative; min-height: 100vh; padding: 204px 80px 50px var(--m8-margin-left); overflow: auto hidden; }
+.m8-start { --m8-bg: var(--m8-start-bg); --m8-fg: var(--m8-on-accent); --m8-item-hover: rgba(255, 255, 255, 0.3); background-color: var(--m8-bg); color: var(--m8-fg); position: relative; min-height: 100vh; padding: 204px 40px 50px var(--m8-margin-left); overflow: auto hidden; }
 .m8-start-title { position: absolute; top: 40px; left: 117px; margin: 0; font-size: 52pt; font-weight: 200; line-height: 64px; letter-spacing: 0; }
 
 /* Couleurs des tuiles de Windows 8, du fonce au clair (confirmees par [Mesure]) */
@@ -790,3 +790,81 @@ button.m8-hub-header:active, a.m8-hub-header:active { opacity: 0.4; }
 .m8-icon-fourbars::before { content: "\E1E9"; }
 .m8-icon-scan::before { content: "\E294"; }
 .m8-icon-preview::before { content: "\E295"; }
+
+/* ==========================================================================
+   17. BARRE DE DEFILEMENT  [Doc "ScrollBar / ScrollViewer styles and templates"]
+   17 px, boutons de 33 px, poignee de 48 px au moins, memes couleurs dans les deux themes.
+   Avec metro8-scroll.js : comme dans Windows 8, par-dessus le contenu et invisible au repos.
+   Sans le script : barre du navigateur aux memes mesures, visible quand la souris est dans la zone,
+   effacee 3 s apres sa sortie ; ses 17 px restent reserves. Firefox : couleurs seulement.
+   ========================================================================== */
+:root {
+  --m8-arrow-up: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11.28' height='9.673'%3E%3Cpath fill='%23000' fill-opacity='0.6' d='M5.6343679%2C0 L11.113339%2C5.5538998 L11.05059%2C9.6716595 L5.640007%2C4.117095 L0.22944409%2C9.6716595 L0.1666943%2C5.5538998 z'/%3E%3C/svg%3E");
+  --m8-arrow-up-over: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11.28' height='9.673'%3E%3Cpath fill='%23000' fill-opacity='1' d='M5.6343679%2C0 L11.113339%2C5.5538998 L11.05059%2C9.6716595 L5.640007%2C4.117095 L0.22944409%2C9.6716595 L0.1666943%2C5.5538998 z'/%3E%3C/svg%3E");
+  --m8-arrow-up-pressed: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11.28' height='9.673'%3E%3Cpath fill='%23fff' fill-opacity='1' d='M5.6343679%2C0 L11.113339%2C5.5538998 L11.05059%2C9.6716595 L5.640007%2C4.117095 L0.22944409%2C9.6716595 L0.1666943%2C5.5538998 z'/%3E%3C/svg%3E");
+  --m8-arrow-down: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10.944' height='9.673'%3E%3Cpath fill='%23000' fill-opacity='0.6' d='M0.062734604%2C0 L5.4720101%2C5.5553346 L10.881266%2C0 L10.944%2C4.1183305 L5.4776478%2C9.6730003 L0%2C4.1183305 z'/%3E%3C/svg%3E");
+  --m8-arrow-down-over: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10.944' height='9.673'%3E%3Cpath fill='%23000' fill-opacity='1' d='M0.062734604%2C0 L5.4720101%2C5.5553346 L10.881266%2C0 L10.944%2C4.1183305 L5.4776478%2C9.6730003 L0%2C4.1183305 z'/%3E%3C/svg%3E");
+  --m8-arrow-down-pressed: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10.944' height='9.673'%3E%3Cpath fill='%23fff' fill-opacity='1' d='M0.062734604%2C0 L5.4720101%2C5.5553346 L10.881266%2C0 L10.944%2C4.1183305 L5.4776478%2C9.6730003 L0%2C4.1183305 z'/%3E%3C/svg%3E");
+  --m8-arrow-left: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9.673' height='10.944'%3E%3Cpath fill='%23000' fill-opacity='0.6' d='M5.5546699%2C0 L9.6730003%2C0.062734604 L4.1176658%2C5.4720101 L9.6730003%2C10.881266 L5.5546699%2C10.944 L0%2C5.4776478 z'/%3E%3C/svg%3E");
+  --m8-arrow-left-over: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9.673' height='10.944'%3E%3Cpath fill='%23000' fill-opacity='1' d='M5.5546699%2C0 L9.6730003%2C0.062734604 L4.1176658%2C5.4720101 L9.6730003%2C10.881266 L5.5546699%2C10.944 L0%2C5.4776478 z'/%3E%3C/svg%3E");
+  --m8-arrow-left-pressed: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9.673' height='10.944'%3E%3Cpath fill='%23fff' fill-opacity='1' d='M5.5546699%2C0 L9.6730003%2C0.062734604 L4.1176658%2C5.4720101 L9.6730003%2C10.881266 L5.5546699%2C10.944 L0%2C5.4776478 z'/%3E%3C/svg%3E");
+  --m8-arrow-right: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9.673' height='10.944'%3E%3Cpath fill='%23000' fill-opacity='0.6' d='M4.1183305%2C0 L9.6730003%2C5.4663525 L4.1183305%2C10.944 L0%2C10.881266 L5.5553346%2C5.4719901 L0%2C0.062734604 z'/%3E%3C/svg%3E");
+  --m8-arrow-right-over: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9.673' height='10.944'%3E%3Cpath fill='%23000' fill-opacity='1' d='M4.1183305%2C0 L9.6730003%2C5.4663525 L4.1183305%2C10.944 L0%2C10.881266 L5.5553346%2C5.4719901 L0%2C0.062734604 z'/%3E%3C/svg%3E");
+  --m8-arrow-right-pressed: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9.673' height='10.944'%3E%3Cpath fill='%23fff' fill-opacity='1' d='M4.1183305%2C0 L9.6730003%2C5.4663525 L4.1183305%2C10.944 L0%2C10.881266 L5.5553346%2C5.4719901 L0%2C0.062734604 z'/%3E%3C/svg%3E");
+}
+:where(.m8-scroll) { overflow: auto; }
+@property --m8-bar { syntax: "<number>"; inherits: true; initial-value: 0; }
+:is(:root:has(> .m8), .m8-start, .m8-hub, .m8-settings-content, .m8-menu, .m8-flyout, .m8-search-results, .m8-textarea, .m8-scroll) { --m8-bar: 0; --m8-bar-up: none; --m8-bar-down: none; --m8-bar-left: none; --m8-bar-right: none; transition-property: --m8-bar, --m8-bar-up, --m8-bar-down, --m8-bar-left, --m8-bar-right; transition-duration: 167ms, 0s; transition-delay: 3s; transition-behavior: allow-discrete; }
+:is(:root:has(> .m8), .m8-start, .m8-hub, .m8-settings-content, .m8-menu, .m8-flyout, .m8-search-results, .m8-textarea, .m8-scroll):hover { --m8-bar: 1; --m8-bar-up: var(--m8-arrow-up); --m8-bar-down: var(--m8-arrow-down); --m8-bar-left: var(--m8-arrow-left); --m8-bar-right: var(--m8-arrow-right); transition-delay: 0s; }
+:is(:root:has(> .m8), .m8-start, .m8-hub, .m8-settings-content, .m8-menu, .m8-flyout, .m8-search-results, .m8-textarea, .m8-scroll)::-webkit-scrollbar { width: 17px; height: 17px; background: rgb(213 213 213 / calc(0.35 * var(--m8-bar))); }
+:is(:root:has(> .m8), .m8-start, .m8-hub, .m8-settings-content, .m8-menu, .m8-flyout, .m8-search-results, .m8-textarea, .m8-scroll)::-webkit-scrollbar-corner { background: rgb(213 213 213 / calc(0.35 * var(--m8-bar))); }
+:is(:root:has(> .m8), .m8-start, .m8-hub, .m8-settings-content, .m8-menu, .m8-flyout, .m8-search-results, .m8-textarea, .m8-scroll)::-webkit-scrollbar-thumb { min-width: 48px; min-height: 48px; border: 1px solid rgb(85 85 85 / calc(0.23 * var(--m8-bar))); background: rgb(205 205 205 / var(--m8-bar)); }
+:is(:root:has(> .m8), .m8-start, .m8-hub, .m8-settings-content, .m8-menu, .m8-flyout, .m8-search-results, .m8-textarea, .m8-scroll)::-webkit-scrollbar-thumb:hover { border-color: rgb(183 183 183 / calc(0.42 * var(--m8-bar))); background: rgb(218 218 218 / var(--m8-bar)); }
+:is(:root:has(> .m8), .m8-start, .m8-hub, .m8-settings-content, .m8-menu, .m8-flyout, .m8-search-results, .m8-textarea, .m8-scroll)::-webkit-scrollbar-thumb:active { border-color: rgb(85 85 85 / 0.93); background: rgb(0 0 0 / 0.6); }
+:is(:root:has(> .m8), .m8-start, .m8-hub, .m8-settings-content, .m8-menu, .m8-flyout, .m8-search-results, .m8-textarea, .m8-scroll)::-webkit-scrollbar-button { display: none; }
+:is(:root:has(> .m8), .m8-start, .m8-hub, .m8-settings-content, .m8-menu, .m8-flyout, .m8-search-results, .m8-textarea, .m8-scroll)::-webkit-scrollbar-button:vertical:decrement:start { display: block; width: 17px; height: 33px; background: var(--m8-bar-up) center bottom 7px no-repeat; }
+:is(:root:has(> .m8), .m8-start, .m8-hub, .m8-settings-content, .m8-menu, .m8-flyout, .m8-search-results, .m8-textarea, .m8-scroll)::-webkit-scrollbar-button:vertical:decrement:start:hover { background-color: rgb(218 218 218 / var(--m8-bar)); background-image: var(--m8-arrow-up-over); }
+:is(:root:has(> .m8), .m8-start, .m8-hub, .m8-settings-content, .m8-menu, .m8-flyout, .m8-search-results, .m8-textarea, .m8-scroll)::-webkit-scrollbar-button:vertical:decrement:start:active { background-color: rgb(0 0 0 / 0.6); background-image: var(--m8-arrow-up-pressed); }
+:is(:root:has(> .m8), .m8-start, .m8-hub, .m8-settings-content, .m8-menu, .m8-flyout, .m8-search-results, .m8-textarea, .m8-scroll)::-webkit-scrollbar-button:vertical:increment:end { display: block; width: 17px; height: 33px; background: var(--m8-bar-down) center top 7px no-repeat; }
+:is(:root:has(> .m8), .m8-start, .m8-hub, .m8-settings-content, .m8-menu, .m8-flyout, .m8-search-results, .m8-textarea, .m8-scroll)::-webkit-scrollbar-button:vertical:increment:end:hover { background-color: rgb(218 218 218 / var(--m8-bar)); background-image: var(--m8-arrow-down-over); }
+:is(:root:has(> .m8), .m8-start, .m8-hub, .m8-settings-content, .m8-menu, .m8-flyout, .m8-search-results, .m8-textarea, .m8-scroll)::-webkit-scrollbar-button:vertical:increment:end:active { background-color: rgb(0 0 0 / 0.6); background-image: var(--m8-arrow-down-pressed); }
+:is(:root:has(> .m8), .m8-start, .m8-hub, .m8-settings-content, .m8-menu, .m8-flyout, .m8-search-results, .m8-textarea, .m8-scroll)::-webkit-scrollbar-button:horizontal:decrement:start { display: block; width: 33px; height: 17px; background: var(--m8-bar-left) right 7px center no-repeat; }
+:is(:root:has(> .m8), .m8-start, .m8-hub, .m8-settings-content, .m8-menu, .m8-flyout, .m8-search-results, .m8-textarea, .m8-scroll)::-webkit-scrollbar-button:horizontal:decrement:start:hover { background-color: rgb(218 218 218 / var(--m8-bar)); background-image: var(--m8-arrow-left-over); }
+:is(:root:has(> .m8), .m8-start, .m8-hub, .m8-settings-content, .m8-menu, .m8-flyout, .m8-search-results, .m8-textarea, .m8-scroll)::-webkit-scrollbar-button:horizontal:decrement:start:active { background-color: rgb(0 0 0 / 0.6); background-image: var(--m8-arrow-left-pressed); }
+:is(:root:has(> .m8), .m8-start, .m8-hub, .m8-settings-content, .m8-menu, .m8-flyout, .m8-search-results, .m8-textarea, .m8-scroll)::-webkit-scrollbar-button:horizontal:increment:end { display: block; width: 33px; height: 17px; background: var(--m8-bar-right) left 7px center no-repeat; }
+:is(:root:has(> .m8), .m8-start, .m8-hub, .m8-settings-content, .m8-menu, .m8-flyout, .m8-search-results, .m8-textarea, .m8-scroll)::-webkit-scrollbar-button:horizontal:increment:end:hover { background-color: rgb(218 218 218 / var(--m8-bar)); background-image: var(--m8-arrow-right-over); }
+:is(:root:has(> .m8), .m8-start, .m8-hub, .m8-settings-content, .m8-menu, .m8-flyout, .m8-search-results, .m8-textarea, .m8-scroll)::-webkit-scrollbar-button:horizontal:increment:end:active { background-color: rgb(0 0 0 / 0.6); background-image: var(--m8-arrow-right-pressed); }
+@supports not selector(::-webkit-scrollbar) {
+  :is(:root:has(> .m8), .m8-start, .m8-hub, .m8-settings-content, .m8-menu, .m8-flyout, .m8-search-results, .m8-textarea, .m8-scroll) { scrollbar-color: rgb(205 205 205) rgb(213 213 213 / 0.35); }
+}
+
+/* Barres du navigateur masquees : par le script, ou une par une avec m8-no-scrollbar */
+:root[data-m8-scroll]:is(:has(> .m8), .m8-scroll), :root[data-m8-scroll] :is(.m8-start, .m8-hub, .m8-settings-content, .m8-menu, .m8-flyout, .m8-search-results, .m8-textarea, .m8-scroll), .m8-no-scrollbar { scrollbar-width: none; }
+:root[data-m8-scroll]:is(:has(> .m8), .m8-scroll)::-webkit-scrollbar, :root[data-m8-scroll] :is(.m8-start, .m8-hub, .m8-settings-content, .m8-menu, .m8-flyout, .m8-search-results, .m8-textarea, .m8-scroll)::-webkit-scrollbar, .m8-no-scrollbar::-webkit-scrollbar { display: none; }
+
+/* Barre dessinee par metro8-scroll.js. Fondus de 250 et 167 ms [WinJS fadeIn / fadeOut] */
+.m8-scrollbar { position: fixed; z-index: 1003; box-sizing: border-box; margin: 0; padding: 0; background: rgba(213, 213, 213, 0.35); opacity: 0; visibility: hidden; cursor: default; touch-action: none; user-select: none; transition: opacity 167ms linear, visibility 0s 167ms; }
+.m8-scrollbar.m8-visible { opacity: 1; visibility: visible; transition: opacity 250ms linear, visibility 0s; }
+.m8-scrollbar[hidden] { display: none; }
+.m8-scrollbar > i { position: absolute; box-sizing: border-box; background: 0 0 no-repeat; }
+.m8-vertical > i { left: 0; width: 100%; }
+.m8-horizontal > i { top: 0; height: 100%; }
+.m8-scrollbar > .m8-thumb { border: 1px solid rgba(85, 85, 85, 0.23); background-color: rgb(205, 205, 205); }
+.m8-scrollbar > .m8-thumb:hover { border-color: rgba(183, 183, 183, 0.42); background-color: rgb(218, 218, 218); }
+.m8-scrollbar > .m8-thumb.m8-pressed { border-color: rgba(85, 85, 85, 0.93); background-color: rgba(0, 0, 0, 0.6); }
+.m8-vertical > .m8-less { background-image: var(--m8-arrow-up); background-position: center bottom 7px; }
+.m8-vertical > .m8-less:hover { background-color: rgb(218, 218, 218); background-image: var(--m8-arrow-up-over); }
+.m8-vertical > .m8-less.m8-pressed { background-color: rgba(0, 0, 0, 0.6); background-image: var(--m8-arrow-up-pressed); }
+.m8-vertical > .m8-more { background-image: var(--m8-arrow-down); background-position: center top 7px; }
+.m8-vertical > .m8-more:hover { background-color: rgb(218, 218, 218); background-image: var(--m8-arrow-down-over); }
+.m8-vertical > .m8-more.m8-pressed { background-color: rgba(0, 0, 0, 0.6); background-image: var(--m8-arrow-down-pressed); }
+.m8-horizontal > .m8-less { background-image: var(--m8-arrow-left); background-position: right 7px center; }
+.m8-horizontal > .m8-less:hover { background-color: rgb(218, 218, 218); background-image: var(--m8-arrow-left-over); }
+.m8-horizontal > .m8-less.m8-pressed { background-color: rgba(0, 0, 0, 0.6); background-image: var(--m8-arrow-left-pressed); }
+.m8-horizontal > .m8-more { background-image: var(--m8-arrow-right); background-position: left 7px center; }
+.m8-horizontal > .m8-more:hover { background-color: rgb(218, 218, 218); background-image: var(--m8-arrow-right-over); }
+.m8-horizontal > .m8-more.m8-pressed { background-color: rgba(0, 0, 0, 0.6); background-image: var(--m8-arrow-right-pressed); }
+/* Au doigt : repere de 4 px, sans piste ni bouton */
+.m8-scrollbar.m8-touch { background: none; pointer-events: none; }
+.m8-scrollbar.m8-touch > .m8-less, .m8-scrollbar.m8-touch > .m8-more { display: none; }
+.m8-scrollbar.m8-touch > .m8-thumb { border-color: rgba(154, 154, 154, 0.49); }

@@ -41,6 +41,7 @@ Content replaces decoration. Alignment, text size and empty space organize a pag
 - Title and content start at `m8-margin-left` (120 px). The title baseline sits at 100 px, the content at `m8-content-top` (140 px).
 - `m8-tile-gap` (10 px) between images or tiles, `m8-unit` between list rows, `m8-list-gap` (40 px) between columns, `m8-group-gap` (80 px) between groups.
 - A page with a lot of content scrolls **horizontally**. On a phone it scrolls vertically and `m8-margin-left` becomes 20 px.
+- A page scrolls in one direction only. The bar is invisible at rest: see `ScrollBar`.
 
 ### Shape
 - `m8-radius` is 0. The only round shapes are true circles (`m8-radius-round`): back button, app bar commands, radio buttons.
@@ -87,6 +88,7 @@ Each folder holds a guide (`README.md`) and a preview to open in a browser (`pre
 | Navigation | [NavBar](components/NavBar/README.md) | Navigation commands of 210 × 50 px, at the top of the screen. |
 | Navigation | [PageLayout](components/PageLayout/README.md) | Standard page: back button, large title and content set on the grid. |
 | Navigation | [Pivot](components/Pivot/README.md) | Tabs in very large text to move from one view to another. |
+| Navigation | [ScrollBar](components/ScrollBar/README.md) | The Windows 8 scroll bar, invisible at rest. |
 | Navigation | [SelectionList](components/SelectionList/README.md) | Grid of items that can be selected. |
 | Surfaces | [Flyout](components/Flyout/README.md) | Small temporary surface: a confirmation, a setting, a detail. |
 | Surfaces | [MessageDialog](components/MessageDialog/README.md) | Interrupts the person for a decision or a blocking error. |
@@ -101,7 +103,7 @@ Exact sizes: [Measurements](Measurements.md). Animations: [Motion](Motion.md).
 
 1. Load `tokens.css` (the variables from `tokens.json`), then `components/bundle.css`. Without the variables, components have no color and no font.
 2. Put `class="m8"` on the root and `data-theme="dark"` or `"light"` on the page. To change the theme in one part of the page: `class="m8" data-theme="light"`.
-3. Write the component HTML exactly as its guide shows. Everything is CSS: no React components, no script to load.
+3. Write the component HTML exactly as its guide shows. Everything is CSS: no React components. The only script is optional: [`metro8-scroll.js`](../metro8-scroll.js), for the scroll bar.
 4. Menus, flyouts, the settings pane and the app bar open with the HTML `popover` attribute and animate by themselves.
 5. Left for you to script: placing a menu next to its button, switching pivot tabs, selecting items in a list, moving between images.
 
