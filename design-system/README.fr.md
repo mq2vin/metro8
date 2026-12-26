@@ -103,7 +103,7 @@ Mesures exactes : [Mesures.md](Mesures.md). Animations : [Mouvement.md](Mouvemen
 
 1. Charger `tokens.css` (les variables de `tokens.json`), puis `components/bundle.css`. Sans les variables, les composants n'ont ni couleur ni police.
 2. Mettre `class="m8"` sur la racine et `data-theme="dark"` ou `"light"` sur la page. Pour changer de thème dans une partie de la page : `class="m8" data-theme="light"`.
-3. Écrire le HTML des composants tel que leur guide le donne. Tout est en CSS : aucun composant React. Trois scripts facultatifs : [`metro8-scroll.js`](../metro8-scroll.js) pour la barre de défilement, [`metro8-launch.js`](../metro8-launch.js) pour ouvrir une page depuis sa tuile, [`metro8-continuum.js`](../metro8-continuum.js) pour passer d'un titre à sa page.
+3. Écrire le HTML des composants tel que leur guide le donne. Tout est en CSS : aucun composant React. Trois scripts facultatifs : [`metro8-scroll.js`](../metro8-scroll.js) pour la barre de défilement, [`metro8-launch.js`](../metro8-launch.js) pour ouvrir une page depuis sa tuile, [`metro8-continuum.js`](../metro8-continuum.js) pour passer d'un titre à sa page. Dans un projet React, suivre le [guide React](../docs/React.fr.md).
 4. Menus, flyouts, panneau et barre s'ouvrent avec l'attribut HTML `popover` et s'animent seuls.
 5. Restent à écrire en script : la position d'un menu près de son bouton, le changement d'onglet du pivot, la sélection dans une liste, le défilement des images.
 

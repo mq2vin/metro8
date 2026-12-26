@@ -12,6 +12,7 @@
  *  <button class="m8-back" data-m8-return>  revient a la liste ; le bouton Precedent du navigateur aussi
  */
 (() => {
+  if (typeof document === 'undefined') return; // charge cote serveur : rien a faire
   const OUT = 128, IN = 300, STEP = 50, FLY = 350, HOME = 250, CURVE = 'cubic-bezier(0.33, 0.18, 0.11, 1)', KEY = 'metro8-continuum';
   const calm = matchMedia('(prefers-reduced-motion: reduce)'), wait = ms => new Promise(r => setTimeout(r, ms));
   const opened = []; // les pages ouvertes, la derniere au-dessus : { view, from, item, title, inert }
@@ -111,6 +112,18 @@
   };
 
   // ---- retour
+  const settle = async (g, big, item, from) => {
+    const small = titleOf(item);
+    small.style.visibility = 'hidden';
+    const a = measure(small), around = blocks(from, item), time = turn(around, 'm8-anim-turnstile-back', IN);
+    item.animate([{ opacity: 0 }, { opacity: 1 }], { duration: IN, easing: 'linear' });
+    await fly(g, big, a, big, HOME);
+    small.style.visibility = '';
+    g.remove();
+    item.focus({ preventScroll: true });
+    await wait(Math.max(0, time - HOME));
+    rest(around, 'm8-anim-turnstile-back');
+  };
   const close = async quick => {
     const { view, from, item, title, inert } = opened.pop(), small = titleOf(item);
     const uncover = () => { view.hidden = true; view.style.zIndex = ''; view.inert = inert && view.hasAttribute('data-m8-behind'); if (!from.closest('[data-m8-behind]')) from.inert = false; };
@@ -123,16 +136,7 @@
     uncover();
     rest(list, 'm8-anim-turnstile-back-out');
     title.style.visibility = '';
-    small.style.visibility = 'hidden';
-    const a = measure(small), around = blocks(from, item);
-    const time = turn(around, 'm8-anim-turnstile-back', IN);
-    item.animate([{ opacity: 0 }, { opacity: 1 }], { duration: IN, easing: 'linear' });
-    await fly(g, big, a, big, HOME);
-    small.style.visibility = '';
-    g.remove();
-    item.focus({ preventScroll: true });
-    await wait(Math.max(0, time - HOME));
-    rest(around, 'm8-anim-turnstile-back');
+    await settle(g, big, item, from);
     busy = false;
   };
   addEventListener('popstate', async () => {
@@ -167,6 +171,9 @@
     document.getAnimations().forEach(x => { if (x.effect?.getTiming().fill === 'forwards') x.cancel(); });
     busy = false;
   });
+
+  // Pour metro8-react.js, qui change de page avec un routeur
+  window.metro8 = { ...window.metro8, continuum: { titleOf, blocks, turn, rest, measure, ghost, hold, leave, land, settle, OUT, IN } };
 
   // ---- arrivee depuis la liste d'une autre page : le titre attend a sa place, puis s'envole
   let from = null;

@@ -18,6 +18,7 @@ Le design Metro de Windows 8 / 8.1 en CSS pur, sans dépendance ni JavaScript ob
 | `metro8-scroll.js` | Script facultatif : la barre de défilement de Windows 8 |
 | `metro8-launch.js` | Script facultatif : ouvrir une page depuis sa tuile, avec l'animation de Windows 8 |
 | `metro8-continuum.js` | Script facultatif : passer d'un titre de liste à sa page, comme sur Windows Phone |
+| `metro8-react.js`, `metro8-react.d.ts` | Facultatif : les deux transitions précédentes avec React Router |
 | `fonts/` | Selawik (police de secours) et la police de 196 icônes |
 | `index.html` | La démo, en français et en anglais : tous les composants, les animations et les icônes |
 | [`design-system/`](design-system/README.fr.md) | Les couleurs et tailles en variables, 29 composants avec leurs règles d'emploi |
@@ -36,7 +37,7 @@ Téléchargez le dépôt (bouton **Code**, puis **Download ZIP**). Copiez `metro
 <body class="m8 m8-accent-cobalt">   <!-- autre couleur d'accent -->
 ```
 
-Avec React : `import "./metro8/metro8.css"`, puis `className="m8-button"`.
+Avec React : `import "./metro8/metro8.min.css"`, puis `className="m8-button"`. Le [guide React](docs/React.fr.md) montre comment suivre l'état des composants et animer les pages avec React Router.
 
 Pour voir tous les composants, ouvrez `index.html` dans un navigateur, ou la [démo en ligne](https://mq2vin.github.io/metro8/?lang=fr).
 

@@ -39,6 +39,7 @@ function build(fr) {
     if (/^(https?:|#)/.test(href)) return href;
     const p = posix.normalize(posix.join(posix.dirname(from), href)), c = p.match(/^design-system\/components\/(\w+)\//);
     if (c) return '#' + c[1].toLowerCase();
+    if (/^docs\/React/.test(p)) return '#react';
     if (/^design-system\/README/.test(p)) return '#library';
     if (/^design-system\/(Mesures|Measurements)\.md$/.test(p)) return '#measurements';
     if (/^design-system\/(Mouvement|Motion)\.md$/.test(p)) return '#animations';
@@ -128,7 +129,7 @@ function build(fr) {
   if (!D[1][1].includes(note)) throw new Error('phrase introuvable : ' + note);
   const principles = D[1][1].replace(note, t('The [Colors](#colors) page gives the exact ratio.', 'La page [Couleurs](#colors) donne le rapport exact.'));
   const part = i => md(R[i][1], readme), nav = [
-    [t('Get started', 'Démarrer'), [['installation', R[1][0], '', md(lead, readme) + part(1)], ['examples', R[2][0], '', part(2)], ['library', R[3][0], '', part(3) + `<h3>${t('Using the design system', 'Utiliser le design system')}</h3>` + md(D[4][1], ds)]]],
+    [t('Get started', 'Démarrer'), [['installation', R[1][0], '', md(lead, readme) + part(1)], ['examples', R[2][0], '', part(2)], ['react', 'React', 'jsx react router typescript', md(read(t('docs/React.md', 'docs/React.fr.md')).split('\n').slice(4).join('\n'), t('docs/React.md', 'docs/React.fr.md'))], ['library', R[3][0], '', part(3) + `<h3>${t('Using the design system', 'Utiliser le design system')}</h3>` + md(D[4][1], ds)]]],
     ['Design', [['principles', t('Principles', 'Principes'), '', md(principles, ds) + `<h3>${D[2][0]}</h3>` + md(D[2][1], ds)], ['colors', t('Colors', 'Couleurs'), t('theme palette', 'thème palette'), colors], ['content', D[0][0], '', md(D[0][1], ds)]]],
     ...FAMILIES.map(([en, f, c]) => [t(en, f), c.map(x => [x.toLowerCase(), x, ALSO[x][+fr], component(x)])]),
     [t('Reference', 'Référence'), [['measurements', t('Measurements', 'Mesures'), '', guide(t('Measurements.md', 'Mesures.md')) + `<h3>${R[4][0]}</h3>` + part(4)], ['animations', 'Animations', '', guide(t('Motion.md', 'Mouvement.md'))], ['limitations', R[6][0], '', part(6)], ['changing', R[7][0], '', part(7)], ['licenses', R[8][0], '', part(8)]]],

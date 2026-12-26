@@ -8,6 +8,7 @@
  *  Zones prises en charge : la page si <body class="m8">, celles de la lib, et tout element .m8-scroll.
  */
 (() => {
+  if (typeof document === 'undefined') return; // charge cote serveur : rien a faire
   const ZONES = '.m8-start, .m8-hub, .m8-settings-content, .m8-menu, .m8-flyout, .m8-search-results, .m8-textarea, .m8-scroll';
   const SIZE = 17, BUTTON = 33, THUMB = 48, MOUSE = 3000, TOUCH = 500, STEP = 48;
   const root = document.documentElement, page = document.scrollingElement || root;

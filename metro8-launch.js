@@ -11,6 +11,7 @@
  *  <button class="m8-back" data-m8-home>  revient a l'ecran d'accueil ; le bouton Precedent du navigateur aussi
  */
 (() => {
+  if (typeof document === 'undefined') return; // charge cote serveur : rien a faire
   const FLIP = 550, HOLD = 250, FADE = 167, TURN = 'cubic-bezier(0.35, 0.3, 0.2, 1)', EASE = 'cubic-bezier(0.1, 0.9, 0.2, 1)', KEY = 'metro8-launch';
   const calm = matchMedia('(prefers-reduced-motion: reduce)'), wait = ms => new Promise(r => setTimeout(r, ms));
   const make = (cls, ...inside) => { const e = document.createElement('div'); e.className = cls; e.append(...inside); return e; };
@@ -135,6 +136,9 @@
     document.querySelectorAll('[data-m8-launch]').forEach(x => { x.style.visibility = ''; });
     busy = false;
   });
+
+  // Pour metro8-react.js, qui change de page avec un routeur
+  window.metro8 = { ...window.metro8, launch: { flip, enter, HOLD, FADE, EASE } };
 
   // ---- arrivee depuis la tuile d'une autre page : son ecran de demarrage, puis le fondu et l'entree
   let from = null;

@@ -105,7 +105,7 @@ Exact sizes: [Measurements](Measurements.md). Animations: [Motion](Motion.md).
 
 1. Load `tokens.css` (the variables from `tokens.json`), then `components/bundle.css`. Without the variables, components have no color and no font.
 2. Put `class="m8"` on the root and `data-theme="dark"` or `"light"` on the page. To change the theme in one part of the page: `class="m8" data-theme="light"`.
-3. Write the component HTML exactly as its guide shows. Everything is CSS: no React components. Three optional scripts: [`metro8-scroll.js`](../metro8-scroll.js) for the scroll bar, [`metro8-launch.js`](../metro8-launch.js) to open a page from its tile, [`metro8-continuum.js`](../metro8-continuum.js) to go from a title to its page.
+3. Write the component HTML exactly as its guide shows. Everything is CSS: no React components. Three optional scripts: [`metro8-scroll.js`](../metro8-scroll.js) for the scroll bar, [`metro8-launch.js`](../metro8-launch.js) to open a page from its tile, [`metro8-continuum.js`](../metro8-continuum.js) to go from a title to its page. In a React project, follow the [React guide](../docs/React.md).
 4. Menus, flyouts, the settings pane and the app bar open with the HTML `popover` attribute and animate by themselves.
 5. Left for you to script: placing a menu next to its button, switching pivot tabs, selecting items in a list, moving between images.
 

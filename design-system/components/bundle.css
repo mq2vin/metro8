@@ -189,7 +189,7 @@ body.m8 { margin: 0; }
 .m8-search button:hover { background-color: var(--m8-accent-hover); }
 .m8-search button:active { background-color: rgb(0, 0, 0); color: rgb(255, 255, 255); }
 .m8-search-results { position: absolute; z-index: 100; top: 28px; left: -2px; right: -2px; max-height: 287px; margin: 0; padding: 5px 0 10px; border: 2px solid var(--m8-panel-border); background: rgb(255, 255, 255); color: rgb(0, 0, 0); font: 400 11pt/20px var(--m8-font); list-style: none; overflow: auto; }
-.m8-search:not(:focus-within) .m8-search-results { display: none; }
+.m8-search:not(:focus-within, :active) .m8-search-results { display: none; } /* :active garde la liste le temps du clic */
 .m8-search-results li { padding: 9px 18px 11px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .m8-search-results li:hover { background-color: var(--m8-list-hover); }
 .m8-search-results mark { background: none; color: var(--m8-accent); }
@@ -876,7 +876,7 @@ button.m8-hub-header:active, a.m8-hub-header:active { opacity: 0.4; }
 .m8-app { position: fixed; z-index: 900; inset: 0; overflow: auto; background: var(--m8-bg); color: var(--m8-fg); }
 .m8-app[hidden] { display: none; }
 :root:has(.m8-app:not([hidden])) { overflow: hidden; }
-.m8-app :is(h1, h2):focus { outline: 0; } /* le focus y arrive a l'ouverture, pour les lecteurs d'ecran */
+.m8-app :is(h1, h2):focus, .m8-page-header:focus { outline: 0; } /* le focus y arrive a l'ouverture, pour les lecteurs d'ecran */
 .m8-splash { position: absolute; inset: 0; display: grid; grid-template-columns: minmax(0, 1fr); place-items: center; overflow: hidden; background: #4617B4; color: rgb(255, 255, 255); }
 .m8-splash-logo { display: grid; place-items: center; width: 620px; max-width: 100%; height: 300px; font: 200 42pt/1.1429 var(--m8-font); text-align: center; }
 .m8-splash-logo > .m8-icon { font-size: 160px; line-height: 1; }
@@ -898,3 +898,6 @@ button.m8-hub-header:active, a.m8-hub-header:active { opacity: 0.4; }
 .m8-entry:focus-visible { outline: 1px dotted var(--m8-fg); outline-offset: 5px; }
 .m8-flying-title { position: fixed; z-index: 1100; margin: 0; overflow: hidden; text-overflow: ellipsis; padding-bottom: 8px; pointer-events: none; will-change: transform, translate; }
 .m8-arriving > body { visibility: hidden; }
+
+/* metro8-react.js : la page que l'on quitte, copiee le temps de son animation de sortie */
+.m8-snapshot { position: fixed; z-index: 1050; inset: 0; overflow: hidden; pointer-events: none; visibility: visible; }
