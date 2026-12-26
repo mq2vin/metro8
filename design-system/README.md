@@ -71,6 +71,7 @@ Each folder holds a guide (`README.md`) and a preview to open in a browser (`pre
 |---|---|---|
 | Foundations | [Icon](components/Icon/README.md) | Font of 196 single-color icons. |
 | Foundations | [Motion](components/Motion/README.md) | Animation classes, to replay in the preview. |
+| Tiles | [AppLaunch](components/AppLaunch/README.md) | Opens a page from its tile: the tile flips over, grows and shows its logo, then the page comes in. |
 | Tiles | [LiveTile](components/LiveTile/README.md) | Content of a tile: text, a large number, an image, or two sides that scroll. |
 | Tiles | [StartScreen](components/StartScreen/README.md) | Start screen: a title and groups of tiles that scroll horizontally. |
 | Tiles | [Tile](components/Tile/README.md) | Colored shortcut on the start screen, in four sizes. |
@@ -103,7 +104,7 @@ Exact sizes: [Measurements](Measurements.md). Animations: [Motion](Motion.md).
 
 1. Load `tokens.css` (the variables from `tokens.json`), then `components/bundle.css`. Without the variables, components have no color and no font.
 2. Put `class="m8"` on the root and `data-theme="dark"` or `"light"` on the page. To change the theme in one part of the page: `class="m8" data-theme="light"`.
-3. Write the component HTML exactly as its guide shows. Everything is CSS: no React components. The only script is optional: [`metro8-scroll.js`](../metro8-scroll.js), for the scroll bar.
+3. Write the component HTML exactly as its guide shows. Everything is CSS: no React components. Two optional scripts: [`metro8-scroll.js`](../metro8-scroll.js) for the scroll bar, [`metro8-launch.js`](../metro8-launch.js) to open a page from its tile.
 4. Menus, flyouts, the settings pane and the app bar open with the HTML `popover` attribute and animate by themselves.
 5. Left for you to script: placing a menu next to its button, switching pivot tabs, selecting items in a list, moving between images.
 

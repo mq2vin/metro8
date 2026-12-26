@@ -16,9 +16,10 @@ The Metro design of Windows 8 / 8.1 in pure CSS, with no dependencies and no Jav
 |---|---|
 | `metro8.css`, `metro8.min.css` | The library, readable or minified |
 | `metro8-scroll.js` | Optional script: the Windows 8 scroll bar |
+| `metro8-launch.js` | Optional script: open a page from its tile, with the Windows 8 animation |
 | `fonts/` | Selawik (fallback font) and the 196-icon font |
 | `index.html` | The demo, in English and French: every component, animation and icon |
-| [`design-system/`](design-system/README.md) | Colors and sizes as variables, 27 components with usage rules |
+| [`design-system/`](design-system/README.md) | Colors and sizes as variables, 28 components with usage rules |
 | `docs/` | The documentation site, in English and French, and the screenshots |
 | `licenses/` | Licenses of the third-party parts |
 
@@ -49,6 +50,19 @@ In Windows 8 the scroll bar stays invisible, appears over the content when the m
 ```
 
 It covers the page when `m8` is on `<body>`, the library's own scrolling regions, and any element with the `m8-scroll` class. Without the script, the browser's bar takes the Windows 8 sizes and colors, and shows only while the mouse is in the region. Add `m8-no-scrollbar` to hide a bar completely.
+
+### Opening a page from its tile (optional)
+
+In Windows 8 the tile you click flips over, grows to fill the screen and shows the app's logo, then the page comes in. To get it, copy `metro8-launch.js` and load it in `<head>`, after the style sheet and without `defer`:
+
+```html
+<script src="metro8/metro8-launch.js"></script>
+
+<button class="m8-tile m8-teal" data-m8-launch="mail">…</button>
+<section class="m8-app" id="mail" hidden>…</section>
+```
+
+A tile can also be a link to another HTML page. The [AppLaunch guide](design-system/components/AppLaunch/README.md) shows both.
 
 ## Examples
 
@@ -126,6 +140,7 @@ Both have the same components and class names. Load one or the other, not both.
   - [Tile and tile notification overview](https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh779724(v=win.10))
   - [ScrollBar styles and templates](https://learn.microsoft.com/en-us/previous-versions/windows/apps/jj710190(v=win.10))
   - [ScrollViewer styles and templates](https://learn.microsoft.com/en-us/previous-versions/windows/apps/jj709927(v=win.10))
+  - [Using animations in your app](https://learn.microsoft.com/en-us/previous-versions/windows/apps/dn127042(v=win.10))
   - [Themes for Windows Phone](https://learn.microsoft.com/en-us/previous-versions/windows/apps/ff402557(v=vs.105))
 - **Measured**: read pixel by pixel from the images on those pages
 
@@ -164,6 +179,7 @@ To stagger a series of items, give each one its rank: `style="--m8-i: 2"`.
 - the inner drawing of checkboxes and radio buttons;
 - the position of the 4 px touch indicator, placed against the edge;
 - the message dialog layout;
+- the flip of the tile that opens a page, and the return to the start screen;
 - the icon size on tiles, and how long each side of a live tile stays visible.
 
 **Taken from other sources**

@@ -12,7 +12,7 @@ const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&
 
 const FAMILIES = [
   ['Foundations', 'Fondations', ['Icon', 'Motion']],
-  ['Tiles', 'Tuiles', ['StartScreen', 'Tile', 'LiveTile']],
+  ['Tiles', 'Tuiles', ['StartScreen', 'Tile', 'LiveTile', 'AppLaunch']],
   ['Actions', 'Actions', ['Button', 'BackButton', 'AppBar', 'Menu']],
   ['Input', 'Saisie', ['TextField', 'CheckRadio', 'ToggleSwitch', 'Slider', 'SearchBox']],
   ['Navigation', 'Navigation', ['PageLayout', 'Hub', 'Pivot', 'NavBar', 'FlipView', 'SelectionList', 'ScrollBar']],
@@ -22,7 +22,7 @@ const FAMILIES = [
 const COMPONENTS = FAMILIES.flatMap(f => f[2]);
 // Autres mots pour la recherche : anglais, francais
 const ALSO = {
-  Icon: ['icons font', 'icônes police'], Motion: ['animations', 'animations'], StartScreen: ['home', "écran d'accueil"], Tile: ['tiles', 'tuile'], LiveTile: ['live tiles', 'tuile animée'],
+  Icon: ['icons font', 'icônes police'], Motion: ['animations', 'animations'], StartScreen: ['home', "écran d'accueil"], Tile: ['tiles', 'tuile'], LiveTile: ['live tiles', 'tuile animée'], AppLaunch: ['open splash screen transition flip', 'ouvrir ouverture lancement écran de démarrage transition'],
   Button: ['buttons', 'bouton'], BackButton: ['previous', 'bouton retour'], AppBar: ['toolbar command', "barre d'application commande"], Menu: ['dropdown context', 'menu liste'],
   TextField: ['input textarea select date', 'champ de texte liste date'], CheckRadio: ['checkbox radio button', 'case à cocher bouton radio'], ToggleSwitch: ['switch', 'interrupteur'], Slider: ['range', 'curseur'], SearchBox: ['search field', 'recherche'],
   PageLayout: ['page grid', 'page grille'], Hub: ['landing', 'page d’entrée'], Pivot: ['tabs', 'onglets'], NavBar: ['navigation bar', 'barre de navigation'], FlipView: ['carousel images', 'carrousel images'], SelectionList: ['listview grid', 'liste à sélection'], ScrollBar: ['scrollbar overflow', 'barre de défilement'],
@@ -142,7 +142,7 @@ function build(fr) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${t('metro8 documentation', 'Documentation de metro8')}</title>
-<meta name="description" content="${t('Documentation of metro8, the Metro design of Windows 8 in pure CSS: 27 components, colors, measurements and animations.', 'Documentation de metro8, le design Metro de Windows 8 en CSS pur : 27 composants, couleurs, mesures et animations.')}">
+<meta name="description" content="${t('Documentation of metro8, the Metro design of Windows 8 in pure CSS: 28 components, colors, measurements and animations.', 'Documentation de metro8, le design Metro de Windows 8 en CSS pur : 28 composants, couleurs, mesures et animations.')}">
 <link rel="alternate" hreflang="${t('fr', 'en')}" href="${t('fr.html', 'index.html?lang=en')}">
 <script>
 /* ${t('?lang= in the address, then the last choice, then the browser language', "?lang= dans l'adresse, puis le dernier choix, puis la langue du navigateur")} */
@@ -152,11 +152,12 @@ ${fr ? "if (asked === 'en') location.replace('index.html?lang=en' + location.has
 </script>
 <link rel="stylesheet" href="../metro8.css">
 <link rel="stylesheet" href="docs.css">
+<script src="../metro8-launch.js"></script>
 <script src="../metro8-scroll.js" defer></script>
 <script src="docs.js" defer></script>
 </head>
 <body class="m8" data-copied="${t('Copied', 'Copié')}" data-failed="${t('Copy failed', 'Copie impossible')}" data-light="${t('Light theme', 'Thème clair')}" data-dark="${t('Dark theme', 'Thème sombre')}">
-<header class="d-head">
+<header class="d-head" data-m8-enter>
   <a class="m8-back" href="../index.html?lang=${t('en', 'fr')}" aria-label="${t('Back to the demo', 'Retour à la démo')}"></a>
   <h1 class="m8-page-header">Documentation</h1>
   <div class="d-tools">
@@ -166,7 +167,7 @@ ${fr ? "if (asked === 'en') location.replace('index.html?lang=en' + location.has
   </div>
 </header>
 <div class="d-cols">
-<nav class="d-nav" aria-label="Documentation">
+<nav class="d-nav" data-m8-enter aria-label="Documentation">
   <div class="m8-search"><input type="search" placeholder="${search}" aria-label="${search}"><button type="button" aria-label="${t('Open the first result', 'Ouvrir le premier résultat')}"></button></div>
   <select class="m8-select d-pick" aria-label="${t('Page', 'Page')}">${nav.map(([g, p]) => `<optgroup label="${esc(g)}">${p.map(x => `<option value="${x[0]}">${esc(x[1])}</option>`).join('')}</optgroup>`).join('')}</select>
   <div class="d-list m8-scroll">
@@ -174,7 +175,7 @@ ${fr ? "if (asked === 'en') location.replace('index.html?lang=en' + location.has
 ${nav.map(([g, p]) => `    <section><h2>${esc(g)}</h2>${p.map(x => `<a href="#${x[0]}"${x[2] ? ` data-also="${esc(x[2])}"` : ''}>${esc(x[1])}</a>`).join('')}</section>`).join('\n')}
   </div>
 </nav>
-<main class="d-main m8-scroll">
+<main class="d-main m8-scroll" data-m8-enter>
 ${all.map((x, i) => `<article class="d-page" id="${x[0]}">\n<h2>${esc(x[1])}</h2>\n${x[3]}\n<div class="d-turn">${all[i - 1] ? `<a href="#${all[i - 1][0]}">${t('Previous: ', 'Précédent : ')}${esc(all[i - 1][1])}</a>` : '<span></span>'}${all[i + 1] ? `<a href="#${all[i + 1][0]}">${t('Next: ', 'Suivant : ')}${esc(all[i + 1][1])}</a>` : ''}</div>\n</article>`).join('\n')}
 </main>
 </div>

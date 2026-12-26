@@ -868,3 +868,20 @@ button.m8-hub-header:active, a.m8-hub-header:active { opacity: 0.4; }
 .m8-scrollbar.m8-touch { background: none; pointer-events: none; }
 .m8-scrollbar.m8-touch > .m8-less, .m8-scrollbar.m8-touch > .m8-more { display: none; }
 .m8-scrollbar.m8-touch > .m8-thumb { border-color: rgba(154, 154, 154, 0.49); }
+
+/* ==========================================================================
+   18. OUVERTURE DEPUIS UNE TUILE  [Doc "Using animations in your app", "Adding a splash screen"]
+   Avec metro8-launch.js. Le logo tient dans 620 x 300 px [Doc]. Retournement de la tuile : [Recons.]
+   ========================================================================== */
+.m8-app { position: fixed; z-index: 900; inset: 0; overflow: auto; background: var(--m8-bg); color: var(--m8-fg); }
+.m8-app[hidden] { display: none; }
+:root:has(.m8-app:not([hidden])) { overflow: hidden; }
+.m8-app :is(h1, h2):focus { outline: 0; } /* le focus y arrive a l'ouverture, pour les lecteurs d'ecran */
+.m8-splash { position: absolute; inset: 0; display: grid; grid-template-columns: minmax(0, 1fr); place-items: center; overflow: hidden; background: #4617B4; color: rgb(255, 255, 255); }
+.m8-splash-logo { display: grid; place-items: center; width: 620px; max-width: 100%; height: 300px; font: 200 42pt/1.1429 var(--m8-font); text-align: center; }
+.m8-splash-logo > .m8-icon { font-size: 160px; line-height: 1; }
+.m8-launch { position: fixed; z-index: 1100; inset: 0; overflow: hidden; perspective: max(2000px, 130vw); }
+.m8-launch-card { position: absolute; inset: 0; transform-style: preserve-3d; will-change: transform; }
+.m8-launch-front, .m8-launch-card > .m8-splash { position: absolute; inset: 0; overflow: hidden; backface-visibility: hidden; }
+.m8-launch-front > * { transform-origin: 0 0; transition: none; }
+.m8-launch-card > .m8-splash { transform: rotateY(180deg); }

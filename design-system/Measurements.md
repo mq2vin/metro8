@@ -18,6 +18,7 @@ Exact size of each element, border and padding included. Do not round them to th
 | Badge | 12 pt Bold, 20 px from the right edge |
 | Thumbnail | 80 px (wide tile), 60 px (large tile) |
 | Banner | 310 × 100 px |
+| Splash screen | logo in 620 × 300 px, centered |
 
 ## Controls
 

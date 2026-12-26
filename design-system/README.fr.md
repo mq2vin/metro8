@@ -69,6 +69,7 @@ Chaque dossier contient un guide (`README.fr.md`) et un aperçu à ouvrir dans u
 |---|---|---|
 | Fondations | [Icon](components/Icon/README.fr.md) | Police de 196 icônes monochromes. |
 | Fondations | [Motion](components/Motion/README.fr.md) | Classes d'animation, à rejouer ici. |
+| Tuiles | [AppLaunch](components/AppLaunch/README.fr.md) | Ouvre une page depuis sa tuile : la tuile se retourne, grandit et montre son logo, puis la page entre. |
 | Tuiles | [LiveTile](components/LiveTile/README.fr.md) | Contenu d'une tuile : textes, grand chiffre, image ou deux faces qui défilent. |
 | Tuiles | [StartScreen](components/StartScreen/README.fr.md) | Écran d'accueil : un titre et des groupes de tuiles qui défilent horizontalement. |
 | Tuiles | [Tile](components/Tile/README.fr.md) | Raccourci coloré de l'écran d'accueil, en quatre tailles. |
@@ -101,7 +102,7 @@ Mesures exactes : [Mesures.md](Mesures.md). Animations : [Mouvement.md](Mouvemen
 
 1. Charger `tokens.css` (les variables de `tokens.json`), puis `components/bundle.css`. Sans les variables, les composants n'ont ni couleur ni police.
 2. Mettre `class="m8"` sur la racine et `data-theme="dark"` ou `"light"` sur la page. Pour changer de thème dans une partie de la page : `class="m8" data-theme="light"`.
-3. Écrire le HTML des composants tel que leur guide le donne. Tout est en CSS : aucun composant React. Seul script, facultatif : [`metro8-scroll.js`](../metro8-scroll.js), pour la barre de défilement.
+3. Écrire le HTML des composants tel que leur guide le donne. Tout est en CSS : aucun composant React. Deux scripts facultatifs : [`metro8-scroll.js`](../metro8-scroll.js) pour la barre de défilement, [`metro8-launch.js`](../metro8-launch.js) pour ouvrir une page depuis sa tuile.
 4. Menus, flyouts, panneau et barre s'ouvrent avec l'attribut HTML `popover` et s'animent seuls.
 5. Restent à écrire en script : la position d'un menu près de son bouton, le changement d'onglet du pivot, la sélection dans une liste, le défilement des images.
 

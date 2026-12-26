@@ -18,6 +18,7 @@ Dimensions exactes des éléments, bordure et marges intérieures comprises. Ne 
 | Badge | 12 pt Bold, à 20 px du bord droit |
 | Vignette | 80 px (tuile large), 60 px (grande tuile) |
 | Bandeau | 310 × 100 px |
+| Écran de démarrage | logo dans 620 × 300 px, au centre |
 
 ## Contrôles
 

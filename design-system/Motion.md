@@ -27,6 +27,17 @@ Menus, flyouts, the settings pane and the app bar animate by themselves with `po
 | `m8-anim-panel`, `m8-anim-panel-out` | side pane, its full width | 550 ms |
 | `m8-anim-edge`, `m8-anim-edge-out` | bar at the screen edge, its full height | 367 ms |
 
+## Opening from a tile
+
+With `metro8-launch.js`, see `AppLaunch`.
+
+| Step | Motion | Duration |
+|---|---|---|
+| Tile | it flips over and grows to fill the screen (reconstructed) | 550 ms |
+| Splash screen | it stays, then cross-fades into the page | 250, 167 ms |
+| Page | title, then groups, 83 ms apart, 100 px | 1000 ms |
+| Back | the page fades, the tiles grow back (reconstructed) | 167, 367 ms |
+
 ## Page changes on a phone
 
 | Class | When | Duration |

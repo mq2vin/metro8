@@ -16,9 +16,10 @@ Le design Metro de Windows 8 / 8.1 en CSS pur, sans dépendance ni JavaScript ob
 |---|---|
 | `metro8.css`, `metro8.min.css` | La bibliothèque, lisible ou minifiée |
 | `metro8-scroll.js` | Script facultatif : la barre de défilement de Windows 8 |
+| `metro8-launch.js` | Script facultatif : ouvrir une page depuis sa tuile, avec l'animation de Windows 8 |
 | `fonts/` | Selawik (police de secours) et la police de 196 icônes |
 | `index.html` | La démo, en français et en anglais : tous les composants, les animations et les icônes |
-| [`design-system/`](design-system/README.fr.md) | Les couleurs et tailles en variables, 27 composants avec leurs règles d'emploi |
+| [`design-system/`](design-system/README.fr.md) | Les couleurs et tailles en variables, 28 composants avec leurs règles d'emploi |
 | `docs/` | Le site de documentation, en français et en anglais, et les captures |
 | `licenses/` | Les licences des éléments repris |
 
@@ -47,6 +48,19 @@ Dans Windows 8, la barre de défilement est invisible, apparaît par-dessus le c
 ```
 
 Le script s'occupe de la page si `m8` est sur `<body>`, des zones de la bibliothèque qui défilent, et de tout élément qui porte la classe `m8-scroll`. Sans lui, la barre du navigateur prend les tailles et les couleurs de Windows 8, et ne se montre que si la souris est dans la zone. Ajoutez `m8-no-scrollbar` pour masquer complètement une barre.
+
+### Ouvrir une page depuis sa tuile (facultatif)
+
+Dans Windows 8, la tuile sur laquelle on clique se retourne, grandit jusqu'à remplir l'écran et montre le logo de l'application, puis la page arrive. Pour l'avoir, copiez `metro8-launch.js` et chargez-le dans `<head>`, après la feuille de style et sans `defer` :
+
+```html
+<script src="metro8/metro8-launch.js"></script>
+
+<button class="m8-tile m8-teal" data-m8-launch="courrier">…</button>
+<section class="m8-app" id="courrier" hidden>…</section>
+```
+
+Une tuile peut aussi être un lien vers une autre page HTML. Le [guide AppLaunch](design-system/components/AppLaunch/README.fr.md) montre les deux.
 
 ## Exemples
 
@@ -124,6 +138,7 @@ Les composants et les classes sont les mêmes. Chargez l'un ou l'autre, pas les 
   - [Tile and tile notification overview](https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh779724(v=win.10))
   - [ScrollBar styles and templates](https://learn.microsoft.com/en-us/previous-versions/windows/apps/jj710190(v=win.10))
   - [ScrollViewer styles and templates](https://learn.microsoft.com/en-us/previous-versions/windows/apps/jj709927(v=win.10))
+  - [Using animations in your app](https://learn.microsoft.com/en-us/previous-versions/windows/apps/dn127042(v=win.10))
   - [Themes for Windows Phone](https://learn.microsoft.com/en-us/previous-versions/windows/apps/ff402557(v=vs.105))
 - **Mesure** : relevé au pixel sur les images de ces pages
 
@@ -162,6 +177,7 @@ Pour décaler une série d'éléments, donnez à chacun son rang : `style="--m8-
 - le dessin intérieur des cases et des boutons radio ;
 - la position du repère tactile de 4 px, placé contre le bord ;
 - la mise en page de la boîte de message ;
+- le retournement de la tuile qui ouvre une page, et le retour à l'accueil ;
 - la taille des icônes dans les tuiles et la durée d'affichage de chaque face d'une tuile animée.
 
 **Repris d'autres sources**

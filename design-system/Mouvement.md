@@ -27,6 +27,17 @@ Menus, flyouts, panneau et barre d'application s'animent seuls avec `popover`. L
 | `m8-anim-panel`, `m8-anim-panel-out` | panneau latéral, toute sa largeur | 550 ms |
 | `m8-anim-edge`, `m8-anim-edge-out` | barre en bord d'écran, toute sa hauteur | 367 ms |
 
+## Ouverture depuis une tuile
+
+Avec `metro8-launch.js`, voir `AppLaunch`.
+
+| Étape | Mouvement | Durée |
+|---|---|---|
+| Tuile | elle se retourne et grandit jusqu'à remplir l'écran (reconstitué) | 550 ms |
+| Écran de démarrage | il reste affiché, puis se fond dans la page | 250, 167 ms |
+| Page | titre, puis groupes, 83 ms d'écart, 100 px | 1000 ms |
+| Retour | la page s'efface, les tuiles grandissent (reconstitué) | 167, 367 ms |
+
 ## Changements de page sur téléphone
 
 | Classe | Quand | Durée |

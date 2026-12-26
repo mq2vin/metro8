@@ -14,6 +14,9 @@ export default {
 <p style="margin:20px 0 0"><button class="m8-button" popovertarget="x-appbar">${t('Open at the bottom of the screen', "Ouvrir en bas de l'écran")}</button></p>
 <div class="m8-appbar m8-bottom" id="x-appbar" popover><div>${command('edit', t('Edit', 'Modifier'))}${command('delete', t('Delete', 'Supprimer'))}</div><div>${command('add', t('Add', 'Ajouter'))}</div></div>`,
 
+  AppLaunch: t => `<div class="m8-tiles" style="--m8-columns:8"><button class="m8-tile m8-tile-wide m8-teal" data-m8-launch="x-app">${icon('mail')}<span class="m8-tile-name">${t('Mail', 'Courrier')}</span></button><button class="m8-tile m8-purple" data-m8-launch="x-app" data-m8-logo="m8-icon-map">${icon('map')}<span class="m8-tile-name">${t('Maps', 'Cartes')}</span></button></div>
+<section class="m8-app m8-scroll" id="x-app" hidden><div class="m8-page"><button class="m8-back" data-m8-home aria-label="${t('Back to the documentation', 'Retour à la documentation')}"></button><h2 class="m8-page-header">${t('The page', 'La page')}</h2><div class="m8-groups"><p style="width:300px;margin:0">${t('It came in after the splash screen. The arrow goes back to the documentation.', "Elle est entrée après l'écran de démarrage. La flèche ramène à la documentation.")}</p><p style="width:300px;margin:0">${t('Each group comes in 83 ms after the previous one.', 'Chaque groupe entre 83 ms après le précédent.')}</p></div></div></section>`,
+
   BackButton: t => `<div class="d-row"><button class="m8-back" aria-label="${t('Back', 'Retour')}"></button><button class="m8-back m8-back-small" aria-label="${t('Back', 'Retour')}"></button></div>`,
 
   Button: t => `<div class="d-row" style="gap:20px"><button class="m8-button m8-button-accent">${t('Save', 'Enregistrer')}</button><button class="m8-button">${t('Cancel', 'Annuler')}</button><button class="m8-button" disabled>${t('Disabled', 'Désactivé')}</button></div>`,
