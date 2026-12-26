@@ -1065,3 +1065,16 @@ button.m8-hub-header:active, a.m8-hub-header:active { opacity: 0.4; }
 .m8-launch-front, .m8-launch-card > .m8-splash { position: absolute; inset: 0; overflow: hidden; backface-visibility: hidden; }
 .m8-launch-front > * { transform-origin: 0 0; transition: none; }
 .m8-launch-card > .m8-splash { transform: rotateY(180deg); }
+
+/* ==========================================================================
+   19. D'UN TITRE A SA PAGE  Avec metro8-continuum.js. Titres : 20 pt Light, comme un titre de groupe [WinJS]
+   ========================================================================== */
+.m8-entries { display: grid; gap: 25px var(--m8-group-gap, 80px); }
+.m8-entry { display: block; width: 100%; max-width: 480px; margin: 0; padding: 0; border: 0; background: none; color: var(--m8-fg); font: 300 11pt/1.3636 var(--m8-font); letter-spacing: 0.02em; text-align: left; text-decoration: none; cursor: default; appearance: none; }
+.m8-entry-title { display: block; margin: 0; font-size: 20pt; font-weight: 200; line-height: 32px; letter-spacing: 0; }
+.m8-entry-meta { display: block; margin: 0; color: var(--m8-link); font-size: 9pt; font-weight: 400; line-height: 20px; }
+.m8-entry:hover, .m8-entry:active { color: var(--m8-fg); }
+.m8-entry:hover > .m8-entry-title { color: var(--m8-link); }
+.m8-entry:focus-visible { outline: 1px dotted var(--m8-fg); outline-offset: 5px; }
+.m8-flying-title { position: fixed; z-index: 1100; margin: 0; overflow: hidden; text-overflow: ellipsis; padding-bottom: 8px; pointer-events: none; will-change: transform, translate; }
+.m8-arriving > body { visibility: hidden; }

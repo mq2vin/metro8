@@ -38,6 +38,17 @@ Avec `metro8-launch.js`, voir `AppLaunch`.
 | Page | titre, puis groupes, 83 ms d'écart, 100 px | 1000 ms |
 | Retour | la page s'efface, les tuiles grandissent (reconstitué) | 167, 367 ms |
 
+## D'un titre à sa page
+
+Avec `metro8-continuum.js`, voir `Continuum`.
+
+| Étape | Mouvement | Durée |
+|---|---|---|
+| Départ | tout pivote et s'efface sauf le titre choisi, 50 ms d'écart | 128 ms |
+| Vol | le titre grandit et rejoint le haut de la page (reconstitué) | 350 ms |
+| Arrivée | le reste de la page pivote et se pose, 50 ms d'écart | 300 ms |
+| Retour | la même chose en sens inverse | 128, 250, 300 ms |
+
 ## Changements de page sur téléphone
 
 | Classe | Quand | Durée |

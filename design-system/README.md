@@ -84,6 +84,7 @@ Each folder holds a guide (`README.md`) and a preview to open in a browser (`pre
 | Input | [Slider](components/Slider/README.md) | Picks an approximate value in a range. |
 | Input | [TextField](components/TextField/README.md) | Text field, text area and drop-down list. |
 | Input | [ToggleSwitch](components/ToggleSwitch/README.md) | Turns a setting on or off, with immediate effect. |
+| Navigation | [Continuum](components/Continuum/README.md) | Goes from a title in a list to its page: everything turns away, and the title flies up to become the page's own. |
 | Navigation | [FlipView](components/FlipView/README.md) | Shows images one at a time, with two arrows. |
 | Navigation | [Hub](components/Hub/README.md) | Landing page split into side-by-side sections, each with its own title. |
 | Navigation | [NavBar](components/NavBar/README.md) | Navigation commands of 210 × 50 px, at the top of the screen. |
@@ -104,7 +105,7 @@ Exact sizes: [Measurements](Measurements.md). Animations: [Motion](Motion.md).
 
 1. Load `tokens.css` (the variables from `tokens.json`), then `components/bundle.css`. Without the variables, components have no color and no font.
 2. Put `class="m8"` on the root and `data-theme="dark"` or `"light"` on the page. To change the theme in one part of the page: `class="m8" data-theme="light"`.
-3. Write the component HTML exactly as its guide shows. Everything is CSS: no React components. Two optional scripts: [`metro8-scroll.js`](../metro8-scroll.js) for the scroll bar, [`metro8-launch.js`](../metro8-launch.js) to open a page from its tile.
+3. Write the component HTML exactly as its guide shows. Everything is CSS: no React components. Three optional scripts: [`metro8-scroll.js`](../metro8-scroll.js) for the scroll bar, [`metro8-launch.js`](../metro8-launch.js) to open a page from its tile, [`metro8-continuum.js`](../metro8-continuum.js) to go from a title to its page.
 4. Menus, flyouts, the settings pane and the app bar open with the HTML `popover` attribute and animate by themselves.
 5. Left for you to script: placing a menu next to its button, switching pivot tabs, selecting items in a list, moving between images.
 

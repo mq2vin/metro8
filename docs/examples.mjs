@@ -47,6 +47,12 @@ export default {
 
   PageLayout: t => `<div class="m8-page" style="min-height:0;height:390px;overflow:hidden"><button class="m8-back" aria-label="${t('Back', 'Retour')}"></button><h4 class="m8-page-header">Photos</h4><div class="m8-groups">${[[t('December', 'Décembre'), STEEL, OLIVE, MAUVE, BROWN], [t('November', 'Novembre'), SIENNA, STEEL, BROWN, OLIVE]].map(([title, ...c]) => `<section><div class="m8-type-x-large" style="margin-bottom:10px">${title}</div><div class="m8-list" style="width:310px">${c.map(x => box(150, 92, x)).join('')}</div></section>`).join('')}</div></div>`,
 
+  Continuum: t => {
+    const news = [[t('Bikes on the old railway line', 'Des vélos sur la voie ferrée'), t('Wednesday', 'Mercredi'), t('Twenty kilometers without a car, from the station to the river.', 'Vingt kilomètres sans voiture, de la gare à la rivière.')], [t('The harbor clock runs again', "L'horloge du port remarche"), t('Tuesday', 'Mardi'), t('It had been showing ten past four since a storm.', 'Elle affichait quatre heures dix depuis une tempête.')], [t('The library opens on Sundays', 'La bibliothèque ouvre le dimanche'), t('Monday', 'Lundi'), t('The doors open this weekend.', 'Les portes ouvrent ce week-end.')]];
+    return `<div class="m8-entries">${news.map(([a, d, s], i) => `<button class="m8-entry" data-m8-continuum="x-news-${i}"><span class="m8-entry-title">${a}</span><span class="m8-entry-meta">${d}</span>${s}</button>`).join('')}</div>
+${news.map(([a, d, s], i) => `<section class="m8-app m8-scroll" id="x-news-${i}" hidden><div class="m8-page"><button class="m8-back" data-m8-return aria-label="${t('Back to the list', 'Retour à la liste')}"></button><h2 class="m8-page-header">${a}</h2><div class="m8-groups"><div style="width:300px"><p class="m8-entry-meta">${d}</p><p style="margin:0">${s}</p></div>${box(310, 200, [OLIVE, MAUVE, STEEL][i])}</div></div></section>`).join('')}`;
+  },
+
   Pivot: t => `<div class="m8-pivot-headers" role="tablist" data-pivot="x-pivot"><button class="m8-pivot-header" role="tab" aria-selected="true">${t('recent', 'récents')}</button><button class="m8-pivot-header" role="tab" aria-selected="false">${t('all', 'tous')}</button><button class="m8-pivot-header" role="tab" aria-selected="false">${t('favorites', 'favoris')}</button></div>
 <div id="x-pivot" style="padding:10px 9px 0">${[t('3 recent photos', '3 photos récentes'), t('248 photos', '248 photos'), t('12 favorite photos', '12 photos favorites')].map((x, n) => `<div class="m8-pivot-item"${n ? ' hidden' : ''}>${x}</div>`).join('')}</div>`,
 

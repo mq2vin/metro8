@@ -14,7 +14,10 @@
   const FLIP = 550, HOLD = 250, FADE = 167, TURN = 'cubic-bezier(0.35, 0.3, 0.2, 1)', EASE = 'cubic-bezier(0.1, 0.9, 0.2, 1)', KEY = 'metro8-launch';
   const calm = matchMedia('(prefers-reduced-motion: reduce)'), wait = ms => new Promise(r => setTimeout(r, ms));
   const make = (cls, ...inside) => { const e = document.createElement('div'); e.className = cls; e.append(...inside); return e; };
-  let busy = false, now = null; // la page ouverte : { app, tile }
+  let busy = false, running = Promise.resolve(), now = null; // la page ouverte : { app, tile }
+
+  // Apres un rechargement, aucune page n'est ouverte : on efface la trace gardee par le navigateur
+  if (history.state?.m8Launch) { const { m8Launch, ...others } = history.state; history.replaceState(others, ''); }
 
   // ---- l'ecran de demarrage : couleur foncee de la tuile, logo au centre dans un cadre de 620 x 300 px
   const describe = tile => {
@@ -83,13 +86,12 @@
   };
   const focus = e => e?.focus({ preventScroll: true });
   const open = async (tile, app) => {
-    if (busy || now) return;
     busy = true;
+    history.pushState({ m8Launch: true }, '');
     const step = calm.matches ? null : await flip(tile);
     if (step) await wait(HOLD);
     reveal(app, tile);
     tile.style.visibility = '';
-    history.pushState({ m8Launch: true }, '');
     const title = app.querySelector('h1, h2, .m8-page-header') || app;
     title.tabIndex = -1;
     await enter(app, step?.layer, () => focus(title));
@@ -114,7 +116,7 @@
     const tile = e.target.closest?.('[data-m8-launch]');
     if (!tile || e.defaultPrevented) return;
     const app = tile.dataset.m8Launch && document.getElementById(tile.dataset.m8Launch);
-    if (app) { e.preventDefault(); open(tile, app); return; }
+    if (app) { e.preventDefault(); if (!busy && !now) running = open(tile, app); return; }
     if (!tile.href || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || (tile.target && tile.target !== '_self') || calm.matches) return;
     e.preventDefault();
     if (busy) return;
@@ -123,7 +125,9 @@
     try { sessionStorage.setItem(KEY, JSON.stringify({ ...look, at: Date.now() })); } catch {}
     location.href = tile.href;
   });
-  addEventListener('popstate', close);
+  // metro8-continuum.js garde m8Launch dans l'historique : revenir d'un article ne ferme pas l'application
+  // Un retour demande pendant l'ouverture attend sa fin.
+  addEventListener('popstate', async () => { await running; if (!history.state?.m8Launch) close(); });
   // Retour du navigateur vers une page gardee en memoire : on retrouve l'ecran d'accueil
   addEventListener('pageshow', e => {
     if (!e.persisted) return;

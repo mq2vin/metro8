@@ -82,6 +82,7 @@ Chaque dossier contient un guide (`README.fr.md`) et un aperçu à ouvrir dans u
 | Saisie | [Slider](components/Slider/README.fr.md) | Choisit une valeur approximative sur une plage. |
 | Saisie | [TextField](components/TextField/README.fr.md) | Champ de texte, zone de texte et liste déroulante. |
 | Saisie | [ToggleSwitch](components/ToggleSwitch/README.fr.md) | Active ou désactive un réglage, avec effet immédiat. |
+| Navigation | [Continuum](components/Continuum/README.fr.md) | Passe d'un titre de liste à sa page : tout pivote et s'efface, le titre s'envole et devient celui de la page. |
 | Navigation | [FlipView](components/FlipView/README.fr.md) | Fait défiler des images une à une, avec deux flèches. |
 | Navigation | [Hub](components/Hub/README.fr.md) | Page d'entrée découpée en sections côte à côte, chacune avec son titre. |
 | Navigation | [NavBar](components/NavBar/README.fr.md) | Commandes de navigation de 210 × 50 px, en haut de l'écran. |
@@ -102,7 +103,7 @@ Mesures exactes : [Mesures.md](Mesures.md). Animations : [Mouvement.md](Mouvemen
 
 1. Charger `tokens.css` (les variables de `tokens.json`), puis `components/bundle.css`. Sans les variables, les composants n'ont ni couleur ni police.
 2. Mettre `class="m8"` sur la racine et `data-theme="dark"` ou `"light"` sur la page. Pour changer de thème dans une partie de la page : `class="m8" data-theme="light"`.
-3. Écrire le HTML des composants tel que leur guide le donne. Tout est en CSS : aucun composant React. Deux scripts facultatifs : [`metro8-scroll.js`](../metro8-scroll.js) pour la barre de défilement, [`metro8-launch.js`](../metro8-launch.js) pour ouvrir une page depuis sa tuile.
+3. Écrire le HTML des composants tel que leur guide le donne. Tout est en CSS : aucun composant React. Trois scripts facultatifs : [`metro8-scroll.js`](../metro8-scroll.js) pour la barre de défilement, [`metro8-launch.js`](../metro8-launch.js) pour ouvrir une page depuis sa tuile, [`metro8-continuum.js`](../metro8-continuum.js) pour passer d'un titre à sa page.
 4. Menus, flyouts, panneau et barre s'ouvrent avec l'attribut HTML `popover` et s'animent seuls.
 5. Restent à écrire en script : la position d'un menu près de son bouton, le changement d'onglet du pivot, la sélection dans une liste, le défilement des images.
 

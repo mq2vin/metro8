@@ -38,6 +38,17 @@ With `metro8-launch.js`, see `AppLaunch`.
 | Page | title, then groups, 83 ms apart, 100 px | 1000 ms |
 | Back | the page fades, the tiles grow back (reconstructed) | 167, 367 ms |
 
+## From a title to its page
+
+With `metro8-continuum.js`, see `Continuum`.
+
+| Step | Motion | Duration |
+|---|---|---|
+| Leaving | everything turns away except the chosen title, 50 ms apart | 128 ms |
+| Flight | the title grows and moves to the top of the page (reconstructed) | 350 ms |
+| Arriving | the rest of the page turns in and settles, 50 ms apart | 300 ms |
+| Back | the same in reverse | 128, 250, 300 ms |
+
 ## Page changes on a phone
 
 | Class | When | Duration |

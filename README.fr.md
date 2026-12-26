@@ -17,9 +17,10 @@ Le design Metro de Windows 8 / 8.1 en CSS pur, sans dépendance ni JavaScript ob
 | `metro8.css`, `metro8.min.css` | La bibliothèque, lisible ou minifiée |
 | `metro8-scroll.js` | Script facultatif : la barre de défilement de Windows 8 |
 | `metro8-launch.js` | Script facultatif : ouvrir une page depuis sa tuile, avec l'animation de Windows 8 |
+| `metro8-continuum.js` | Script facultatif : passer d'un titre de liste à sa page, comme sur Windows Phone |
 | `fonts/` | Selawik (police de secours) et la police de 196 icônes |
 | `index.html` | La démo, en français et en anglais : tous les composants, les animations et les icônes |
-| [`design-system/`](design-system/README.fr.md) | Les couleurs et tailles en variables, 28 composants avec leurs règles d'emploi |
+| [`design-system/`](design-system/README.fr.md) | Les couleurs et tailles en variables, 29 composants avec leurs règles d'emploi |
 | `docs/` | Le site de documentation, en français et en anglais, et les captures |
 | `licenses/` | Les licences des éléments repris |
 
@@ -61,6 +62,19 @@ Dans Windows 8, la tuile sur laquelle on clique se retourne, grandit jusqu'à re
 ```
 
 Une tuile peut aussi être un lien vers une autre page HTML. Le [guide AppLaunch](design-system/components/AppLaunch/README.fr.md) montre les deux.
+
+### Passer d'un titre à sa page (facultatif)
+
+Dans Windows Phone, le titre que l'on touche reste en place pendant que tout le reste pivote, puis devient le titre de la page suivante. Pour l'avoir, copiez `metro8-continuum.js` et chargez-le de la même façon :
+
+```html
+<script src="metro8/metro8-continuum.js"></script>
+
+<button class="m8-entry" data-m8-continuum="article">…</button>
+<section class="m8-app" id="article" hidden>…</section>
+```
+
+Le [guide Continuum](design-system/components/Continuum/README.fr.md) donne les détails.
 
 ## Exemples
 
@@ -178,6 +192,7 @@ Pour décaler une série d'éléments, donnez à chacun son rang : `style="--m8-
 - la position du repère tactile de 4 px, placé contre le bord ;
 - la mise en page de la boîte de message ;
 - le retournement de la tuile qui ouvre une page, et le retour à l'accueil ;
+- le vol du titre dans la transition continuum, sur une idée du thème [Continuum](https://continuum-theme.netlify.app/) ;
 - la taille des icônes dans les tuiles et la durée d'affichage de chaque face d'une tuile animée.
 
 **Repris d'autres sources**

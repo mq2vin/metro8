@@ -17,9 +17,10 @@ The Metro design of Windows 8 / 8.1 in pure CSS, with no dependencies and no Jav
 | `metro8.css`, `metro8.min.css` | The library, readable or minified |
 | `metro8-scroll.js` | Optional script: the Windows 8 scroll bar |
 | `metro8-launch.js` | Optional script: open a page from its tile, with the Windows 8 animation |
+| `metro8-continuum.js` | Optional script: go from a title in a list to its page, in the Windows Phone way |
 | `fonts/` | Selawik (fallback font) and the 196-icon font |
 | `index.html` | The demo, in English and French: every component, animation and icon |
-| [`design-system/`](design-system/README.md) | Colors and sizes as variables, 28 components with usage rules |
+| [`design-system/`](design-system/README.md) | Colors and sizes as variables, 29 components with usage rules |
 | `docs/` | The documentation site, in English and French, and the screenshots |
 | `licenses/` | Licenses of the third-party parts |
 
@@ -63,6 +64,19 @@ In Windows 8 the tile you click flips over, grows to fill the screen and shows t
 ```
 
 A tile can also be a link to another HTML page. The [AppLaunch guide](design-system/components/AppLaunch/README.md) shows both.
+
+### Going from a title to its page (optional)
+
+In Windows Phone the title you tap stays while everything else turns away, then becomes the title of the next page. To get this, copy `metro8-continuum.js` and load it the same way:
+
+```html
+<script src="metro8/metro8-continuum.js"></script>
+
+<button class="m8-entry" data-m8-continuum="article">…</button>
+<section class="m8-app" id="article" hidden>…</section>
+```
+
+The [Continuum guide](design-system/components/Continuum/README.md) has the details.
 
 ## Examples
 
@@ -180,6 +194,7 @@ To stagger a series of items, give each one its rank: `style="--m8-i: 2"`.
 - the position of the 4 px touch indicator, placed against the edge;
 - the message dialog layout;
 - the flip of the tile that opens a page, and the return to the start screen;
+- the flight of the title in the continuum transition, prompted by the [Continuum](https://continuum-theme.netlify.app/) theme;
 - the icon size on tiles, and how long each side of a live tile stays visible.
 
 **Taken from other sources**
