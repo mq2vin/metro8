@@ -6,15 +6,15 @@ The 30 components are CSS classes: they work in React as they are. To animate th
 
 ## Installation
 
-Run `npm install metro8`, then put the class `m8` on `<body>`, in `index.html`.
+Run `npm install @mq2vin/metro8`, then put the class `m8` on `<body>`, in `index.html`.
 
 ```jsx
-import 'metro8/metro8.min.css';
+import '@mq2vin/metro8/metro8.min.css';
 
 <button className="m8-button m8-button-accent">Save</button>
 ```
 
-Without npm, copy into `src/metro8/`, side by side: `metro8.min.css`, `fonts/`, `metro8-react.js`, `metro8-continuum.js` and `metro8-launch.js`. With TypeScript, add `metro8-react.d.ts`. Then import from `./metro8/` instead of `metro8/`.
+Without npm, copy into `src/metro8/`, side by side: `metro8.min.css`, `fonts/`, `metro8-react.js`, `metro8-continuum.js` and `metro8-launch.js`. With TypeScript, add `metro8-react.d.ts`. Then import from `./metro8/` instead of `@mq2vin/metro8/`.
 
 ## From HTML to JSX
 
@@ -42,7 +42,7 @@ In JSX, a line break between two buttons does not create a space. Put them in a 
 | Rating | the class `m8-user` on the first stars |
 | Menu, Flyout, SettingsPane | nothing: `popoverTarget` opens them. To close from code: `ref.current.hidePopover()` |
 | MessageDialog | `ref.current.showModal()` to open it, then `onClose` to read `ref.current.returnValue` |
-| Panorama | nothing: `import 'metro8/metro8-panorama.js'` is enough, even if React adds sections |
+| Panorama | nothing: `import '@mq2vin/metro8/metro8-panorama.js'` is enough, even if React adds sections |
 | `m8-anim-…` animations | a new `key` on the element replays the animation |
 
 ## Changing pages with React Router
@@ -52,8 +52,8 @@ In JSX, a line break between two buttons does not create a space. Put them in a 
 ```jsx
 import { createRoot } from 'react-dom/client';
 import { BrowserRouter, Route, Routes, useParams } from 'react-router';
-import 'metro8/metro8.min.css';
-import { M8Back, M8Link } from 'metro8/metro8-react.js';
+import '@mq2vin/metro8/metro8.min.css';
+import { M8Back, M8Link } from '@mq2vin/metro8/metro8-react.js';
 
 const articles = [
   { id: 'bikes', title: 'Bikes on the old railway line', text: 'Twenty kilometers without a car.' },

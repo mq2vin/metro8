@@ -31,12 +31,12 @@ Le design Metro de Windows 8 / 8.1 en CSS pur, sans dépendance ni JavaScript ob
 Avec npm, dans un projet Vite par exemple :
 
 ```bash
-npm install metro8
+npm install @mq2vin/metro8
 ```
 
 ```js
-import 'metro8/metro8.min.css';
-import 'metro8/metro8-scroll.js'; // les scripts facultatifs s'importent de la même façon
+import '@mq2vin/metro8/metro8.min.css';
+import '@mq2vin/metro8/metro8-scroll.js'; // les scripts facultatifs s'importent de la même façon
 ```
 
 Sans npm, téléchargez le dépôt (bouton **Code**, puis **Download ZIP**). Copiez `metro8.min.css` et le dossier `fonts/` côte à côte dans votre projet, par exemple dans `metro8/`, puis ajoutez :

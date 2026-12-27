@@ -33,12 +33,12 @@ The component previews and the CSS comments are in French.
 With npm, in a Vite project for example:
 
 ```bash
-npm install metro8
+npm install @mq2vin/metro8
 ```
 
 ```js
-import 'metro8/metro8.min.css';
-import 'metro8/metro8-scroll.js'; // the optional scripts are imported the same way
+import '@mq2vin/metro8/metro8.min.css';
+import '@mq2vin/metro8/metro8-scroll.js'; // the optional scripts are imported the same way
 ```
 
 Without npm, download the repository (**Code** button, then **Download ZIP**). Copy `metro8.min.css` and the `fonts/` folder side by side into your project, for example in `metro8/`, then add:
