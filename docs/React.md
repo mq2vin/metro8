@@ -24,7 +24,7 @@ The examples in this documentation are in HTML. To copy them into React:
 | `for="name"` | `htmlFor="name"` |
 | `popovertarget="menu"` | `popoverTarget="menu"` (with React 18, keep `popovertarget`) |
 | `popover` | `popover="auto"` |
-| `style="--m8-i: 2"` | `style={{ '--m8-i': 2 }}` |
+| `style="--m8-i: 2"` | `style={{ '--m8-i': 2 }}` (with TypeScript, add `as React.CSSProperties`) |
 | `checked`, `value="60"` | `checked` or `value` with `onChange`, otherwise `defaultChecked` or `defaultValue` |
 
 In JSX, a line break between two buttons does not create a space. Put them in a `display: flex` block with a `gap`.
@@ -57,17 +57,20 @@ const articles = [
   { id: 'clock', title: 'The harbor clock runs again', text: 'It had been stopped since a storm.' },
 ];
 
-function Start() {
+function Home() {
   return (
-    <main className="m8-start">
-      <h1 className="m8-start-title">Start</h1>
-      <div className="m8-groups">
-        <div className="m8-tiles">
-          <M8Link className="m8-tile m8-tile-wide m8-red" to="/blog">
-            <span className="m8-icon m8-icon-page" aria-hidden="true" />
-            <span className="m8-tile-name">My blog</span>
-          </M8Link>
-        </div>
+    <main className="m8-hub-page">
+      <h1 className="m8-page-header">Home</h1>
+      <div className="m8-hub">
+        <section className="m8-hub-section">
+          <h2 className="m8-hub-header">To read</h2>
+          <div className="m8-tiles">
+            <M8Link className="m8-tile m8-tile-wide m8-red" to="/blog">
+              <span className="m8-icon m8-icon-page" aria-hidden="true" />
+              <span className="m8-tile-name">My blog</span>
+            </M8Link>
+          </div>
+        </section>
       </div>
     </main>
   );
@@ -105,7 +108,7 @@ function Article() {
 createRoot(document.getElementById('root')).render(
   <BrowserRouter>
     <Routes>
-      <Route path="/" element={<Start />} />
+      <Route path="/" element={<Home />} />
       <Route path="/blog" element={<Blog />} />
       <Route path="/article/:id" element={<Article />} />
     </Routes>
@@ -113,7 +116,7 @@ createRoot(document.getElementById('root')).render(
 );
 ```
 
-- Each page is an `m8-page` or `m8-start` element. The page you arrive on has an `m8-page-header` title, with the same text as in the list.
+- Each page is an `m8-page`, `m8-hub-page` or `m8-start` element. The page you arrive on has an `m8-page-header` title, with the same text as in the list.
 - The arrow and the browser's Back button play the reverse motion, and you find your place in the list again.
 - `M8Back` returns to the previous page. `to` is used when the person came straight to this page.
 - If the page takes time to load, the title or the splash screen waits for it, up to 5 seconds.

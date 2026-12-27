@@ -86,7 +86,7 @@ Each folder holds a guide (`README.md`) and a preview to open in a browser (`pre
 | Input | [ToggleSwitch](components/ToggleSwitch/README.md) | Turns a setting on or off, with immediate effect. |
 | Navigation | [Continuum](components/Continuum/README.md) | Goes from a title in a list to its page: everything turns away, and the title flies up to become the page's own. |
 | Navigation | [FlipView](components/FlipView/README.md) | Shows images one at a time, with two arrows. |
-| Navigation | [Hub](components/Hub/README.md) | Landing page split into side-by-side sections, each with its own title. |
+| Navigation | [Hub](components/Hub/README.md) | The entry page of an app: a large title, then sections side by side, each with its own heading. |
 | Navigation | [NavBar](components/NavBar/README.md) | Navigation commands of 210 × 50 px, at the top of the screen. |
 | Navigation | [PageLayout](components/PageLayout/README.md) | Standard page: back button, large title and content set on the grid. |
 | Navigation | [Pivot](components/Pivot/README.md) | Tabs in very large text to move from one view to another. |

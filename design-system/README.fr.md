@@ -84,7 +84,7 @@ Chaque dossier contient un guide (`README.fr.md`) et un aperçu à ouvrir dans u
 | Saisie | [ToggleSwitch](components/ToggleSwitch/README.fr.md) | Active ou désactive un réglage, avec effet immédiat. |
 | Navigation | [Continuum](components/Continuum/README.fr.md) | Passe d'un titre de liste à sa page : tout pivote et s'efface, le titre s'envole et devient celui de la page. |
 | Navigation | [FlipView](components/FlipView/README.fr.md) | Fait défiler des images une à une, avec deux flèches. |
-| Navigation | [Hub](components/Hub/README.fr.md) | Page d'entrée découpée en sections côte à côte, chacune avec son titre. |
+| Navigation | [Hub](components/Hub/README.fr.md) | Page d'entrée d'une application : un grand titre, puis des sections côte à côte, chacune avec son titre. |
 | Navigation | [NavBar](components/NavBar/README.fr.md) | Commandes de navigation de 210 × 50 px, en haut de l'écran. |
 | Navigation | [PageLayout](components/PageLayout/README.fr.md) | Page type : bouton retour, grand titre et contenu calés sur la grille. |
 | Navigation | [Pivot](components/Pivot/README.fr.md) | Onglets en très grand texte pour passer d'une vue à l'autre. |

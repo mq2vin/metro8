@@ -24,7 +24,7 @@ Les exemples de cette documentation sont en HTML. Pour les copier dans React :
 | `for="nom"` | `htmlFor="nom"` |
 | `popovertarget="menu"` | `popoverTarget="menu"` (avec React 18, gardez `popovertarget`) |
 | `popover` | `popover="auto"` |
-| `style="--m8-i: 2"` | `style={{ '--m8-i': 2 }}` |
+| `style="--m8-i: 2"` | `style={{ '--m8-i': 2 }}` (en TypeScript, ajoutez `as React.CSSProperties`) |
 | `checked`, `value="60"` | `checked` ou `value` avec `onChange`, sinon `defaultChecked` ou `defaultValue` |
 
 En JSX, un retour à la ligne entre deux boutons ne crée pas d'espace. Rangez-les dans un bloc `display: flex` avec un `gap`.
@@ -59,15 +59,18 @@ const articles = [
 
 function Accueil() {
   return (
-    <main className="m8-start">
-      <h1 className="m8-start-title">Accueil</h1>
-      <div className="m8-groups">
-        <div className="m8-tiles">
-          <M8Link className="m8-tile m8-tile-wide m8-red" to="/blog">
-            <span className="m8-icon m8-icon-page" aria-hidden="true" />
-            <span className="m8-tile-name">Mon blog</span>
-          </M8Link>
-        </div>
+    <main className="m8-hub-page">
+      <h1 className="m8-page-header">Accueil</h1>
+      <div className="m8-hub">
+        <section className="m8-hub-section">
+          <h2 className="m8-hub-header">À lire</h2>
+          <div className="m8-tiles">
+            <M8Link className="m8-tile m8-tile-wide m8-red" to="/blog">
+              <span className="m8-icon m8-icon-page" aria-hidden="true" />
+              <span className="m8-tile-name">Mon blog</span>
+            </M8Link>
+          </div>
+        </section>
       </div>
     </main>
   );
@@ -113,7 +116,7 @@ createRoot(document.getElementById('root')).render(
 );
 ```
 
-- Chaque page est un élément `m8-page` ou `m8-start`. La page d'arrivée a un titre `m8-page-header`, avec le même texte que dans la liste.
+- Chaque page est un élément `m8-page`, `m8-hub-page` ou `m8-start`. La page d'arrivée a un titre `m8-page-header`, avec le même texte que dans la liste.
 - La flèche et le bouton Précédent du navigateur jouent le mouvement inverse, et l'on retrouve sa place dans la liste.
 - `M8Back` revient à la page d'avant. `to` sert si la personne est arrivée directement sur la page.
 - Si la page met du temps à charger, le titre ou l'écran de démarrage l'attend, 5 secondes au plus.

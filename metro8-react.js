@@ -7,7 +7,7 @@
  *  <M8Link className="m8-entry" to="/article/1"><span className="m8-entry-title">...</span></M8Link>   le titre s'envole
  *  <M8Link className="m8-tile m8-teal" to="/courrier">...</M8Link>                                     la tuile se retourne
  *  <M8Back to="/" aria-label="Retour" />   revient a la page d'avant ; le bouton Precedent du navigateur aussi
- *  Chaque page est un element .m8-page (ou .m8-start, .m8-hub) avec son titre .m8-page-header.
+ *  Chaque page est un element .m8-page, .m8-hub-page ou .m8-start, avec son titre .m8-page-header.
  */
 import { createElement, forwardRef } from 'react';
 import { useHref, useNavigate } from 'react-router';
@@ -22,11 +22,12 @@ let here = web && history.state?.m8Route || null; // ce que l'on sait de la page
 
 const stop = () => { run++; busy = false; clean.splice(0).forEach(f => f()); };
 const start = () => { stop(); busy = true; return run; };
-const pageNow = () => [...document.querySelectorAll('.m8-page, .m8-start, .m8-hub')].filter(e => !e.closest('.m8-snapshot') && e.getClientRects().length).pop();
+const pageNow = () => [...document.querySelectorAll('.m8-page, .m8-start, .m8-hub-page, .m8-hub')].filter(e => !e.closest('.m8-snapshot') && !e.matches('.m8-hub-page .m8-hub') && e.getClientRects().length).pop();
 const describe = page => { const title = C.titleOf(page); return { page, title, text: title === page ? '' : title.textContent.trim(), href: location.href }; };
 const show = e => { e.style.visibility = ''; };
-const scrolled = page => [scrollX, scrollY, page.scrollLeft, page.scrollTop];
-const scroll = (page, [x, y, left, top]) => { scrollTo({ left: x, top: y, behavior: 'instant' }); page.scrollTo({ left, top, behavior: 'instant' }); };
+const zone = page => page.matches('.m8-hub-page') && page.querySelector('.m8-hub') || page; // ce qui defile dans la page
+const scrolled = page => [scrollX, scrollY, zone(page).scrollLeft, zone(page).scrollTop];
+const scroll = (page, [x, y, left, top]) => { scrollTo({ left: x, top: y, behavior: 'instant' }); zone(page).scrollTo({ left, top, behavior: 'instant' }); };
 const focus = title => { title.tabIndex = -1; title.focus({ preventScroll: true }); };
 
 // Attend que React ait fini : le test est refait a chaque changement de la page, avant que l'ecran soit redessine
@@ -136,7 +137,7 @@ const backward = async (left, page) => {
     scroll(view, left.scroll);
     origin(left)()?.focus({ preventScroll: true });
     // [Recons.] la page s'efface, les tuiles reviennent en grandissant
-    view.querySelector('.m8-groups')?.animate([{ transform: 'scale(0.85)' }, { transform: 'none' }], { duration: 367, easing: L.EASE });
+    view.querySelector('.m8-groups, .m8-hub')?.animate([{ transform: 'scale(0.85)' }, { transform: 'none' }], { duration: 367, easing: L.EASE });
     await box.animate([{ opacity: 1 }, { opacity: 0 }], { duration: L.FADE, easing: 'linear', fill: 'forwards' }).finished;
   } else {
     const twin = C.titleOf(copy), g = C.ghost(left.text, big), hide = view => { if (me === run && view) { view.style.visibility = 'hidden'; clean.push(() => show(view)); } return view; };

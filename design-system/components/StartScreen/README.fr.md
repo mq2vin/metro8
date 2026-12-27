@@ -21,6 +21,7 @@
 
 ## Règles
 
+- Écran de lancement seulement. Pour l'entrée de votre application, prendre Hub.
 - Fond `m8-start-bg` dans les deux thèmes, texte en `m8-on-accent`.
 - Trois rangées de tuiles moyennes pour un écran de 768 px de haut.
 - `m8-group-gap` entre deux groupes ; ne pas tracer de séparateur.

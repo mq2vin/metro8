@@ -21,6 +21,7 @@ Start screen: a title and groups of tiles that scroll horizontally.
 
 ## Rules
 
+- For launching apps only. For the entry page of your own app, use Hub.
 - `m8-start-bg` background in both themes, text in `m8-on-accent`.
 - Three rows of medium tiles for a screen 768 px high.
 - `m8-group-gap` between two groups; do not draw a separator.

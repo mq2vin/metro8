@@ -57,7 +57,7 @@ body.m8 { margin: 0; }
 /* 45 px + ligne de 64 px en 42 pt : la ligne de base tombe a 100 px */
 .m8-page-header { position: absolute; top: 45px; left: var(--m8-margin-left); right: 20px; margin: 0 0 -8px; padding-bottom: 8px; /* reserve pour les jambages (g, p) */
   font-size: 42pt; font-weight: 200; line-height: 64px; letter-spacing: 0; font-feature-settings: "ss20" 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.m8-page > .m8-back { position: absolute; top: 52px; left: 22px; } /* [WinJS] bouton de 45 px en 50/20, anneau de 41 px a l'interieur */
+:is(.m8-page, .m8-hub-page) > .m8-back { position: absolute; top: 52px; left: 22px; } /* [WinJS] bouton de 45 px en 50/20, anneau de 41 px a l'interieur */
 .m8-groups { display: flex; width: max-content; gap: var(--m8-group-gap); align-items: flex-start; }
 .m8-text-list { display: grid; row-gap: var(--m8-unit); column-gap: var(--m8-list-gap); margin: 0; padding: 0; list-style: none; }
 .m8-text-list > * { display: flex; gap: 10px; }
@@ -366,6 +366,8 @@ body.m8 { margin: 0; }
 .m8-pivot-item { padding: 28px 19px 0; }
 
 /* Hub : 80 px de marge de surface + 40 px de section = 120 px */
+/* Page d'entree d'une application : le grand titre reste en place, les sections defilent dessous [WinJS, modele "Hub App"] */
+.m8-hub-page { position: relative; height: 100vh; overflow: hidden; }
 .m8-hub { display: flex; width: 100%; height: 100%; padding: 0 80px; overflow: auto hidden; }
 .m8-hub-section { flex: none; padding: 0 40px; }
 .m8-hub-header { display: inline-flex; margin: 4px 0; padding: 0 3px 0 0; border: 0; background: transparent; color: var(--m8-fg); font: 200 20pt/1.3636 var(--m8-font); letter-spacing: 0.02em; text-decoration: none; cursor: default; appearance: none; }
@@ -400,6 +402,9 @@ button.m8-hub-header:active, a.m8-hub-header:active { opacity: 0.4; }
    Textes, marges et lignes de base : [Mesure] sur le "tile template catalog".
    ========================================================================== */
 .m8-tiles { display: grid; grid-template-columns: repeat(var(--m8-columns, 8), var(--m8-tile-small)); grid-auto-rows: var(--m8-tile-small); grid-auto-flow: dense; gap: var(--m8-tile-gap); width: max-content; }
+/* Dans une section, les tuiles se rangent de haut en bas puis vers la droite : la section a juste la largeur de ses tuiles */
+.m8-hub-section > .m8-tiles:not([style*="--m8-columns"]) { grid-template-columns: none; grid-template-rows: repeat(var(--m8-rows, 4), 70px); grid-auto-columns: 70px; grid-auto-flow: column dense; }
+@media (min-height: 700px) { .m8-hub-section > .m8-tiles:not([style*="--m8-columns"]) { grid-template-rows: repeat(var(--m8-rows, 6), 70px); } }
 .m8-tile {
   --m8-tile-dark: var(--m8-blue-from); --m8-tile-light: var(--m8-blue-to);
   position: relative; display: block; grid-column: span 2; grid-row: span 2; width: var(--m8-tile-medium); height: var(--m8-tile-medium); margin: 0; padding: 0; border: 0; overflow: hidden;

@@ -115,10 +115,15 @@
     // Molette verticale dans une zone horizontale, comme -ms-scroll-translation dans WinJS ; la page reprend la main au bout
     if (el !== page) el.addEventListener('wheel', e => {
       if (e.ctrlKey || e.shiftKey || e.deltaX || !e.deltaY || scrolls(el, true) || !scrolls(el, false)) return;
-      if (e.deltaY > 0 ? el.scrollLeft < room(el, false) - 1 : el.scrollLeft > 0) { e.preventDefault(); move(false, e.deltaY * (e.deltaMode ? 40 : 1)); }
+      if (e.deltaY > 0 ? el.scrollLeft < room(el, false) - 1 : el.scrollLeft > 0) { if (e.cancelable) e.preventDefault(); move(false, e.deltaY * (e.deltaMode ? 40 : 1)); }
     }, { passive: false });
     bars.set(el, b);
     return b;
+  };
+
+  const zoneOf = el => {
+    while (el && !(isZone(el) && el !== page && (scrolls(el, true) || scrolls(el, false)))) el = el.parentElement;
+    return el;
   };
 
   // La zone sous la souris ; celle de la page seulement s'il n'y en a pas d'autre, ou pres du bord de la fenetre
@@ -127,8 +132,7 @@
     frame = 0;
     const t = last.target;
     if (!(t instanceof Element) || t.closest('.m8-scrollbar')) return;
-    let el = t;
-    while (el && !(isZone(el) && el !== page && (scrolls(el, true) || scrolls(el, false)))) el = el.parentElement;
+    const el = zoneOf(t);
     if (el) show(el, false);
     if (pageOn() && (!el || last.clientX >= root.clientWidth - SIZE)) show(page, false);
   };
@@ -141,6 +145,8 @@
   }, { passive: true });
   addEventListener('pointerdown', e => { input = e.pointerType === 'touch' ? 'touch' : 'mouse'; where = e.target; }, { passive: true, capture: true });
   for (const type of ['wheel', 'keydown']) addEventListener(type, e => { input = 'mouse'; where = e.target; }, { passive: true, capture: true });
+  // La molette peut tourner avant que la souris ait bouge : la zone est alors preparee ici, a temps pour ce premier cran
+  addEventListener('wheel', e => { const el = e.target instanceof Element && zoneOf(e.target); if (el && !bars.has(el)) make(el); }, { passive: true, capture: true });
   document.addEventListener('scroll', e => {
     const el = e.target === document ? page : e.target;
     // Un defilement lance par un script, ailleurs que la ou l'on agit, ne montre rien

@@ -94,7 +94,7 @@ if ([asked, saved, ...navigator.languages.map(l => l.slice(0, 2).toLowerCase())]
 <h2>React</h2>
 <p>The 29 components are CSS classes: they work in React as they are. To animate the move from one page to another with React Router, add <code>metro8-react.js</code>.</p><h3>Installation</h3><p>Copy into <code>src/metro8/</code>, side by side: <code>metro8.min.css</code>, <code>fonts/</code>, <code>metro8-react.js</code>, <code>metro8-continuum.js</code> and <code>metro8-launch.js</code>. With TypeScript, add <code>metro8-react.d.ts</code>. Then put the class <code>m8</code> on <code>&lt;body&gt;</code>, in <code>index.html</code>.</p><div class="d-code"><pre class="m8-scroll" tabindex="0"><code>import './metro8/metro8.min.css';
 
-&lt;button className=&quot;m8-button m8-button-accent&quot;&gt;Save&lt;/button&gt;</code></pre><button type="button">Copy</button></div><h3>From HTML to JSX</h3><p>The examples in this documentation are in HTML. To copy them into React:</p><div class="d-table m8-scroll" tabindex="0"><table><thead><tr><th scope="col">HTML</th><th scope="col">JSX</th></tr></thead><tbody><tr><td><code>class=&quot;m8-button&quot;</code></td><td><code>className=&quot;m8-button&quot;</code></td></tr><tr><td><code>for=&quot;name&quot;</code></td><td><code>htmlFor=&quot;name&quot;</code></td></tr><tr><td><code>popovertarget=&quot;menu&quot;</code></td><td><code>popoverTarget=&quot;menu&quot;</code> (with React 18, keep <code>popovertarget</code>)</td></tr><tr><td><code>popover</code></td><td><code>popover=&quot;auto&quot;</code></td></tr><tr><td><code>style=&quot;--m8-i: 2&quot;</code></td><td><code>style={{ '--m8-i': 2 }}</code></td></tr><tr><td><code>checked</code>, <code>value=&quot;60&quot;</code></td><td><code>checked</code> or <code>value</code> with <code>onChange</code>, otherwise <code>defaultChecked</code> or <code>defaultValue</code></td></tr></tbody></table></div><p>In JSX, a line break between two buttons does not create a space. Put them in a <code>display: flex</code> block with a <code>gap</code>.</p><h3>Following the state</h3><div class="d-table m8-scroll" tabindex="0"><table><thead><tr><th scope="col">Component</th><th scope="col">What React provides</th></tr></thead><tbody><tr><td>CheckRadio, ToggleSwitch, Slider, TextField</td><td><code>checked</code> or <code>value</code>, and <code>onChange</code></td></tr><tr><td>Pivot, SelectionList</td><td><code>aria-selected={active}</code></td></tr><tr><td>NavBar</td><td><code>aria-current={active ? 'page' : undefined}</code></td></tr><tr><td>AppBar, toggle command</td><td><code>aria-pressed={active}</code></td></tr><tr><td>Rating</td><td>the class <code>m8-user</code> on the first stars</td></tr><tr><td>Menu, Flyout, SettingsPane</td><td>nothing: <code>popoverTarget</code> opens them. To close from code: <code>ref.current.hidePopover()</code></td></tr><tr><td>MessageDialog</td><td><code>ref.current.showModal()</code> to open it, then <code>onClose</code> to read <code>ref.current.returnValue</code></td></tr><tr><td><code>m8-anim-…</code> animations</td><td>a new <code>key</code> on the element replays the animation</td></tr></tbody></table></div><h3>Changing pages with React Router</h3><p><code>M8Link</code> replaces <code>Link</code>. Its class picks the animation: <code>m8-entry</code> makes the title fly, like Continuum; <code>m8-tile</code> flips the tile, like AppLaunch. <code>M8Back</code> is the back arrow.</p><div class="d-code"><pre class="m8-scroll" tabindex="0"><code>import { createRoot } from 'react-dom/client';
+&lt;button className=&quot;m8-button m8-button-accent&quot;&gt;Save&lt;/button&gt;</code></pre><button type="button">Copy</button></div><h3>From HTML to JSX</h3><p>The examples in this documentation are in HTML. To copy them into React:</p><div class="d-table m8-scroll" tabindex="0"><table><thead><tr><th scope="col">HTML</th><th scope="col">JSX</th></tr></thead><tbody><tr><td><code>class=&quot;m8-button&quot;</code></td><td><code>className=&quot;m8-button&quot;</code></td></tr><tr><td><code>for=&quot;name&quot;</code></td><td><code>htmlFor=&quot;name&quot;</code></td></tr><tr><td><code>popovertarget=&quot;menu&quot;</code></td><td><code>popoverTarget=&quot;menu&quot;</code> (with React 18, keep <code>popovertarget</code>)</td></tr><tr><td><code>popover</code></td><td><code>popover=&quot;auto&quot;</code></td></tr><tr><td><code>style=&quot;--m8-i: 2&quot;</code></td><td><code>style={{ '--m8-i': 2 }}</code> (with TypeScript, add <code>as React.CSSProperties</code>)</td></tr><tr><td><code>checked</code>, <code>value=&quot;60&quot;</code></td><td><code>checked</code> or <code>value</code> with <code>onChange</code>, otherwise <code>defaultChecked</code> or <code>defaultValue</code></td></tr></tbody></table></div><p>In JSX, a line break between two buttons does not create a space. Put them in a <code>display: flex</code> block with a <code>gap</code>.</p><h3>Following the state</h3><div class="d-table m8-scroll" tabindex="0"><table><thead><tr><th scope="col">Component</th><th scope="col">What React provides</th></tr></thead><tbody><tr><td>CheckRadio, ToggleSwitch, Slider, TextField</td><td><code>checked</code> or <code>value</code>, and <code>onChange</code></td></tr><tr><td>Pivot, SelectionList</td><td><code>aria-selected={active}</code></td></tr><tr><td>NavBar</td><td><code>aria-current={active ? 'page' : undefined}</code></td></tr><tr><td>AppBar, toggle command</td><td><code>aria-pressed={active}</code></td></tr><tr><td>Rating</td><td>the class <code>m8-user</code> on the first stars</td></tr><tr><td>Menu, Flyout, SettingsPane</td><td>nothing: <code>popoverTarget</code> opens them. To close from code: <code>ref.current.hidePopover()</code></td></tr><tr><td>MessageDialog</td><td><code>ref.current.showModal()</code> to open it, then <code>onClose</code> to read <code>ref.current.returnValue</code></td></tr><tr><td><code>m8-anim-…</code> animations</td><td>a new <code>key</code> on the element replays the animation</td></tr></tbody></table></div><h3>Changing pages with React Router</h3><p><code>M8Link</code> replaces <code>Link</code>. Its class picks the animation: <code>m8-entry</code> makes the title fly, like Continuum; <code>m8-tile</code> flips the tile, like AppLaunch. <code>M8Back</code> is the back arrow.</p><div class="d-code"><pre class="m8-scroll" tabindex="0"><code>import { createRoot } from 'react-dom/client';
 import { BrowserRouter, Route, Routes, useParams } from 'react-router';
 import './metro8/metro8.min.css';
 import { M8Back, M8Link } from './metro8/metro8-react.js';
@@ -104,17 +104,20 @@ const articles = [
   { id: 'clock', title: 'The harbor clock runs again', text: 'It had been stopped since a storm.' },
 ];
 
-function Start() {
+function Home() {
   return (
-    &lt;main className=&quot;m8-start&quot;&gt;
-      &lt;h1 className=&quot;m8-start-title&quot;&gt;Start&lt;/h1&gt;
-      &lt;div className=&quot;m8-groups&quot;&gt;
-        &lt;div className=&quot;m8-tiles&quot;&gt;
-          &lt;M8Link className=&quot;m8-tile m8-tile-wide m8-red&quot; to=&quot;/blog&quot;&gt;
-            &lt;span className=&quot;m8-icon m8-icon-page&quot; aria-hidden=&quot;true&quot; /&gt;
-            &lt;span className=&quot;m8-tile-name&quot;&gt;My blog&lt;/span&gt;
-          &lt;/M8Link&gt;
-        &lt;/div&gt;
+    &lt;main className=&quot;m8-hub-page&quot;&gt;
+      &lt;h1 className=&quot;m8-page-header&quot;&gt;Home&lt;/h1&gt;
+      &lt;div className=&quot;m8-hub&quot;&gt;
+        &lt;section className=&quot;m8-hub-section&quot;&gt;
+          &lt;h2 className=&quot;m8-hub-header&quot;&gt;To read&lt;/h2&gt;
+          &lt;div className=&quot;m8-tiles&quot;&gt;
+            &lt;M8Link className=&quot;m8-tile m8-tile-wide m8-red&quot; to=&quot;/blog&quot;&gt;
+              &lt;span className=&quot;m8-icon m8-icon-page&quot; aria-hidden=&quot;true&quot; /&gt;
+              &lt;span className=&quot;m8-tile-name&quot;&gt;My blog&lt;/span&gt;
+            &lt;/M8Link&gt;
+          &lt;/div&gt;
+        &lt;/section&gt;
       &lt;/div&gt;
     &lt;/main&gt;
   );
@@ -152,12 +155,12 @@ function Article() {
 createRoot(document.getElementById('root')).render(
   &lt;BrowserRouter&gt;
     &lt;Routes&gt;
-      &lt;Route path=&quot;/&quot; element={&lt;Start /&gt;} /&gt;
+      &lt;Route path=&quot;/&quot; element={&lt;Home /&gt;} /&gt;
       &lt;Route path=&quot;/blog&quot; element={&lt;Blog /&gt;} /&gt;
       &lt;Route path=&quot;/article/:id&quot; element={&lt;Article /&gt;} /&gt;
     &lt;/Routes&gt;
   &lt;/BrowserRouter&gt;
-);</code></pre><button type="button">Copy</button></div><ul><li>Each page is an <code>m8-page</code> or <code>m8-start</code> element. The page you arrive on has an <code>m8-page-header</code> title, with the same text as in the list.</li><li>The arrow and the browser's Back button play the reverse motion, and you find your place in the list again.</li><li><code>M8Back</code> returns to the previous page. <code>to</code> is used when the person came straight to this page.</li><li>If the page takes time to load, the title or the splash screen waits for it, up to 5 seconds.</li><li><code>M8Link</code> also accepts <code>state</code>, <code>replace</code>, <code>ref</code> and <code>onClick</code>. For an address on another site, use an <code>&lt;a&gt;</code> link.</li><li>If the person has reduced motion, the page changes directly.</li></ul><h3>Without a router</h3><p><code>data-m8-continuum</code> and <code>data-m8-launch</code> also work in React, on one condition: every page is already in the document, hidden with <code>hidden</code>. Let the script open and close them, without <code>useState</code>. A page created on click would block the list on the way back.</p><h3>Limitations</h3><ul><li>Needs React 18 or later and React Router 6.4 or later, with <code>BrowserRouter</code> or <code>createBrowserRouter</code>.</li><li>An ordinary <code>Link</code> and the browser's Forward button change pages without animation.</li><li>Next.js has not been tested.</li><li>Checked in Chromium with React 18.3 and 19.3, React Router 6.30, 7.18 and 8.5, and Vite 8.</li></ul>
+);</code></pre><button type="button">Copy</button></div><ul><li>Each page is an <code>m8-page</code>, <code>m8-hub-page</code> or <code>m8-start</code> element. The page you arrive on has an <code>m8-page-header</code> title, with the same text as in the list.</li><li>The arrow and the browser's Back button play the reverse motion, and you find your place in the list again.</li><li><code>M8Back</code> returns to the previous page. <code>to</code> is used when the person came straight to this page.</li><li>If the page takes time to load, the title or the splash screen waits for it, up to 5 seconds.</li><li><code>M8Link</code> also accepts <code>state</code>, <code>replace</code>, <code>ref</code> and <code>onClick</code>. For an address on another site, use an <code>&lt;a&gt;</code> link.</li><li>If the person has reduced motion, the page changes directly.</li></ul><h3>Without a router</h3><p><code>data-m8-continuum</code> and <code>data-m8-launch</code> also work in React, on one condition: every page is already in the document, hidden with <code>hidden</code>. Let the script open and close them, without <code>useState</code>. A page created on click would block the list on the way back.</p><h3>Limitations</h3><ul><li>Needs React 18 or later and React Router 6.4 or later, with <code>BrowserRouter</code> or <code>createBrowserRouter</code>.</li><li>An ordinary <code>Link</code> and the browser's Forward button change pages without animation.</li><li>Next.js has not been tested.</li><li>Checked in Chromium with React 18.3 and 19.3, React Router 6.30, 7.18 and 8.5, and Vite 8.</li></ul>
 <div class="d-turn"><a href="#examples">Previous: Examples</a><a href="#library">Next: Library or design system?</a></div>
 </article>
 <article class="d-page" id="library">
@@ -200,7 +203,7 @@ createRoot(document.getElementById('root')).render(
     &lt;div class=&quot;m8-tiles&quot;&gt;…&lt;/div&gt;
     &lt;div class=&quot;m8-tiles&quot;&gt;…&lt;/div&gt;
   &lt;/div&gt;
-&lt;/main&gt;</code></pre><button type="button">Copy</button></div><h3>Rules</h3><ul><li><code>rgb(24, 0, 82)</code> background in both themes, text in <code>rgb(255, 255, 255)</code>.</li><li>Three rows of medium tiles for a screen 768 px high.</li><li><code>--m8-group-gap</code> between two groups; do not draw a separator.</li></ul>
+&lt;/main&gt;</code></pre><button type="button">Copy</button></div><h3>Rules</h3><ul><li>For launching apps only. For the entry page of your own app, use Hub.</li><li><code>rgb(24, 0, 82)</code> background in both themes, text in <code>rgb(255, 255, 255)</code>.</li><li>Three rows of medium tiles for a screen 768 px high.</li><li><code>--m8-group-gap</code> between two groups; do not draw a separator.</li></ul>
 <div class="d-turn"><a href="#motion">Previous: Motion</a><a href="#tile">Next: Tile</a></div>
 </article>
 <article class="d-page" id="tile">
@@ -356,12 +359,22 @@ createRoot(document.getElementById('root')).render(
 </article>
 <article class="d-page" id="hub">
 <h2>Hub</h2>
-<p>Landing page split into side-by-side sections, each with its own title.</p><h3>Example</h3><div class="d-example"><div style="display:flex;flex-wrap:wrap;margin-left:-40px"><section class="m8-hub-section"><button class="m8-hub-header">News</button><p style="margin:0;width:240px">The first Paris-Berlin night train is back tonight.</p></section><section class="m8-hub-section"><h4 class="m8-hub-header">Weather</h4><p style="margin:0;width:240px">Light snow in Strasbourg, 1° this afternoon.</p></section></div></div><h3>What to provide</h3><ul><li>An <code>m8-hub</code>; one <code>m8-hub-section</code> per topic.</li><li>An <code>m8-hub-header</code>: a link or button if it leads to a page (a chevron is added), a plain title otherwise.</li></ul><div class="d-code"><pre class="m8-scroll" tabindex="0"><code>&lt;div class=&quot;m8-hub&quot;&gt;
-  &lt;section class=&quot;m8-hub-section&quot;&gt;
-    &lt;a class=&quot;m8-hub-header&quot; href=&quot;#&quot;&gt;News&lt;/a&gt;
-    …
-  &lt;/section&gt;
-&lt;/div&gt;</code></pre><button type="button">Copy</button></div><h3>Rules</h3><ul><li>Show real content, not a menu of links.</li><li>Three to six sections, the most important one on the left.</li></ul>
+<p>The entry page of an app: a large title, then sections side by side, each with its own heading.</p><h3>Example</h3><div class="d-example"><div class="m8-hub-page" style="height:520px;background:color-mix(in srgb, var(--m8-fg) 6%, transparent)"><h4 class="m8-page-header">Library</h4><div class="m8-hub">
+<section class="m8-hub-section"><h5 class="m8-hub-header">Continue</h5><div class="m8-tiles" style="--m8-rows:4"><button class="m8-tile m8-tile-large m8-teal"><span class="m8-icon m8-icon-play" aria-hidden="true"></span><span class="m8-tile-name">The last lighthouse</span></button></div></section>
+<section class="m8-hub-section"><h5 class="m8-hub-header">Recently added</h5><div class="m8-tiles" style="--m8-rows:4"><button class="m8-tile m8-red"><span class="m8-icon m8-icon-video" aria-hidden="true"></span><span class="m8-tile-name">Platform 9</span></button><button class="m8-tile m8-blue"><span class="m8-icon m8-icon-video" aria-hidden="true"></span><span class="m8-tile-name">Low orbit</span></button><button class="m8-tile m8-orange"><span class="m8-icon m8-icon-video" aria-hidden="true"></span><span class="m8-tile-name">Route 41</span></button><button class="m8-tile m8-green"><span class="m8-icon m8-icon-video" aria-hidden="true"></span><span class="m8-tile-name">Peaks</span></button></div></section>
+<section class="m8-hub-section"><button class="m8-hub-header">Folders</button><div class="m8-tiles" style="--m8-rows:4"><button class="m8-tile m8-tile-wide m8-purple"><span class="m8-icon m8-icon-folder" aria-hidden="true"></span><span class="m8-tile-name">Movies</span></button><button class="m8-tile m8-tile-wide m8-purple"><span class="m8-icon m8-icon-folder" aria-hidden="true"></span><span class="m8-tile-name">Series</span></button></div></section></div></div></div><h3>What to provide</h3><ul><li><code>m8-hub-page</code> on the page, with the <code>m8-page-header</code> title, which stays in place.</li><li>One <code>m8-hub</code>; one <code>m8-hub-section</code> per topic.</li><li>One <code>m8-hub-header</code>: a link or button if it leads to a page (a chevron is added), otherwise a plain heading.</li></ul><div class="d-code"><pre class="m8-scroll" tabindex="0"><code>&lt;main class=&quot;m8-hub-page&quot;&gt;
+  &lt;h1 class=&quot;m8-page-header&quot;&gt;Library&lt;/h1&gt;
+  &lt;div class=&quot;m8-hub&quot;&gt;
+    &lt;section class=&quot;m8-hub-section&quot;&gt;
+      &lt;h2 class=&quot;m8-hub-header&quot;&gt;Continue&lt;/h2&gt;
+      &lt;div class=&quot;m8-tiles&quot;&gt;…&lt;/div&gt;
+    &lt;/section&gt;
+    &lt;section class=&quot;m8-hub-section&quot;&gt;
+      &lt;a class=&quot;m8-hub-header&quot; href=&quot;#&quot;&gt;Movies&lt;/a&gt;
+      …
+    &lt;/section&gt;
+  &lt;/div&gt;
+&lt;/main&gt;</code></pre><button type="button">Copy</button></div><h3>Rules</h3><ul><li>This is the entry to your app. StartScreen imitates the Windows Start screen, which launches apps.</li><li>Show real content, not a menu of links.</li><li>Three to six sections, the most important one on the left.</li><li>Tiles fill from top to bottom, then to the right: the section is exactly as wide as its tiles. They take 4 rows of 70 px, or 6 if the window is at least 700 px high; <code>--m8-rows</code> changes this number.</li><li><code>metro8-scroll.js</code> scrolls the sections with the mouse wheel.</li></ul>
 <div class="d-turn"><a href="#continuum">Previous: Continuum</a><a href="#pivot">Next: Pivot</a></div>
 </article>
 <article class="d-page" id="pivot">
