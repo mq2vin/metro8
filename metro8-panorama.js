@@ -1,4 +1,4 @@
-/*! metro8-panorama.js 1.0.0 : le Panorama de Windows Phone (facultatif).
+/*! metro8-panorama.js 1.0.1 : le Panorama de Windows Phone (facultatif).
  *  Les sections suivent le doigt et s'arretent a gauche de l'ecran ; apres la derniere revient la premiere.
  *  L'image de fond glisse moins vite que les sections, et le titre encore moins : [Doc] "Panorama control design guidelines".
  *  Un cran de molette, un geste du pave tactile ou une fleche du clavier : une section. Aucune dependance.
@@ -30,6 +30,17 @@
     const loops = () => sections().length > 2; // avec deux sections, on va de l'une a l'autre, sans boucle
     const last = () => Math.max(0, p.left + sections().length * p.step - el.clientWidth);
     const mod = (a, b) => ((a % b) + b) % b;
+    // Sans boucle : la derniere section ou l'on peut aller, 0 si tout tient deja a l'ecran
+    const most = () => p.step ? Math.max(0, Math.ceil(last() / p.step - 0.01)) : sections().length - 1;
+    const keep = n => loops() ? n : Math.max(0, Math.min(most(), n));
+    // Une fleche qui ne mene nulle part disparait, comme dans la FlipView de WinJS
+    const arrows = () => {
+      const prev = part('prev'), next = part('next'), focus = document.activeElement;
+      if (prev) prev.hidden = !loops() && p.n <= 0;
+      if (next) next.hidden = !loops() && p.n >= most();
+      const other = focus === prev ? next : focus === next ? prev : null;
+      if (focus?.hidden && other && !other.hidden) other.focus({ preventScroll: true }); // le clavier reste dans le panorama
+    };
 
     // Place tout pour la position x, en pixels
     const place = x => {
@@ -61,8 +72,8 @@
     };
     p.index = index;
     p.go = (n, instant) => {
-      if (!loops()) n = Math.max(0, Math.min(sections().length - 1, n));
-      p.n = n;
+      p.n = n = keep(n);
+      arrows();
       cancelAnimationFrame(frame);
       const from = p.x, to = target(n), begin = performance.now();
       if (instant || calm.matches || !p.step) { place(to); arrive(); return; }
@@ -88,6 +99,8 @@
       el.style.setProperty('--m8-panorama-travel', (loops() ? (list.length - 1) * p.step : last()) + 'px');
       cancelAnimationFrame(frame);
       box.scrollLeft = 0;
+      p.n = keep(p.n);
+      arrows();
       if (!hold) place(target(p.n));
     };
 
@@ -102,7 +115,7 @@
       return false;
     };
     el.addEventListener('wheel', e => {
-      if (e.ctrlKey || !p.step) return;
+      if (e.ctrlKey || !p.step || !(loops() || most())) return;
       const side = Math.abs(e.deltaX) > Math.abs(e.deltaY) || e.shiftKey, d = side ? e.deltaX || e.deltaY : e.deltaY, force = Math.abs(d), way = Math.sign(d), now = e.timeStamp;
       if (!way) return;
       const same = now - wheel.end < 150 && way === wheel.way;
@@ -123,7 +136,7 @@
     // Souris, doigt ou stylet : la page suit, puis s'arrete sur la section la plus proche
     el.addEventListener('pointerdown', e => {
       dragged = false;
-      if (e.button || !p.step || !(e.target instanceof Element) || e.target.closest(FIELDS)) return;
+      if (e.button || !p.step || !(loops() || most()) || !(e.target instanceof Element) || e.target.closest(FIELDS)) return;
       cancelAnimationFrame(frame);
       hold = { id: e.pointerId, at: e.clientX, x: p.x, n: p.n, trail: [[e.timeStamp, e.clientX]] };
     });

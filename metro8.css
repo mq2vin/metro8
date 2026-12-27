@@ -1,4 +1,4 @@
-/*! metro8.css 1.0.0 : le design Metro de Windows 8 / 8.1 en CSS pur.
+/*! metro8.css 1.0.1 : le design Metro de Windows 8 / 8.1 en CSS pur.
  *  Mesures, couleurs, animations et icones adaptees de WinJS 3.0.1,
  *  (c) Microsoft Open Technologies, Inc., licence Apache 2.0.
  *  Police de secours Selawik, (c) Microsoft Corporation, licence SIL OFL 1.1.
@@ -1094,12 +1094,12 @@ button.m8-hub-header:active, a.m8-hub-header:active { opacity: 0.4; }
    Tailles en fenetre, vitesses et duree : [Recons.]. Demande metro8-panorama.js ; sans lui, simple defilement horizontal.
    ========================================================================== */
 .m8-panorama { --m8-bg: var(--m8-phone-bg); position: relative; container: m8-panorama / size; height: 100vh; overflow: hidden; background: var(--m8-bg); color: var(--m8-fg); touch-action: pan-y; } /* noir ou blanc purs, comme les themes de Windows Phone [Doc] */
-.m8-panorama > * { --m8-pano-left: var(--m8-panorama-left, 60px); --m8-pano-step: var(--m8-panorama-step, max(480px, min(44cqw, 80cqh))); --m8-pano-gap: var(--m8-panorama-gap, 60px); }
+.m8-panorama > * { --m8-pano-left: var(--m8-panorama-left, 60px); --m8-pano-step: var(--m8-panorama-step, max(480px, min(44cqw, 80cqh))); --m8-pano-gap: var(--m8-panorama-gap, 60px); --m8-pano-title: clamp(110px, 15cqw, 176px); }
 /* L'image, adoucie par le fond de la page pour que le texte reste lisible */
 .m8-panorama-image { position: absolute; top: 0; left: 0; width: calc(100% + 0.3 * var(--m8-panorama-travel, 0px)); max-width: none; height: 100%; object-fit: cover; opacity: var(--m8-panorama-opacity, 0.32); pointer-events: none; }
-.m8-panorama-title { position: absolute; top: -0.19em; left: calc(var(--m8-pano-left) - 0.035em); margin: 0; font-size: clamp(110px, 15cqw, 176px); font-weight: 200; line-height: 1.2; letter-spacing: -0.02em; white-space: nowrap; }
+.m8-panorama-title { position: absolute; top: -0.19em; left: calc(var(--m8-pano-left) - 0.035em); margin: 0; font-size: var(--m8-pano-title); font-weight: 200; line-height: 1.2; letter-spacing: -0.02em; white-space: nowrap; }
 .m8-panorama-title:focus { outline: 0; }
-.m8-panorama-sections { position: absolute; inset: 168px 0 0; display: flex; padding-left: var(--m8-pano-left); overflow: auto hidden; scroll-snap-type: x mandatory; scroll-padding-left: var(--m8-pano-left); }
+.m8-panorama-sections { position: absolute; inset: max(168px, 1.086 * var(--m8-pano-title)) 0 0; display: flex; padding-left: var(--m8-pano-left); overflow: auto hidden; scroll-snap-type: x mandatory; scroll-padding-left: var(--m8-pano-left); }
 /* Chaque section defile seule de haut en bas. 4 px de reserve a gauche pour les contours de survol */
 .m8-panorama-section { flex: none; box-sizing: border-box; width: calc(var(--m8-pano-step) + 4px); height: 100%; margin-left: -4px; padding: 0 var(--m8-pano-gap) 0 4px; overflow: hidden auto; scroll-snap-align: start; touch-action: pan-y; }
 .m8-panorama-section:not(.m8-scroll) { scrollbar-width: none; }
@@ -1116,12 +1116,11 @@ button.m8-hub-header:active, a.m8-hub-header:active { opacity: 0.4; }
 .m8-panorama[data-m8-ready] > .m8-panorama-sections { overflow: clip; scroll-snap-type: none; }
 .m8-panorama[data-m8-ready] > :is(.m8-panorama-image, .m8-panorama-title), .m8-panorama[data-m8-ready] .m8-panorama-section { will-change: translate; }
 .m8-panorama.m8-panning { user-select: none; }
-@media (hover: hover) { .m8-panorama[data-m8-ready] > :is(.m8-panorama-prev, .m8-panorama-next) { display: block; } }
+@media (hover: hover) { .m8-panorama[data-m8-ready] > :is(.m8-panorama-prev, .m8-panorama-next):not([hidden]) { display: block; } }
 /* Sur un telephone, les proportions d'origine : marge de 22 px, titre de section de 72 px, 48 px de la section suivante, pour 480 px */
 @container m8-panorama (max-width: 640px) {
-  .m8-panorama > * { --m8-pano-left: var(--m8-panorama-left, 4.6cqw); --m8-pano-step: var(--m8-panorama-step, 90cqw); --m8-pano-gap: var(--m8-panorama-gap, 4.6cqw); }
-  .m8-panorama-title { font-size: 35cqw; }
-  .m8-panorama[data-m8-ready] > :is(.m8-panorama-prev, .m8-panorama-next) { display: none; }
+  .m8-panorama > * { --m8-pano-left: var(--m8-panorama-left, 4.6cqw); --m8-pano-step: var(--m8-panorama-step, 90cqw); --m8-pano-gap: var(--m8-panorama-gap, 4.6cqw); --m8-pano-title: 35cqw; }
+  .m8-panorama[data-m8-ready] > :is(.m8-panorama-prev, .m8-panorama-next):not([hidden]) { display: none; }
   .m8-panorama-sections { top: 38cqw; }
   .m8-panorama > .m8-back { top: auto; bottom: 10px; left: 3.4cqw; } /* en bas a gauche, la ou etait le bouton Retour du telephone */
   .m8-panorama:has(> .m8-back) > .m8-panorama-sections { bottom: 60px; }

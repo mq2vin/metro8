@@ -36,6 +36,7 @@ The Hub, the Windows Phone way: a canvas wider than the screen, with a giant tit
 
 - The page follows the mouse or the finger, then stops on the nearest section. One wheel notch, one trackpad gesture or one arrow key moves one section.
 - After the last section, the first one comes back. With two sections, there is no loop.
+- An arrow that leads nowhere disappears: both of them, if every section fits on the screen.
 - A section taller than the screen scrolls up and down first.
 - In a page that already scrolls up and down, the wheel stays with the page.
 - When you return to the page, you find the section where you were.

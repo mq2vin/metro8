@@ -36,6 +36,7 @@ Le Hub, façon Windows Phone : une toile plus large que l'écran, avec un titre 
 
 - La page suit la souris ou le doigt, puis s'arrête sur la section la plus proche. Un cran de molette, un geste du pavé tactile ou une flèche du clavier avance d'une section.
 - Après la dernière section, la première revient. Avec deux sections, il n'y a pas de boucle.
+- Une flèche qui ne mène nulle part disparaît : les deux, si toutes les sections tiennent à l'écran.
 - Une section plus haute que l'écran défile d'abord de haut en bas.
 - Dans une page qui défile déjà de haut en bas, la molette reste à la page.
 - En revenant sur la page, on retrouve la section où l'on était.
