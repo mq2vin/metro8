@@ -62,4 +62,12 @@ Elles viennent du guide de Microsoft pour Windows Phone.
 | `--m8-panorama-gap` | Vide entre deux sections | 60 px |
 | `--m8-panorama-opacity` | Force de l'image de fond | 0,32 |
 
+Pour rapprocher les sections, mettez dans `--m8-panorama-step` la largeur de leur contenu plus le vide voulu, et ce vide dans `--m8-panorama-gap`. Pour des tuiles de 310 px et 30 px de vide :
+
+```html
+<main class="m8-panorama" style="--m8-panorama-step: 340px; --m8-panorama-gap: 30px">
+```
+
+Sans ce réglage, à partir de trois sections, le script les élargit au besoin pour que la boucle marche dans une grande fenêtre. Avec lui, votre largeur est gardée ; si les sections ne remplissent plus la fenêtre, on va d'un bout à l'autre, sans boucle.
+
 L'ordre des vitesses (sections, puis image, puis titre) et la boucle sont ceux de Microsoft. Les valeurs exactes des vitesses, la durée de 550 ms et les tailles en grande fenêtre sont reconstituées. Sur un téléphone, les titres de section et les marges gardent les proportions d'origine.

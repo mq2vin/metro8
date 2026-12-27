@@ -1,4 +1,4 @@
-/*! metro8-panorama.js 1.0.1 : le Panorama de Windows Phone (facultatif).
+/*! metro8-panorama.js 1.0.2 : le Panorama de Windows Phone (facultatif).
  *  Les sections suivent le doigt et s'arretent a gauche de l'ecran ; apres la derniere revient la premiere.
  *  L'image de fond glisse moins vite que les sections, et le titre encore moins : [Doc] "Panorama control design guidelines".
  *  Un cran de molette, un geste du pave tactile ou une fleche du clavier : une section. Aucune dependance.
@@ -27,7 +27,7 @@
     let frame = 0, hold = null, dragged = false, wheel = { end: -1e4 }, said = 0;
     const part = name => el.querySelector(':scope > .m8-panorama-' + name);
     const sections = () => [...part('sections')?.children || []];
-    const loops = () => sections().length > 2; // avec deux sections, on va de l'une a l'autre, sans boucle
+    const loops = () => p.loop ?? sections().length > 2; // avec deux sections, on va de l'une a l'autre, sans boucle
     const last = () => Math.max(0, p.left + sections().length * p.step - el.clientWidth);
     const mod = (a, b) => ((a % b) + b) % b;
     // Sans boucle : la derniere section ou l'on peut aller, 0 si tout tient deja a l'ecran
@@ -60,6 +60,7 @@
       if (title) title.style.translate = calm.matches ? '' : `${shift}px`;
       if (image) image.style.translate = calm.matches ? '' : `${-IMAGE * t}px`;
     };
+    const chosen = () => getComputedStyle(el).getPropertyValue('--m8-panorama-step').trim();
     const target = n => loops() ? n * p.step : Math.min(n * p.step, last());
     const index = () => mod(p.n, sections().length || 1);
     const arrive = () => {
@@ -92,9 +93,13 @@
       // Largeurs lues dans le style : au centieme de pixel, et sans le decalage du moment
       const px = (e, name) => parseFloat(getComputedStyle(e)[name]) || 0, width = () => px(list[0], 'width') + px(list[0], 'marginLeft') + px(list[0], 'marginRight');
       const left = p.left = px(box, 'paddingLeft');
-      // Dans une boucle, les autres sections doivent remplir l'ecran pendant que la premiere passe d'un cote a l'autre
-      const least = loops() ? Math.ceil((el.clientWidth - left) / (list.length - 1)) : 0;
-      if (width() < least) box.style.setProperty('--m8-pano-step', least + 'px');
+      // Dans une boucle, les autres sections doivent remplir l'ecran pendant que la premiere passe d'un cote a l'autre.
+      // Trop etroites, elles sont elargies ; mais si la page a choisi --m8-panorama-step, sa valeur gagne et il n'y a pas de boucle
+      p.chosen = chosen();
+      const looped = loops(), least = Math.ceil((el.clientWidth - left) / (list.length - 1)), narrow = width() < least - 1;
+      p.loop = list.length > 2 && !(narrow && p.chosen);
+      if (p.loop && narrow) box.style.setProperty('--m8-pano-step', least + 'px');
+      if (looped && !p.loop) p.n = mod(p.n, list.length);
       p.step = width();
       el.style.setProperty('--m8-panorama-travel', (loops() ? (list.length - 1) * p.step : last()) + 'px');
       cancelAnimationFrame(frame);
@@ -182,6 +187,7 @@
     all.set(el, p);
     p.measure();
     new ResizeObserver(p.measure).observe(el);
+    new MutationObserver(() => { if (chosen() !== p.chosen) p.measure(); }).observe(el, { attributeFilter: ['style', 'class'] });
   };
 
   // Les panoramas de la page, et ceux qu'un script ou React ajoute ensuite

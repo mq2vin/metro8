@@ -62,4 +62,12 @@ They come from Microsoft's guide for Windows Phone.
 | `--m8-panorama-gap` | Space between two sections | 60 px |
 | `--m8-panorama-opacity` | Strength of the background image | 0.32 |
 
+To bring the sections closer, put the width of their content plus the space you want in `--m8-panorama-step`, and that space in `--m8-panorama-gap`. For 310 px tiles and a 30 px space:
+
+```html
+<main class="m8-panorama" style="--m8-panorama-step: 340px; --m8-panorama-gap: 30px">
+```
+
+Without this setting, from three sections on, the script widens them if needed so that the loop works in a large window. With it, your width is kept; if the sections no longer fill the window, you go from one end to the other, with no loop.
+
 The order of the speeds (sections, then image, then title) and the loop are Microsoft's. The exact speeds, the 550 ms duration and the sizes in a large window are reconstructed. On a phone, section headings and margins keep the original proportions.

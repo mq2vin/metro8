@@ -1,6 +1,6 @@
 {
   "name": "@mq2vin/metro8",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "The Metro design of Windows 8 and Windows Phone in pure CSS: tiles, Start screen, Hub, Panorama, 30 components and their animations.",
   "keywords": ["css", "metro", "windows-8", "windows-phone", "winjs", "tiles", "live-tiles", "panorama", "design-system", "react"],
   "homepage": "https://mq2vin.github.io/metro8/",
