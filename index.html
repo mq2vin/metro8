@@ -7,6 +7,7 @@
 <link rel="stylesheet" href="metro8.css">
 <script src="metro8-launch.js"></script>
 <script src="metro8-continuum.js"></script>
+<script src="metro8-panorama.js"></script>
 <script src="metro8-scroll.js" defer></script>
 <style>
 /* Layout of this demo only, not part of the library */
@@ -67,6 +68,11 @@
 <section class="m8-app m8-scroll" id="app-calendar" hidden><div class="m8-page"><button class="m8-back" data-m8-home aria-label="Back to Start"></button><h1 class="m8-page-header">Calendar</h1><div class="m8-groups"><section class="d-note"><h2 class="m8-type-x-large">Friday 25</h2><p class="m8-type-large">Family lunch</p><p>Grandma's house</p><p>12:30 - 15:00</p></section><section class="d-note"><h2 class="m8-type-x-large">Saturday 26</h2><p>Nothing planned</p></section><section class="d-note"><h2 class="m8-type-x-large">Monday 28</h2><p class="m8-type-large">Team meeting</p><p>9:30 - 10:30</p></section></div></div></section>
 <section class="m8-app m8-scroll" id="app-photos" hidden><div class="m8-page"><button class="m8-back" data-m8-home aria-label="Back to Start"></button><h1 class="m8-page-header">Photos</h1><div class="m8-groups"><section><h2 class="m8-type-x-large">December 2026</h2><div class="m8-list" style="width:310px"><span style="width:150px;height:92px;background:#647687"></span><span style="width:150px;height:92px;background:#6D8764"></span><span style="width:150px;height:92px;background:#76608A"></span><span style="width:150px;height:92px;background:#825A2C"></span></div></section><section><h2 class="m8-type-x-large">November 2026</h2><div class="m8-list" style="width:310px"><span style="width:150px;height:92px;background:#A0522D"></span><span style="width:150px;height:92px;background:#647687"></span><span style="width:150px;height:92px;background:#825A2C"></span><span style="width:150px;height:92px;background:#6D8764"></span></div></section></div></div></section>
 <section class="m8-app m8-scroll" id="app-contacts" hidden><div class="m8-page"><button class="m8-back" data-m8-home aria-label="Back to Start"></button><h1 class="m8-page-header">Contacts</h1><div class="m8-groups"><section class="d-note"><h2 class="m8-type-x-large">C</h2><p>Camille Roux</p></section><section class="d-note"><h2 class="m8-type-x-large">L</h2><p>Léa Martin</p></section><section class="d-note"><h2 class="m8-type-x-large">S</h2><p>Samir Haddad</p></section></div></div></section>
+<section class="m8-app" id="app-video" hidden><div class="m8-panorama"><button class="m8-back" data-m8-home aria-label="Back to Start"></button><img class="m8-panorama-image" src="docs/affiches/phare.svg" alt=""><h1 class="m8-panorama-title">videos</h1><div class="m8-panorama-sections">
+<section class="m8-panorama-section"><h2 class="m8-panorama-header">continue</h2><button class="m8-item" style="width:100%;background:none"><img src="docs/affiches/phare.svg" alt="" style="display:block;width:100%;object-fit:cover;aspect-ratio:16/9"><progress class="m8-progress m8-large" value="62" max="100" aria-label="Already seen" style="display:block"></progress><span style="display:block;margin-top:10px;font-size:20pt;font-weight:200;line-height:1.3">The last lighthouse</span></button></section>
+<section class="m8-panorama-section"><h2 class="m8-panorama-header">recent</h2><div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px"><button class="m8-item" aria-label="Platform 9"><img src="docs/affiches/quai.svg" alt="" style="display:block;width:100%;object-fit:cover;aspect-ratio:10/11"></button><button class="m8-item" aria-label="Low orbit"><img src="docs/affiches/orbite.svg" alt="" style="display:block;width:100%;object-fit:cover;aspect-ratio:10/11"></button><button class="m8-item" aria-label="High tides"><img src="docs/affiches/marees.svg" alt="" style="display:block;width:100%;object-fit:cover;aspect-ratio:10/11"></button><button class="m8-item" aria-label="Route 41"><img src="docs/affiches/route.svg" alt="" style="display:block;width:100%;object-fit:cover;aspect-ratio:10/11"></button><button class="m8-item" aria-label="Peaks"><img src="docs/affiches/cimes.svg" alt="" style="display:block;width:100%;object-fit:cover;aspect-ratio:10/11"></button><button class="m8-item" aria-label="The winter garden"><img src="docs/affiches/jardin.svg" alt="" style="display:block;width:100%;object-fit:cover;aspect-ratio:10/11"></button></div></section>
+<section class="m8-panorama-section"><h2 class="m8-panorama-header">my lists</h2><div class="m8-entries"><button class="m8-entry"><span class="m8-entry-title">To watch this weekend</span><span>4 videos</span></button><button class="m8-entry"><span class="m8-entry-title">Holidays in Brittany</span><span>12 videos</span></button><button class="m8-entry"><span class="m8-entry-title">Short films</span><span>7 videos</span></button></div></section>
+<section class="m8-panorama-section"><h2 class="m8-panorama-header">folders</h2><div class="m8-tiles" style="--m8-columns:4"><button class="m8-tile m8-red"><span class="m8-icon m8-icon-video" aria-hidden="true"></span><span class="m8-tile-name">movies</span></button><button class="m8-tile m8-red"><span class="m8-icon m8-icon-slideshow" aria-hidden="true"></span><span class="m8-tile-name">series</span></button><button class="m8-tile m8-red"><span class="m8-icon m8-icon-camera" aria-hidden="true"></span><span class="m8-tile-name">my videos</span></button><button class="m8-tile m8-red"><span class="m8-icon m8-icon-download" aria-hidden="true"></span><span class="m8-tile-name">downloads</span></button></div></section></div><button class="m8-panorama-prev" aria-label="Previous section"></button><button class="m8-panorama-next" aria-label="Next section"></button></div></section>
 <section class="m8-app m8-scroll" id="app-news" hidden><div class="m8-page"><button class="m8-back" data-m8-home aria-label="Back to Start"></button><h1 class="m8-page-header">News</h1><div class="m8-entries d-news"><button class="m8-entry" data-m8-continuum="news-train"><span class="m8-entry-title">The night train is back tonight</span><span class="m8-entry-meta">Friday · 2 min</span>After eleven years, you can fall asleep in Paris and wake up in Berlin.</button><button class="m8-entry" data-m8-continuum="news-library"><span class="m8-entry-title">The library opens on Sundays</span><span class="m8-entry-meta">Thursday · 1 min</span>Readers asked for it for years. The doors open this weekend.</button><button class="m8-entry" data-m8-continuum="news-bikes"><span class="m8-entry-title">Bikes on the old railway line</span><span class="m8-entry-meta">Wednesday · 2 min</span>Twenty kilometers without a car, from the station to the river.</button><button class="m8-entry" data-m8-continuum="news-clock"><span class="m8-entry-title">The harbor clock runs again</span><span class="m8-entry-meta">Tuesday · 1 min</span>It had been showing ten past four since a storm three winters ago.</button></div></div></section>
 <section class="m8-app m8-scroll d-read" id="news-train" hidden><div class="m8-page"><button class="m8-back" data-m8-return aria-label="Back to the news"></button><h1 class="m8-page-header">The night train is back tonight</h1><div class="m8-groups"><div class="d-story"><p class="m8-entry-meta">Friday · 2 min</p><p class="m8-type-large">After eleven years, you can fall asleep in Paris and wake up in Berlin.</p><p class="m8-type-medium">The first departure is at 7:12 p.m. Passengers can choose between a seat, a bunk and a cabin for two.</p><p class="m8-type-medium">The line will run three times a week through the winter, then every night from the spring.</p></div><div class="d-cover" style="background:#A0522D"></div></div></div></section>
 <section class="m8-app m8-scroll d-read" id="news-library" hidden><div class="m8-page"><button class="m8-back" data-m8-return aria-label="Back to the news"></button><h1 class="m8-page-header">The library opens on Sundays</h1><div class="m8-groups"><div class="d-story"><p class="m8-entry-meta">Thursday · 1 min</p><p class="m8-type-large">Readers asked for it for years. The doors open this weekend.</p><p class="m8-type-medium">The reading room, the music floor and the café will be open from 1 to 6 p.m.</p><p class="m8-type-medium">The town will take stock in June, with the number of visitors in hand.</p></div><div class="d-cover" style="background:#647687"></div></div></div></section>
@@ -177,6 +183,29 @@ document.querySelectorAll('button[data-m8-launch]').forEach(t => { const id = t.
 
 // Language: the page is written in English, FR holds the French texts
 const FR = {
+  "Platform 9": "Quai 9",
+  "Low orbit": "Orbite basse",
+  "High tides": "Les grandes marées",
+  "Peaks": "Cimes",
+  "The winter garden": "Le jardin d'hiver",
+  "To watch this weekend": "À voir ce week-end",
+  "4 videos": "4 vidéos",
+  "Holidays in Brittany": "Vacances en Bretagne",
+  "12 videos": "12 vidéos",
+  "Short films": "Courts métrages",
+  "7 videos": "7 vidéos",
+  "movies": "films",
+  "series": "séries",
+  "my videos": "mes vidéos",
+  "downloads": "téléchargements",
+  "videos": "vidéos",
+  "continue": "reprendre",
+  "Already seen": "Déjà vu",
+  "The last lighthouse": "Le dernier phare",
+  "my lists": "mes listes",
+  "folders": "dossiers",
+  "Previous section": "Section précédente",
+  "Next section": "Section suivante",
   "The night train is back tonight": "Le train de nuit repart ce soir",
   "Friday · 2 min": "Vendredi · 2 min",
   "After eleven years, you can fall asleep in Paris and wake up in Berlin.": "Onze ans après, on peut de nouveau s'endormir à Paris et se réveiller à Berlin.",

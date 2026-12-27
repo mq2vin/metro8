@@ -2,7 +2,7 @@
 
 [English](React.md) · **Français**
 
-Les 29 composants sont des classes CSS : ils marchent dans React sans adaptation. Pour animer le passage d'une page à l'autre avec React Router, ajoutez `metro8-react.js`.
+Les 30 composants sont des classes CSS : ils marchent dans React sans adaptation. Pour animer le passage d'une page à l'autre avec React Router, ajoutez `metro8-react.js`.
 
 ## Installation
 
@@ -40,6 +40,7 @@ En JSX, un retour à la ligne entre deux boutons ne crée pas d'espace. Rangez-l
 | Rating | la classe `m8-user` sur les premières étoiles |
 | Menu, Flyout, SettingsPane | rien : `popoverTarget` les ouvre. Pour fermer depuis le code : `ref.current.hidePopover()` |
 | MessageDialog | `ref.current.showModal()` pour l'ouvrir, puis `onClose` pour lire `ref.current.returnValue` |
+| Panorama | rien : `import './metro8/metro8-panorama.js'` suffit, même si React ajoute des sections |
 | Animations `m8-anim-…` | une nouvelle `key` sur l'élément rejoue l'animation |
 
 ## Changer de page avec React Router
@@ -116,7 +117,7 @@ createRoot(document.getElementById('root')).render(
 );
 ```
 
-- Chaque page est un élément `m8-page`, `m8-hub-page` ou `m8-start`. La page d'arrivée a un titre `m8-page-header`, avec le même texte que dans la liste.
+- Chaque page est un élément `m8-page`, `m8-hub-page`, `m8-panorama` ou `m8-start`. La page d'arrivée a un titre `m8-page-header`, avec le même texte que dans la liste.
 - La flèche et le bouton Précédent du navigateur jouent le mouvement inverse, et l'on retrouve sa place dans la liste.
 - `M8Back` revient à la page d'avant. `to` sert si la personne est arrivée directement sur la page.
 - Si la page met du temps à charger, le titre ou l'écran de démarrage l'attend, 5 secondes au plus.

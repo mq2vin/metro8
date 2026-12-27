@@ -33,3 +33,4 @@ The entry page of an app: a large title, then sections side by side, each with i
 - Three to six sections, the most important one on the left.
 - Tiles fill from top to bottom, then to the right: the section is exactly as wide as its tiles. They take 4 rows of 70 px, or 6 if the window is at least 700 px high; `--m8-rows` changes this number.
 - `metro8-scroll.js` scrolls the sections with the mouse wheel.
+- For the Windows Phone style, with a stop on each section, see Panorama.

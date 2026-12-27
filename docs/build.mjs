@@ -15,7 +15,7 @@ const FAMILIES = [
   ['Tiles', 'Tuiles', ['StartScreen', 'Tile', 'LiveTile', 'AppLaunch']],
   ['Actions', 'Actions', ['Button', 'BackButton', 'AppBar', 'Menu']],
   ['Input', 'Saisie', ['TextField', 'CheckRadio', 'ToggleSwitch', 'Slider', 'SearchBox']],
-  ['Navigation', 'Navigation', ['PageLayout', 'Continuum', 'Hub', 'Pivot', 'NavBar', 'FlipView', 'SelectionList', 'ScrollBar']],
+  ['Navigation', 'Navigation', ['PageLayout', 'Continuum', 'Hub', 'Panorama', 'Pivot', 'NavBar', 'FlipView', 'SelectionList', 'ScrollBar']],
   ['Surfaces', 'Surfaces', ['Flyout', 'MessageDialog', 'SettingsPane', 'Tooltip']],
   ['Status', 'État', ['Progress', 'Rating']],
 ];
@@ -25,7 +25,7 @@ const ALSO = {
   Icon: ['icons font', 'icônes police'], Motion: ['animations', 'animations'], StartScreen: ['home', "écran d'accueil"], Tile: ['tiles', 'tuile'], LiveTile: ['live tiles', 'tuile animée'], AppLaunch: ['open splash screen transition flip', 'ouvrir ouverture lancement écran de démarrage transition'],
   Button: ['buttons', 'bouton'], BackButton: ['previous', 'bouton retour'], AppBar: ['toolbar command', "barre d'application commande"], Menu: ['dropdown context', 'menu liste'],
   TextField: ['input textarea select date', 'champ de texte liste date'], CheckRadio: ['checkbox radio button', 'case à cocher bouton radio'], ToggleSwitch: ['switch', 'interrupteur'], Slider: ['range', 'curseur'], SearchBox: ['search field', 'recherche'],
-  PageLayout: ['page grid', 'page grille'], Continuum: ['transition article title list detail', 'transition article titre liste détail'], Hub: ['landing', 'page d’entrée'], Pivot: ['tabs', 'onglets'], NavBar: ['navigation bar', 'barre de navigation'], FlipView: ['carousel images', 'carrousel images'], SelectionList: ['listview grid', 'liste à sélection'], ScrollBar: ['scrollbar overflow', 'barre de défilement'],
+  PageLayout: ['page grid', 'page grille'], Continuum: ['transition article title list detail', 'transition article titre liste détail'], Hub: ['landing', 'page d’entrée'], Panorama: ['sections windows phone snap parallax', 'sections windows phone défilement'], Pivot: ['tabs', 'onglets'], NavBar: ['navigation bar', 'barre de navigation'], FlipView: ['carousel images', 'carrousel images'], SelectionList: ['listview grid', 'liste à sélection'], ScrollBar: ['scrollbar overflow', 'barre de défilement'],
   Flyout: ['popover popup', 'popup'], MessageDialog: ['modal alert', 'boîte de message'], SettingsPane: ['panel sidebar', 'panneau paramètres'], Tooltip: ['hint', 'infobulle'],
   Progress: ['loading spinner', 'progression chargement'], Rating: ['stars', 'note étoiles'],
 };
@@ -53,7 +53,7 @@ function build(fr) {
     else if (/^m8-[\w-]+$/.test(s) && !new RegExp(`\\.${s}(?![\\w-])`).test(css)) {
       if (css.includes(`--${s}:`)) s = '--' + s;
       else if (s in token) s = token[s];
-      else throw new Error('nom inconnu dans un guide : ' + s);
+      else if (s !== 'm8-section') throw new Error('nom inconnu dans un guide : ' + s); // m8-section : evenement de metro8-panorama.js
     }
     return `<code>${esc(s)}</code>`;
   };
@@ -143,7 +143,7 @@ function build(fr) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${t('metro8 documentation', 'Documentation de metro8')}</title>
-<meta name="description" content="${t('Documentation of metro8, the Metro design of Windows 8 in pure CSS: 29 components, colors, measurements and animations.', 'Documentation de metro8, le design Metro de Windows 8 en CSS pur : 29 composants, couleurs, mesures et animations.')}">
+<meta name="description" content="${t('Documentation of metro8, the Metro design of Windows 8 in pure CSS: 30 components, colors, measurements and animations.', 'Documentation de metro8, le design Metro de Windows 8 en CSS pur : 30 composants, couleurs, mesures et animations.')}">
 <link rel="alternate" hreflang="${t('fr', 'en')}" href="${t('fr.html', 'index.html?lang=en')}">
 <script>
 /* ${t('?lang= in the address, then the last choice, then the browser language', "?lang= dans l'adresse, puis le dernier choix, puis la langue du navigateur")} */
@@ -155,6 +155,7 @@ ${fr ? "if (asked === 'en') location.replace('index.html?lang=en' + location.has
 <link rel="stylesheet" href="docs.css">
 <script src="../metro8-launch.js"></script>
 <script src="../metro8-continuum.js"></script>
+<script src="../metro8-panorama.js"></script>
 <script src="../metro8-scroll.js" defer></script>
 <script src="docs.js" defer></script>
 </head>

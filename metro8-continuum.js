@@ -25,8 +25,8 @@
 
   // ---- les blocs qui pivotent, de haut en bas ; seuls ceux que l'on voit comptent dans le decalage
   const blocks = (view, ...except) => {
-    const chosen = [...view.querySelectorAll('[data-m8-turn]')], page = view.querySelector('.m8-page, .m8-hub-page') || view;
-    const spread = e => e.matches('.m8-groups, .m8-entries, .m8-hub, .m8-hub-section') ? [...e.children].flatMap(spread) : [e];
+    const chosen = [...view.querySelectorAll('[data-m8-turn]')], page = view.querySelector('.m8-page, .m8-hub-page, .m8-panorama') || view;
+    const spread = e => e.matches('.m8-groups, .m8-entries, .m8-hub, .m8-hub-section, .m8-panorama-sections, .m8-panorama-section') ? [...e.children].flatMap(spread) : [e];
     return (chosen.length ? chosen : [...page.children].flatMap(spread)).filter(e => !except.includes(e) && !e.matches('script, style, template, .m8-app')).map(e => ({ e, r: e.getBoundingClientRect() }))
       .filter(({ r }) => r.width && r.bottom > 0 && r.top < innerHeight && r.left < innerWidth && r.right > 0).sort((a, b) => a.r.top - b.r.top || a.r.left - b.r.left);
   };
@@ -86,7 +86,7 @@
   };
   const open = async (item, view) => {
     busy = true;
-    const from = item.closest('.m8-app') || item.closest('.m8-page, .m8-hub-page') || (document.querySelector('[data-m8-turn]') ? document.body : document.querySelector('main') || document.body), small = titleOf(item), title = titleOf(view), inert = view.inert;
+    const from = item.closest('.m8-app') || item.closest('.m8-page, .m8-hub-page, .m8-panorama') || (document.querySelector('[data-m8-turn]') ? document.body : document.querySelector('main') || document.body), small = titleOf(item), title = titleOf(view), inert = view.inert;
     opened.push({ view, from, item, title, inert });
     view.style.zIndex = 900 + opened.length;
     history.pushState({ ...history.state, m8Continuum: opened.length }, '');
@@ -159,7 +159,7 @@
     const small = titleOf(item), a = measure(small);
     document.body.append(place(ghost(small.textContent.trim(), a), a));
     small.style.visibility = 'hidden';
-    await leave(item, item.closest('.m8-app') || item.closest('.m8-page, .m8-hub-page') || document.body);
+    await leave(item, item.closest('.m8-app') || item.closest('.m8-page, .m8-hub-page, .m8-panorama') || document.body);
     try { sessionStorage.setItem(KEY, JSON.stringify({ ...a, text: small.textContent.trim(), at: Date.now() })); } catch {}
     location.href = item.href;
   });
@@ -185,7 +185,7 @@
     root.append(g);
     document.addEventListener('DOMContentLoaded', async () => {
       await Promise.race([document.fonts.ready, wait(1000)]);
-      const view = document.querySelector('.m8-page, .m8-hub-page') || document.body, title = titleOf(view), big = measure(title);
+      const view = document.querySelector('.m8-page, .m8-hub-page, .m8-panorama') || document.body, title = titleOf(view), big = measure(title);
       g.remove();
       g = ghost(from.text, big);
       hold(g, from, big);

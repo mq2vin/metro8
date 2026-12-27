@@ -18,10 +18,11 @@ Le design Metro de Windows 8 / 8.1 en CSS pur, sans dépendance ni JavaScript ob
 | `metro8-scroll.js` | Script facultatif : la barre de défilement de Windows 8 |
 | `metro8-launch.js` | Script facultatif : ouvrir une page depuis sa tuile, avec l'animation de Windows 8 |
 | `metro8-continuum.js` | Script facultatif : passer d'un titre de liste à sa page, comme sur Windows Phone |
+| `metro8-panorama.js` | Script facultatif : une page d'entrée à sections qui glissent, comme sur Windows Phone |
 | `metro8-react.js`, `metro8-react.d.ts` | Facultatif : les deux transitions précédentes avec React Router |
 | `fonts/` | Selawik (police de secours) et la police de 196 icônes |
 | `index.html` | La démo, en français et en anglais : tous les composants, les animations et les icônes |
-| [`design-system/`](design-system/README.fr.md) | Les couleurs et tailles en variables, 29 composants avec leurs règles d'emploi |
+| [`design-system/`](design-system/README.fr.md) | Les couleurs et tailles en variables, 30 composants avec leurs règles d'emploi |
 | `docs/` | Le site de documentation, en français et en anglais, et les captures |
 | `licenses/` | Les licences des éléments repris |
 
@@ -76,6 +77,23 @@ Dans Windows Phone, le titre que l'on touche reste en place pendant que tout le 
 ```
 
 Le [guide Continuum](design-system/components/Continuum/README.fr.md) donne les détails.
+
+### Des sections qui glissent (facultatif)
+
+Le Panorama de Windows Phone est une toile plus large que l'écran : on passe d'une section à l'autre, et le titre géant glisse moins vite que le contenu. Pour l'avoir, copiez `metro8-panorama.js` et chargez-le de la même façon :
+
+```html
+<script src="metro8/metro8-panorama.js"></script>
+
+<main class="m8-panorama">
+  <h1 class="m8-panorama-title">vidéothèque</h1>
+  <div class="m8-panorama-sections">
+    <section class="m8-panorama-section">…</section>
+  </div>
+</main>
+```
+
+Le [guide Panorama](design-system/components/Panorama/README.fr.md) donne les détails.
 
 ## Exemples
 

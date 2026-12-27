@@ -33,3 +33,4 @@ Page d'entrée d'une application : un grand titre, puis des sections côte à c�
 - Trois à six sections, la plus importante à gauche.
 - Les tuiles se rangent de haut en bas, puis vers la droite : la section a juste la largeur de ses tuiles. Elles prennent 4 rangées de 70 px, ou 6 si la fenêtre fait au moins 700 px de haut ; `--m8-rows` change ce nombre.
 - `metro8-scroll.js` fait défiler les sections avec la molette.
+- Pour le style de Windows Phone, avec un arrêt sur chaque section, voir Panorama.

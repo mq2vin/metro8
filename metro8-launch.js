@@ -58,8 +58,8 @@
   const blocks = place => {
     const chosen = [...place.querySelectorAll('[data-m8-enter]')];
     if (chosen.length) return chosen.map(e => [e]);
-    const page = place.querySelector('.m8-page, .m8-hub-page') || place, kids = [...page.children].flatMap(e => e.matches('.m8-groups, .m8-hub') ? [...e.children] : [e]);
-    const top = kids.filter(e => e.matches('.m8-back, .m8-page-header'));
+    const page = place.querySelector('.m8-page, .m8-hub-page, .m8-panorama') || place, kids = [...page.children].flatMap(e => e.matches('.m8-groups, .m8-hub, .m8-panorama-sections') ? [...e.children] : [e]);
+    const top = kids.filter(e => e.matches('.m8-back, .m8-page-header, .m8-panorama-title'));
     return [top, ...kids.filter(e => !top.includes(e)).map(e => [e])].filter(l => l.length);
   };
   const enter = async (place, layer, ready) => {
@@ -100,7 +100,7 @@
   };
   const close = async () => {
     if (!now) return;
-    const { app, tile } = now, groups = tile?.closest('.m8-groups, .m8-hub');
+    const { app, tile } = now, groups = tile?.closest('.m8-groups, .m8-hub, .m8-panorama-sections');
     now = null;
     document.querySelectorAll('[data-m8-behind]').forEach(e => { e.inert = false; e.removeAttribute('data-m8-behind'); });
     focus(tile);

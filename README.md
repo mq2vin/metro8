@@ -18,10 +18,11 @@ The Metro design of Windows 8 / 8.1 in pure CSS, with no dependencies and no Jav
 | `metro8-scroll.js` | Optional script: the Windows 8 scroll bar |
 | `metro8-launch.js` | Optional script: open a page from its tile, with the Windows 8 animation |
 | `metro8-continuum.js` | Optional script: go from a title in a list to its page, in the Windows Phone way |
+| `metro8-panorama.js` | Optional script: an entry page with gliding sections, like on Windows Phone |
 | `metro8-react.js`, `metro8-react.d.ts` | Optional: the two transitions above with React Router |
 | `fonts/` | Selawik (fallback font) and the 196-icon font |
 | `index.html` | The demo, in English and French: every component, animation and icon |
-| [`design-system/`](design-system/README.md) | Colors and sizes as variables, 29 components with usage rules |
+| [`design-system/`](design-system/README.md) | Colors and sizes as variables, 30 components with usage rules |
 | `docs/` | The documentation site, in English and French, and the screenshots |
 | `licenses/` | Licenses of the third-party parts |
 
@@ -78,6 +79,23 @@ In Windows Phone the title you tap stays while everything else turns away, then 
 ```
 
 The [Continuum guide](design-system/components/Continuum/README.md) has the details.
+
+### Gliding sections (optional)
+
+The Windows Phone Panorama is a canvas wider than the screen: you move from one section to the next, and the giant title glides more slowly than the content. To get it, copy `metro8-panorama.js` and load it the same way:
+
+```html
+<script src="metro8/metro8-panorama.js"></script>
+
+<main class="m8-panorama">
+  <h1 class="m8-panorama-title">videos</h1>
+  <div class="m8-panorama-sections">
+    <section class="m8-panorama-section">…</section>
+  </div>
+</main>
+```
+
+The [Panorama guide](design-system/components/Panorama/README.md) has the details.
 
 ## Examples
 

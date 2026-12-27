@@ -56,8 +56,8 @@
     }
   };
 
-  const hide = b => {
-    if (b.drag || [b[true], b[false]].some(a => a.node.matches(':hover'))) { b.timer = setTimeout(hide, MOUSE, b); return; }
+  const hide = (b, now) => {
+    if (!now && (b.drag || [b[true], b[false]].some(a => a.node.matches(':hover')))) { b.timer = setTimeout(hide, MOUSE, b); return; }
     for (const v of [true, false]) b[v].node.classList.remove('m8-visible');
     shown.delete(b);
   };
@@ -154,6 +154,8 @@
     shown.forEach(place);
   }, { passive: true, capture: true });
   addEventListener('resize', () => shown.forEach(place));
+  // Une page ouverte par-dessus (metro8-launch.js, metro8-continuum.js) rend la zone inerte : sa barre part tout de suite
+  new MutationObserver(() => shown.forEach(b => { if (b.el.closest('[inert], [hidden]')) { clearTimeout(b.timer); hide(b, true); } })).observe(root, { subtree: true, attributeFilter: ['inert', 'hidden'] });
 
   root.setAttribute('data-m8-scroll', ''); // la feuille de style masque alors les barres du navigateur
 })();

@@ -10,7 +10,8 @@
 @font-face { font-family: "Metro8 Segoe"; font-weight: 600; font-display: swap; ascent-override: 107.91%; descent-override: 25.1%; line-gap-override: 0%; src: local("Segoe UI Semibold"), local("SegoeUI-Semibold"), url("../fonts/selawksb.woff2") format("woff2"), url("../../fonts/selawksb.woff2") format("woff2"); }
 @font-face { font-family: "Metro8 Segoe"; font-weight: 700; font-display: swap; ascent-override: 107.91%; descent-override: 25.1%; line-gap-override: 0%; src: local("Segoe UI Bold"), local("SegoeUI-Bold"), url("../fonts/selawkb.woff2") format("woff2"), url("../../fonts/selawkb.woff2") format("woff2"); }
 :root { --m8-font: "Metro8 Segoe", var(--font-segoe); --m8-symbols: var(--font-symbols); }
-[data-theme="light"] { --m8-pivot-dim: 0.2; }
+[data-theme="light"] { --m8-pivot-dim: 0.2; --m8-phone-bg: rgb(255, 255, 255); }
+[data-theme="dark"] { --m8-phone-bg: rgb(0, 0, 0); }
 
 /* ==========================================================================
    3. BASE
@@ -906,3 +907,44 @@ button.m8-hub-header:active, a.m8-hub-header:active { opacity: 0.4; }
 
 /* metro8-react.js : la page que l'on quitte, copiee le temps de son animation de sortie */
 .m8-snapshot { position: fixed; z-index: 1050; inset: 0; overflow: hidden; pointer-events: none; visibility: visible; }
+
+/* ==========================================================================
+   20. PANORAMA  [Doc "Panorama control design guidelines for Windows Phone"]
+   Une toile plus large que l'ecran : les sections suivent le doigt, l'image glisse moins vite, le titre encore moins.
+   En-tete de section : SemiLight [Microsoft], 54 pt et marges du modele PanoramaItem sur un telephone (reference : 480 px de large).
+   Tailles en fenetre, vitesses et duree : [Recons.]. Demande metro8-panorama.js ; sans lui, simple defilement horizontal.
+   ========================================================================== */
+.m8-panorama { --m8-bg: var(--m8-phone-bg, rgb(0, 0, 0)); position: relative; container: m8-panorama / size; height: 100vh; overflow: hidden; background: var(--m8-bg); color: var(--m8-fg); touch-action: pan-y; } /* noir ou blanc purs, comme les themes de Windows Phone [Doc] */
+.m8-panorama > * { --m8-pano-left: var(--m8-panorama-left, 60px); --m8-pano-step: var(--m8-panorama-step, max(480px, min(44cqw, 80cqh))); --m8-pano-gap: var(--m8-panorama-gap, 60px); }
+/* L'image, adoucie par le fond de la page pour que le texte reste lisible */
+.m8-panorama-image { position: absolute; top: 0; left: 0; width: calc(100% + 0.3 * var(--m8-panorama-travel, 0px)); max-width: none; height: 100%; object-fit: cover; opacity: var(--m8-panorama-opacity, 0.32); pointer-events: none; }
+.m8-panorama-title { position: absolute; top: -0.19em; left: calc(var(--m8-pano-left) - 0.035em); margin: 0; font-size: clamp(110px, 15cqw, 176px); font-weight: 200; line-height: 1.2; letter-spacing: -0.02em; white-space: nowrap; }
+.m8-panorama-title:focus { outline: 0; }
+.m8-panorama-sections { position: absolute; inset: 168px 0 0; display: flex; padding-left: var(--m8-pano-left); overflow: auto hidden; scroll-snap-type: x mandatory; scroll-padding-left: var(--m8-pano-left); }
+/* Chaque section defile seule de haut en bas. 4 px de reserve a gauche pour les contours de survol */
+.m8-panorama-section { flex: none; box-sizing: border-box; width: calc(var(--m8-pano-step) + 4px); height: 100%; margin-left: -4px; padding: 0 var(--m8-pano-gap) 0 4px; overflow: hidden auto; scroll-snap-align: start; touch-action: pan-y; }
+.m8-panorama-section:not(.m8-scroll) { scrollbar-width: none; }
+.m8-panorama-header { display: block; margin: 0 0 10px; padding: 0; border: 0; background: transparent; color: var(--m8-fg); font: 300 30pt/1.2 var(--m8-font); letter-spacing: 0; text-align: left; text-decoration: none; cursor: default; appearance: none; }
+.m8-panorama > .m8-back { position: absolute; z-index: 1; top: 18px; left: 10px; } /* [Recons.] : le telephone avait un bouton Retour */
+/* Fleches pour la souris : [Recons.], le telephone n'en avait pas besoin */
+.m8-panorama-prev, .m8-panorama-next { position: absolute; z-index: 1; top: 18px; right: 20px; display: none; width: 44px; height: 44px; padding: 0; border: 2px solid var(--m8-fg); border-radius: 50%; background: color-mix(in srgb, var(--m8-bg) 60%, transparent); color: var(--m8-fg); font: 400 20pt/40px var(--m8-symbols); letter-spacing: 0; text-align: center; cursor: default; appearance: none; }
+.m8-panorama-prev { right: 74px; }
+.m8-panorama-prev::before { content: "\E0E2"; } .m8-panorama-next::before { content: "\E0E3"; }
+.m8-panorama-prev:hover, .m8-panorama-next:hover { background: color-mix(in srgb, var(--m8-fg) 25%, var(--m8-bg)); }
+.m8-panorama-prev:active, .m8-panorama-next:active { background: var(--m8-fg); color: var(--m8-bg); }
+.m8-panorama-prev:focus-visible, .m8-panorama-next:focus-visible { outline: 2px solid var(--m8-fg); outline-offset: 2px; }
+/* Avec metro8-panorama.js : les sections tournent en boucle */
+.m8-panorama[data-m8-ready] > .m8-panorama-sections { overflow: clip; scroll-snap-type: none; }
+.m8-panorama[data-m8-ready] > :is(.m8-panorama-image, .m8-panorama-title), .m8-panorama[data-m8-ready] .m8-panorama-section { will-change: translate; }
+.m8-panorama.m8-panning { user-select: none; }
+@media (hover: hover) { .m8-panorama[data-m8-ready] > :is(.m8-panorama-prev, .m8-panorama-next) { display: block; } }
+/* Sur un telephone, les proportions d'origine : marge de 22 px, titre de section de 72 px, 48 px de la section suivante, pour 480 px */
+@container m8-panorama (max-width: 640px) {
+  .m8-panorama > * { --m8-pano-left: var(--m8-panorama-left, 4.6cqw); --m8-pano-step: var(--m8-panorama-step, 90cqw); --m8-pano-gap: var(--m8-panorama-gap, 4.6cqw); }
+  .m8-panorama-title { font-size: 35cqw; }
+  .m8-panorama[data-m8-ready] > :is(.m8-panorama-prev, .m8-panorama-next) { display: none; }
+  .m8-panorama-sections { top: 38cqw; }
+  .m8-panorama > .m8-back { top: auto; bottom: 10px; left: 3.4cqw; } /* en bas a gauche, la ou etait le bouton Retour du telephone */
+  .m8-panorama:has(> .m8-back) > .m8-panorama-sections { bottom: 60px; }
+  .m8-panorama-header { margin-bottom: 5.4cqw; font-size: 15cqw; }
+}
