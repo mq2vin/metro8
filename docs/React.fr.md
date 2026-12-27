@@ -6,13 +6,15 @@ Les 30 composants sont des classes CSS : ils marchent dans React sans adaptation
 
 ## Installation
 
-Copiez dans `src/metro8/`, côte à côte : `metro8.min.css`, `fonts/`, `metro8-react.js`, `metro8-continuum.js` et `metro8-launch.js`. En TypeScript, ajoutez `metro8-react.d.ts`. Mettez ensuite la classe `m8` sur `<body>`, dans `index.html`.
+Lancez `npm install metro8`, puis mettez la classe `m8` sur `<body>`, dans `index.html`.
 
 ```jsx
-import './metro8/metro8.min.css';
+import 'metro8/metro8.min.css';
 
 <button className="m8-button m8-button-accent">Enregistrer</button>
 ```
+
+Sans npm, copiez dans `src/metro8/`, côte à côte : `metro8.min.css`, `fonts/`, `metro8-react.js`, `metro8-continuum.js` et `metro8-launch.js`. En TypeScript, ajoutez `metro8-react.d.ts`. Importez alors depuis `./metro8/` au lieu de `metro8/`.
 
 ## Du HTML au JSX
 
@@ -40,7 +42,7 @@ En JSX, un retour à la ligne entre deux boutons ne crée pas d'espace. Rangez-l
 | Rating | la classe `m8-user` sur les premières étoiles |
 | Menu, Flyout, SettingsPane | rien : `popoverTarget` les ouvre. Pour fermer depuis le code : `ref.current.hidePopover()` |
 | MessageDialog | `ref.current.showModal()` pour l'ouvrir, puis `onClose` pour lire `ref.current.returnValue` |
-| Panorama | rien : `import './metro8/metro8-panorama.js'` suffit, même si React ajoute des sections |
+| Panorama | rien : `import 'metro8/metro8-panorama.js'` suffit, même si React ajoute des sections |
 | Animations `m8-anim-…` | une nouvelle `key` sur l'élément rejoue l'animation |
 
 ## Changer de page avec React Router
@@ -50,8 +52,8 @@ En JSX, un retour à la ligne entre deux boutons ne crée pas d'espace. Rangez-l
 ```jsx
 import { createRoot } from 'react-dom/client';
 import { BrowserRouter, Route, Routes, useParams } from 'react-router';
-import './metro8/metro8.min.css';
-import { M8Back, M8Link } from './metro8/metro8-react.js';
+import 'metro8/metro8.min.css';
+import { M8Back, M8Link } from 'metro8/metro8-react.js';
 
 const articles = [
   { id: 'velos', titre: 'Des vélos sur la voie ferrée', texte: 'Vingt kilomètres sans voiture.' },

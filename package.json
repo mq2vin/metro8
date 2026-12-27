@@ -1,0 +1,18 @@
+{
+  "name": "metro8",
+  "version": "1.0.0",
+  "description": "The Metro design of Windows 8 and Windows Phone in pure CSS: tiles, Start screen, Hub, Panorama, 30 components and their animations.",
+  "keywords": ["css", "metro", "windows-8", "windows-phone", "winjs", "tiles", "live-tiles", "panorama", "design-system", "react"],
+  "homepage": "https://mq2vin.github.io/metro8/",
+  "repository": { "type": "git", "url": "git+https://github.com/mq2vin/metro8.git" },
+  "bugs": "https://github.com/mq2vin/metro8/issues",
+  "author": "mq2vin",
+  "license": "MIT AND Apache-2.0 AND OFL-1.1",
+  "type": "module",
+  "style": "metro8.min.css",
+  "unpkg": "metro8.min.css",
+  "jsdelivr": "metro8.min.css",
+  "files": ["metro8.css", "metro8.min.css", "metro8-*.js", "metro8-react.d.ts", "fonts", "licenses"],
+  "peerDependencies": { "react": ">=18", "react-router": ">=6.4" },
+  "peerDependenciesMeta": { "react": { "optional": true }, "react-router": { "optional": true } }
+}

@@ -30,17 +30,32 @@ The component previews and the CSS comments are in French.
 
 ## Installation
 
-Download the repository (**Code** button, then **Download ZIP**). Copy `metro8.min.css` and the `fonts/` folder side by side into your project, for example in `metro8/`, then:
+With npm, in a Vite project for example:
+
+```bash
+npm install metro8
+```
+
+```js
+import 'metro8/metro8.min.css';
+import 'metro8/metro8-scroll.js'; // the optional scripts are imported the same way
+```
+
+Without npm, download the repository (**Code** button, then **Download ZIP**). Copy `metro8.min.css` and the `fonts/` folder side by side into your project, for example in `metro8/`, then add:
 
 ```html
 <link rel="stylesheet" href="metro8/metro8.min.css">
+```
 
+In both cases, put the class `m8` on the page:
+
+```html
 <body class="m8">                    <!-- dark theme -->
 <body class="m8 m8-light">           <!-- light theme -->
 <body class="m8 m8-accent-cobalt">   <!-- another accent color -->
 ```
 
-With React: `import "./metro8/metro8.min.css"`, then `className="m8-button"`. The [React guide](docs/React.md) shows how to follow the state of the components and animate pages with React Router.
+With React, write `className="m8-button"`. The [React guide](docs/React.md) shows how to follow the state of the components and animate pages with React Router.
 
 To see every component, open `index.html` in a browser, or the [online demo](https://mq2vin.github.io/metro8/?lang=en).
 

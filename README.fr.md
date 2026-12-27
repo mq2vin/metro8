@@ -28,17 +28,32 @@ Le design Metro de Windows 8 / 8.1 en CSS pur, sans dépendance ni JavaScript ob
 
 ## Installation
 
-Téléchargez le dépôt (bouton **Code**, puis **Download ZIP**). Copiez `metro8.min.css` et le dossier `fonts/` côte à côte dans votre projet, par exemple dans `metro8/`, puis :
+Avec npm, dans un projet Vite par exemple :
+
+```bash
+npm install metro8
+```
+
+```js
+import 'metro8/metro8.min.css';
+import 'metro8/metro8-scroll.js'; // les scripts facultatifs s'importent de la même façon
+```
+
+Sans npm, téléchargez le dépôt (bouton **Code**, puis **Download ZIP**). Copiez `metro8.min.css` et le dossier `fonts/` côte à côte dans votre projet, par exemple dans `metro8/`, puis ajoutez :
 
 ```html
 <link rel="stylesheet" href="metro8/metro8.min.css">
+```
 
+Dans les deux cas, mettez la classe `m8` sur la page :
+
+```html
 <body class="m8">                    <!-- thème sombre -->
 <body class="m8 m8-light">           <!-- thème clair -->
 <body class="m8 m8-accent-cobalt">   <!-- autre couleur d'accent -->
 ```
 
-Avec React : `import "./metro8/metro8.min.css"`, puis `className="m8-button"`. Le [guide React](docs/React.fr.md) montre comment suivre l'état des composants et animer les pages avec React Router.
+Avec React, écrivez `className="m8-button"`. Le [guide React](docs/React.fr.md) montre comment suivre l'état des composants et animer les pages avec React Router.
 
 Pour voir tous les composants, ouvrez `index.html` dans un navigateur, ou la [démo en ligne](https://mq2vin.github.io/metro8/?lang=fr).
 
